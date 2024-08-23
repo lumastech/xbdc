@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="sponsors">
+        <item>Sponsor</item>
+        <item>Self Sponsored Farmer</item>
+        <item>Alliance One Zambia</item>
+        <item>Japan Tobacco International</item>
+        <item>Pemba Leaf Tobacco Company</item>
+        <item>Contraf Nicotex</item>
+        <item>Sunbridge Tobacco Company</item>
+        <item>Tombwe Processing Limited </item>
+        <item>British American Tobacco</item>
+        <item>Golden Eagle Tobacco Company</item>
+        <item>Bank financing </item>
+    </string-array>
+
+    <string-array name="buyers">
+        <item>SELECT BUYER</item>
+        <item>Alliance One Zambia</item>
+        <item>Japan Tobacco International</item>
+        <item>Pemba Leaf Tobacco Company</item>
+        <item>Contraf Nicotex</item>
+        <item>Sunbridge Tobacco Company</item>
+        <item>Tombwe Processing Limited </item>
+        <item>British American Tobacco</item>
+        <item>Golden Eagle Tobacco Company</item>
+        <item>Golden n Grain</item>
+    </string-array>
+
+    <string-array name="tobaccoTypes">
+        <item>Tobacco Type</item>
+        <item>Virginia</item>
+        <item>Burly</item>
+        <item>Flue Cured</item>
+        <item>Cavendish</item>
+    </string-array>
+
+    <string-array name="provinceArray">
+        <item>Province</item>
+        <item>Central</item>
+        <item>Copperbelt</item>
+        <item>Eastern</item>
+        <item>Luapula</item>
+        <item>Lusaka</item>
+        <item>Muchinga</item>
+        <item>Northwestern</item>
+        <item>Northern</item>
+        <item>Southern</item>
+        <item>Western</item>
+    </string-array>
+
+
+    <string-array name="Central">
+        <item>District</item>
+        <item>Chibombo District</item>
+        <item>Chisamba District</item>
+        <item>Chitambo District</item>
+        <item>Itezhi-Tezhi District</item>
+        <item>Kabwe District</item>
+        <item>Kapiri Mposhi District</item>
+        <item>Luano District</item>
+        <item>Mkushi District</item>
+        <item>Mumbwa District</item>
+        <item>Ngabwe District</item>
+        <item>Serenje District</item>
+        <item>Shibuyunji District</item>
+    </string-array>
+
+
+
+    <string-array name="Copperbelt">
+        <item>District</item>
+        <item>Chililabombwe District</item>
+        <item>Chingola District</item>
+        <item>Kalulushi District</item>
+        <item>Kitwe District</item>
+        <item>Luanshya District</item>
+        <item>Lufwanyama District</item>
+        <item>Masaiti District</item>
+        <item>Mpongwe District</item>
+        <item>Mufulira District</item>
+        <item>Ndola District</item>
+    </string-array>
+
+
+    <string-array name="Eastern">
+        <item>District</item>
+        <item>Chadiza District</item>
+        <item>Chipata District</item>
+        <item>Katete District</item>
+        <item>Lundazi District</item>
+        <item>Mambwe District</item>
+        <item>Nyimba District</item>
+        <item>Petauke District</item>
+        <item>Sinda District</item>
+        <item>Vubwi District</item>
+    </string-array>
+
+
+    <string-array name="Luapula">
+        <item>District</item>
+        <item>Chembe District</item>
+        <item>Chiengi District</item>
+        <item>Chipili District</item>
+        <item>Kawambwa District</item>
+        <item>Lunga District</item>
+        <item>Mansa District</item>
+        <item>Milengi District</item>
+        <item>Mwansabombwe District</item>
+        <item>Mwense District</item>
+        <item>Nchelenge District</item>
+        <item>Samfya District</item>
+    </string-array>
+
+
+    <string-array name="Lusaka">
+        <item>District</item>
+        <item>Chilanga District</item>
+        <item>Chirundu District</item>
+        <item>Chongwe District</item>
+        <item>Kafue District</item>
+        <item>Luangwa District</item>
+        <item>Lusaka District</item>
+        <item>Rufunsa District</item>
+    </string-array>
+
+
+    <string-array name="Muchinga">
+        <item>District</item>
+        <item>Chama District</item>
+        <item>Chinsali District</item>
+        <item>Chilinda District</item>
+        <item>Isoka District</item>
+        <item>Kanchibiya District</item>
+        <item>Lavushimanda</item>
+        <item>Mafinga District</item>
+        <item>Mpika District</item>
+        <item>Nakonde District</item>
+        <item>Shiwangandu District</item>
+    </string-array>
+
+
+    <string-array name="Northwestern">
+        <item>District</item>
+        <item>Chavuma District</item>
+        <item>Ikelenge District</item>
+        <item>Kabompo District</item>
+        <item>Kasempa District</item>
+        <item>Kalumbila District</item>
+        <item>Manyinga District</item>
+        <item>Mufumbwe District</item>
+        <item>Mushindano District</item>
+        <item>Mwinilunga District</item>
+        <item>Solwezi District</item>
+        <item>Zambezi District</item>
+    </string-array>
+
+
+    <string-array name="Northern">
+        <item>District</item>
+        <item>Chilubi District</item>
+        <item>Kaputa District</item>
+        <item>Kasama District</item>
+        <item>Lunte District</item>
+        <item>Luwingu District</item>
+        <item>Mbala District</item>
+        <item>Mporokoso District</item>
+        <item>Mpulungu District</item>
+        <item>Mungwi District</item>
+        <item>Nsama District</item>
+        <item>Senga District</item>
+    </string-array>
+
+
+    <string-array name="Southern">
+        <item>District</item>
+        <item>Chikankata District</item>
+        <item>Choma District</item>
+        <item>Gwembe District</item>
+        <item>Kalomo District</item>
+        <item>Kazungula District</item>
+        <item>Livingstone District</item>
+        <item>Mazabuka District</item>
+        <item>Monze District</item>
+        <item>Namwala District</item>
+        <item>Pemba District</item>
+        <item>Siavonga District</item>
+        <item>Sinazongwe District</item>
+        <item>Zimba District</item>
+    </string-array>
+
+
+    <string-array name="Western">
+        <item>District</item>
+        <item>Kalabo District</item>
+        <item>Kaoma District</item>
+        <item>Limulunga District</item>
+        <item>Luampa District</item>
+        <item>Lukulu District</item>
+        <item>Mitete District</item>
+        <item>Mongu District</item>
+        <item>Mulobezi District</item>
+        <item>Mwandi District</item>
+        <item>Nalolo District</item>
+        <item>Nkeyema District</item>
+        <item>Senanga District</item>
+        <item>Sesheke District</item>
+        <item>Shangombo District</item>
+        <item>Sikongo District</item>
+        <item>Sioma District</item>
+    </string-array>
+</resources>
