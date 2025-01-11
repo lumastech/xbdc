@@ -1,25 +1,22 @@
-package com.edurole.tbz.Models;
+package com.edurole.ibuy.Models;
 
-import java.lang.reflect.Array;
-import java.util.ArrayList;
 
-public class ApiResponse {
-    String message = "", token= "null";
+import java.util.Arrays;
+
+public class RegisterResponse {
+    String message, token;
     boolean success = false;
-
+    Arrays errors;
     User user;
+    Object rdata;
 
-    Array errors;
-
-
-    public ApiResponse(String message, String token, boolean success, User user, Array errors) {
+    public RegisterResponse(String message, String token, boolean success, User user, Object rdata) {
         this.message = message;
         this.token = token;
         this.success = success;
         this.user = user;
-        this.errors = errors;
+        this.rdata = rdata;
     }
-
 
     public String getMessage() {
         return message;
@@ -45,21 +42,11 @@ public class ApiResponse {
         this.success = success;
     }
 
-
-
     public User getUser() {
         return user;
     }
 
     public void setUser(User user) {
         this.user = user;
-    }
-
-    public Array getErrors() {
-        return errors;
-    }
-
-    public void setErrors(Array errors) {
-        this.errors = errors;
     }
 }

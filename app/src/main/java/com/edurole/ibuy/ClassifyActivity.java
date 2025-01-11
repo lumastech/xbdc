@@ -1,4 +1,4 @@
-package com.edurole.tbz;
+package com.edurole.ibuy;
 
 import android.os.Bundle;
 

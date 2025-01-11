@@ -1,4 +1,4 @@
-package com.edurole.tbz.Models;
+package com.edurole.ibuy.Models;
 
 public class RegisterRequest {
     String name, email, password;

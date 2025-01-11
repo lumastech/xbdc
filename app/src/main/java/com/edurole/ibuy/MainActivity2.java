@@ -1,4 +1,4 @@
-package com.edurole.tbz;
+package com.edurole.ibuy;
 
 import android.content.Context;
 import android.content.Intent;
@@ -9,18 +9,15 @@ import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity2 extends AppCompatActivity {
     Utility utility;
     Context context;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_main);
+        setContentView(R.layout.activity_main2);
 
         ImageView scan_barcode_button = findViewById(R.id.scan_barcode_button);
         ImageView register_farmer_bottom = findViewById(R.id.register_farmer_bottom);
@@ -32,7 +29,7 @@ public class MainActivity extends AppCompatActivity {
         View sv  = findViewById(R.id.scrollView);
         sv.setPadding(0, getStatusBarHeight(), 0, 0);
 
-        context = MainActivity.this;
+        context = MainActivity2.this;
         utility = new Utility(context);
 
         if (!utility.getValueFromJsom("user", "Name").isEmpty()){
@@ -49,14 +46,14 @@ public class MainActivity extends AppCompatActivity {
         register_farmer_bottom.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                startActivity(new Intent(MainActivity.this, RegisterActivity.class));
+                startActivity(new Intent(MainActivity2.this, RegisterActivity.class));
             }
         });
 
         update_button.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                startActivity(new Intent(MainActivity.this, CropActivity.class));
+                startActivity(new Intent(MainActivity2.this, CropActivity.class));
             }
         });
 

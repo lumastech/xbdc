@@ -1,4 +1,4 @@
-package com.edurole.tbz;
+package com.edurole.ibuy;
 
 import android.app.ProgressDialog;
 import android.content.Context;
@@ -7,8 +7,6 @@ import android.content.Intent;
 import android.net.ConnectivityManager;
 import android.net.Uri;
 import android.os.Bundle;
-import android.provider.MediaStore;
-import android.util.Log;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
@@ -22,17 +20,10 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
-import androidx.core.content.FileProvider;
-import androidx.navigation.ui.AppBarConfiguration;
+import com.edurole.ibuy.Models.ApiResponse;
+import com.edurole.ibuy.Models.Crop;
+import com.edurole.ibuy.Models.User;
 
-import com.edurole.tbz.Models.ApiResponse;
-import com.edurole.tbz.Models.Crop;
-import com.edurole.tbz.Models.User;
-
-import java.io.File;
-import java.io.IOException;
-import java.text.SimpleDateFormat;
-import java.util.Date;
 import java.util.Objects;
 
 import retrofit2.Call;
@@ -83,10 +74,9 @@ public class CropActivity extends AppCompatActivity {
         String message = intent.getStringExtra("EXTRA_MESSAGE");
         String nrc = intent.getStringExtra("nrc");
 
-        if (message != null){
+        if (message != null) {
             utility.generalDialog(message);
         }
-
 
         nrcEdit = findViewById(R.id.editUID);
         barnsEdit = findViewById(R.id.barns);
@@ -97,7 +87,7 @@ public class CropActivity extends AppCompatActivity {
         editVarietyEdit = findViewById(R.id.editVariety1);
         editSeedEdit = findViewById(R.id.editSeed1);
 
-        tbxNumber = findViewById(R.id.tbznumber);
+        tbxNumber = findViewById(R.id.ibuynumber);
         growerName = findViewById(R.id.grower_name);
         nrcView = findViewById(R.id.nrc_view);
 
@@ -112,26 +102,28 @@ public class CropActivity extends AppCompatActivity {
         submitCropBtn = findViewById(R.id.buttonSubmit);
 
         showViews(false);
-        if (nrc != null){
+        if (nrc != null) {
             nrcEdit.setText(nrc);
         }
 
-        ArrayAdapter<CharSequence> cropAdapter = ArrayAdapter.createFromResource(this, R.array.tobaccoTypes, android.R.layout.simple_spinner_item);
+        ArrayAdapter<CharSequence> cropAdapter = ArrayAdapter.createFromResource(this, R.array.tobaccoTypes,
+                android.R.layout.simple_spinner_item);
         cropAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         cropTypeEdit.setAdapter(cropAdapter);
 
-        ArrayAdapter<CharSequence> sponsorAdapter = ArrayAdapter.createFromResource(this, R.array.sponsors, android.R.layout.simple_spinner_item);
+        ArrayAdapter<CharSequence> sponsorAdapter = ArrayAdapter.createFromResource(this, R.array.sponsors,
+                android.R.layout.simple_spinner_item);
         sponsorAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         sponsorEdit.setAdapter(sponsorAdapter);
 
         cropSearchBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (nrcEdit.getVisibility() == View.VISIBLE){
+                if (nrcEdit.getVisibility() == View.VISIBLE) {
                     utility.removeError(nrcEdit);
-                    if (!nrcEdit.getText().toString().isEmpty()){
+                    if (!nrcEdit.getText().toString().isEmpty()) {
                         searchGrover(nrcEdit.getText().toString());
-                    }else  {
+                    } else {
                         utility.setError(nrcEdit);
                     }
                 } else {
@@ -169,7 +161,7 @@ public class CropActivity extends AppCompatActivity {
         submitCropBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (validateForm()){
+                if (validateForm()) {
                     crop.setNrc(nrcEdit.getText().toString());
                     crop.setBarn(barnsEdit.getText().toString());
                     crop.setBarnSize(barnsizeEdit.getText().toString());
@@ -184,10 +176,8 @@ public class CropActivity extends AppCompatActivity {
         });
     }
 
-
-
     private void showViews(boolean show) {
-        if (show){
+        if (show) {
             cropSearchBtn.setText("Change NRC");
             nrcEdit.setVisibility(View.GONE);
             cont_0.setVisibility(View.VISIBLE);
@@ -220,39 +210,39 @@ public class CropActivity extends AppCompatActivity {
         ProgressDialog dialog = ProgressDialog.show(context, "",
                 "Please wait...", true);
         ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
-        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()){
+        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()) {
             Call<ApiResponse> registerResponseCall = Api.apiCall().searchGrower(user, utility.readFile("token"));
             registerResponseCall.enqueue(new Callback<ApiResponse>() {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
                     crop.setNrc(null);
                     crop.setGrower_id(null);
-                    if (response.isSuccessful()){
+                    if (response.isSuccessful()) {
                         assert response.body() != null;
                         ApiResponse res = response.body();
-                        if (response.body().isSuccess()){
+                        if (response.body().isSuccess()) {
                             crop.setGrower_id(response.body().getUser().getId());
                             crop.setNrc(response.body().getUser().getNrc());
                             crop.setGrower_id(response.body().getUser().getId());
                             growerName.setText(response.body().getUser().getName());
-                            tbxNumber.setText("TBZ"+response.body().getUser().getId());
+                            tbxNumber.setText(response.body().getUser().getId());
                             nrcView.setText(response.body().getUser().getNrc());
                             showViews(true);
-                        }else{
+                        } else {
                             String message = "";
-                            if (res.getMessage() != null){
+                            if (res.getMessage() != null) {
                                 message = res.getMessage();
                             }
-                            if (message.contains("nrc") || message.contains("passport") || message.contains("pacra")){
+                            if (message.contains("nrc") || message.contains("passport") || message.contains("pacra")) {
                                 utility.setError(nrcEdit);
                             }
 
-                            if (!message.isEmpty()){
+                            if (!message.isEmpty()) {
                                 utility.generalDialog(message);
                             }
                         }
                         dialog.dismiss();
-                    }else {
+                    } else {
                         dialog.dismiss();
                         utility.generalDialog("We received an expected response! Please try again");
                     }
@@ -260,8 +250,8 @@ public class CropActivity extends AppCompatActivity {
 
                 @Override
                 public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {
-                    String message = "Error : "+t.getLocalizedMessage();
-                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")){
+                    String message = "Error : " + t.getLocalizedMessage();
+                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")) {
                         message = "We are having trouble connecting to the internet! Please make sure you have a working Internet connection.";
                     }
                     utility.generalDialog(message);
@@ -270,14 +260,13 @@ public class CropActivity extends AppCompatActivity {
                     alertDialog.show();
                 }
             });
-        }else{
+        } else {
             dialog.dismiss();
             utility.generalDialog("There is no Internet connection!");
         }
     }
 
-
-    public void postCrop(Crop request){
+    public void postCrop(Crop request) {
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
         builder.setPositiveButton(R.string.ok, new DialogInterface.OnClickListener() {
             @Override
@@ -291,65 +280,65 @@ public class CropActivity extends AppCompatActivity {
         ProgressDialog dialog = ProgressDialog.show(context, "",
                 "Please wait...", true);
         ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
-        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()){
+        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()) {
             Call<ApiResponse> registerResponseCall = Api.apiCall().cropUpdate(request, utility.readFile("token"));
             registerResponseCall.enqueue(new Callback<ApiResponse>() {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
 
-                    if (response.isSuccessful()){
+                    if (response.isSuccessful()) {
                         assert response.body() != null;
                         ApiResponse res = response.body();
-                        if (response.body().isSuccess()){
-//                            utility.generalDialog();
-//                            showViews(false);
-//                            nrcEdit.setText("");
+                        if (response.body().isSuccess()) {
+                            // utility.generalDialog();
+                            // showViews(false);
+                            // nrcEdit.setText("");
                             Intent intent = getIntent();
                             intent.putExtra("EXTRA_MESSAGE", "information saved successfully");
                             finish();
                             startActivity(intent);
-                        }else{
+                        } else {
                             String message = "";
-                            if (res.getMessage() != null){
+                            if (res.getMessage() != null) {
                                 message = res.getMessage();
                             }
-                            if (message.contains("barns")){
+                            if (message.contains("barns")) {
                                 utility.setError(barnsEdit);
                             }
-                            if (message.contains("nrc") || message.contains("passport") || message.contains("pacra")){
+                            if (message.contains("nrc") || message.contains("passport") || message.contains("pacra")) {
                                 utility.setError(nrcEdit);
                             }
-                            if (message.contains("barnsize")){
+                            if (message.contains("barnsize")) {
                                 utility.setError(barnsizeEdit);
                             }
-                            if (message.contains("shed")){
+                            if (message.contains("shed")) {
                                 utility.setError(shedEdit);
                             }
-                            if (message.contains("Hectarage")){
+                            if (message.contains("Hectarage")) {
                                 utility.setError(editHectarageEdit);
                             }
-                            if (message.contains("Variety")){
+                            if (message.contains("Variety")) {
                                 utility.setError(editVarietyEdit);
                             }
-                            if (message.contains("Seed")){
+                            if (message.contains("Seed")) {
                                 utility.setError(editSeedEdit);
                             }
-                            if (message.contains("cropType")){
+                            if (message.contains("cropType")) {
                                 utility.setError(cropTypeEdit);
                             }
-                            if (message.contains("sponsor")){
+                            if (message.contains("sponsor")) {
                                 utility.setError(sponsorEdit);
                             }
 
-                            if (!message.isEmpty()){
+                            if (!message.isEmpty()) {
                                 utility.generalDialog(message);
                             }
                         }
-//
+                        //
                         dialog.dismiss();
-//                        finish();
+                        // finish();
 
-                    }else {
+                    } else {
                         dialog.dismiss();
                         utility.generalDialog("We received an expected response! Please try again");
                     }
@@ -357,8 +346,8 @@ public class CropActivity extends AppCompatActivity {
 
                 @Override
                 public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {
-                    String message = "Error : "+t.getLocalizedMessage();
-                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")){
+                    String message = "Error : " + t.getLocalizedMessage();
+                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")) {
                         message = "We are having trouble connecting to the internet! Please make sure you have a working Internet connection.";
                     }
                     utility.generalDialog(message);
@@ -367,7 +356,7 @@ public class CropActivity extends AppCompatActivity {
                     alertDialog.show();
                 }
             });
-        }else{
+        } else {
             dialog.dismiss();
             utility.generalDialog("There is no Internet connection!");
         }
@@ -385,39 +374,39 @@ public class CropActivity extends AppCompatActivity {
         utility.removeError(cropTypeEdit);
         utility.removeError(sponsorEdit);
 
-        if (nrcEdit.getText().toString().isEmpty()){
+        if (nrcEdit.getText().toString().isEmpty()) {
             isValid = false;
             utility.setError(nrcEdit);
         }
-        if (barnsEdit.getText().toString().isEmpty()){
+        if (barnsEdit.getText().toString().isEmpty()) {
             isValid = false;
             utility.setError(barnsEdit);
         }
-        if (barnsizeEdit.getText().toString().isEmpty()){
+        if (barnsizeEdit.getText().toString().isEmpty()) {
             isValid = false;
             utility.setError(barnsizeEdit);
         }
-        if (shedEdit.getText().toString().isEmpty()){
+        if (shedEdit.getText().toString().isEmpty()) {
             isValid = false;
             utility.setError(shedEdit);
         }
-        if (editHectarageEdit.getText().toString().isEmpty()){
+        if (editHectarageEdit.getText().toString().isEmpty()) {
             isValid = false;
             utility.setError(editHectarageEdit);
         }
-        if (editVarietyEdit.getText().toString().isEmpty()){
+        if (editVarietyEdit.getText().toString().isEmpty()) {
             isValid = false;
             utility.setError(editVarietyEdit);
         }
-        if (editSeedEdit.getText().toString().isEmpty()){
+        if (editSeedEdit.getText().toString().isEmpty()) {
             isValid = false;
             utility.setError(editSeedEdit);
         }
-        if (crop.getCroptype().isEmpty()){
+        if (crop.getCroptype().isEmpty()) {
             isValid = false;
             utility.setError(cropTypeEdit);
         }
-        if (crop.getSponsor().isEmpty()){
+        if (crop.getSponsor().isEmpty()) {
             isValid = false;
             utility.setError(sponsorEdit);
         }

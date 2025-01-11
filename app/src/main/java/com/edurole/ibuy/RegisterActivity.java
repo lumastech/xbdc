@@ -1,4 +1,4 @@
-package com.edurole.tbz;
+package com.edurole.ibuy;
 
 import android.Manifest;
 import android.app.ProgressDialog;
@@ -6,12 +6,10 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.graphics.Bitmap;
 import android.location.Location;
 import android.net.ConnectivityManager;
 import android.net.Uri;
 import android.os.Bundle;
-import android.os.Environment;
 import android.provider.MediaStore;
 import android.util.Log;
 import android.view.View;
@@ -23,7 +21,6 @@ import android.widget.ImageView;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.Spinner;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -38,20 +35,16 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.edurole.tbz.Models.ApiResponse;
-import com.edurole.tbz.Models.User;
+import com.edurole.ibuy.Models.ApiResponse;
+import com.edurole.ibuy.Models.User;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.gson.Gson;
-import com.edurole.tbz.Models.RegisterRequest;
-import com.edurole.tbz.Models.RegisterResponse;
 
 import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Field;
-import java.text.SimpleDateFormat;
-import java.util.Date;
 import java.util.Objects;
 
 import okhttp3.MediaType;
@@ -69,7 +62,7 @@ public class RegisterActivity extends AppCompatActivity {
     int SELECT_PICTURE = 200;
     private Uri photoURI;
     String imageType = null;
-    private String profilePhotoPath ="";
+    private String profilePhotoPath = "";
     private String idPhotoPath = "";
 
     private EditText nrcEdit;
@@ -96,14 +89,15 @@ public class RegisterActivity extends AppCompatActivity {
 
     String gender = "", province = "", district = "", acounttype = "";
 
-    private  Button buttonCapture;
-    private  Button registerBtn;
+    private Button buttonCapture;
+    private Button registerBtn;
     private FusedLocationProviderClient fusedLocationClient;
 
     public Spinner rDistrict = null;
     public Spinner rProvince = null;
     Utility utility;
     Context context = null;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -115,9 +109,8 @@ public class RegisterActivity extends AppCompatActivity {
             return insets;
         });
         context = RegisterActivity.this;
-        utility  = new Utility(context);
+        utility = new Utility(context);
         user = new User();
-
 
         nrcEdit = findViewById(R.id.editUID);
         company = findViewById(R.id.company);
@@ -144,7 +137,8 @@ public class RegisterActivity extends AppCompatActivity {
         idImage = findViewById(R.id.id_image_preview);
 
         // PROVINCE SPINNER
-        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(this, R.array.provinceArray, android.R.layout.simple_spinner_item);
+        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(this, R.array.provinceArray,
+                android.R.layout.simple_spinner_item);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         provinceSpinner.setAdapter(adapter);
         getCoordinates();
@@ -160,13 +154,15 @@ public class RegisterActivity extends AppCompatActivity {
                 // DISTRICT SPINNER
                 Spinner disSpinner = (Spinner) findViewById(R.id.districtSpinner);
 
-                if(!province.equals("Province")) {
-                    ArrayAdapter<CharSequence> dadapter = ArrayAdapter.createFromResource(context, getResId(province, R.array.class), android.R.layout.simple_spinner_item);
+                if (!province.equals("Province")) {
+                    ArrayAdapter<CharSequence> dadapter = ArrayAdapter.createFromResource(context,
+                            getResId(province, R.array.class), android.R.layout.simple_spinner_item);
                     dadapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
                     disSpinner.setAdapter(dadapter);
                     user.setProvince(province);
                 }
             }
+
             @Override
             public void onNothingSelected(AdapterView<?> parentView) {
 
@@ -176,7 +172,7 @@ public class RegisterActivity extends AppCompatActivity {
         districtSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int pos, long l) {
-                if (!Objects.equals(getResources().getStringArray(R.array.provinceArray)[pos], "District")){
+                if (!Objects.equals(getResources().getStringArray(R.array.provinceArray)[pos], "District")) {
                     user.setDistrict(getResources().getStringArray(R.array.provinceArray)[pos]);
                 }
             }
@@ -206,7 +202,7 @@ public class RegisterActivity extends AppCompatActivity {
         registerBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if(validateForm()){
+                if (validateForm()) {
                     user.setNrc(nrcEdit.getText().toString());
                     user.setName(growerNameEdit.getText().toString());
                     user.setVZ(vzNumberEdit.getText().toString());
@@ -240,14 +236,16 @@ public class RegisterActivity extends AppCompatActivity {
 
     private void getCoordinates() {
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
-        if (ActivityCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            ActivityResultLauncher<String[]> locationPermissionRequest =
-                    registerForActivityResult(new ActivityResultContracts
-                            .RequestMultiplePermissions(), result -> {
+        if (ActivityCompat.checkSelfPermission(this,
+                android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
+                && ActivityCompat.checkSelfPermission(this,
+                        android.Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            ActivityResultLauncher<String[]> locationPermissionRequest = registerForActivityResult(
+                    new ActivityResultContracts.RequestMultiplePermissions(), result -> {
                         Boolean fineLocationGranted = result.getOrDefault(
                                 android.Manifest.permission.ACCESS_FINE_LOCATION, false);
                         Boolean coarseLocationGranted = result.getOrDefault(
-                                android.Manifest.permission.ACCESS_COARSE_LOCATION,false);
+                                android.Manifest.permission.ACCESS_COARSE_LOCATION, false);
                         if (fineLocationGranted != null && fineLocationGranted) {
                             // Precise location access granted.
                             fusedLocationClient.getLastLocation()
@@ -302,76 +300,76 @@ public class RegisterActivity extends AppCompatActivity {
         utility.removeError(locationEdit);
         utility.removeError(countryEdit);
 
-        if (nrcEdit.getText().toString().isEmpty()){
+        if (nrcEdit.getText().toString().isEmpty()) {
             isValid = false;
             utility.setError(nrcEdit);
         }
-//        if (vzNumberEdit.getText().toString().isEmpty()){
-//            isValid = false;
-//            utility.setError(vzNumberEdit);
-//        }
-//        if (buzNumberEdit.getText().toString().isEmpty()){
-//            isValid = false;
-//            utility.setError(buzNumberEdit);
-//        }
-        if (growerNameEdit.getText().toString().isEmpty()){
+        // if (vzNumberEdit.getText().toString().isEmpty()){
+        // isValid = false;
+        // utility.setError(vzNumberEdit);
+        // }
+        // if (buzNumberEdit.getText().toString().isEmpty()){
+        // isValid = false;
+        // utility.setError(buzNumberEdit);
+        // }
+        if (growerNameEdit.getText().toString().isEmpty()) {
             isValid = false;
             utility.setError(growerNameEdit);
         }
-        if (phoneEdit.getText().toString().isEmpty()){
+        if (phoneEdit.getText().toString().isEmpty()) {
             isValid = false;
             utility.setError(phoneEdit);
         }
-//        if (emailEdit.getText().toString().isEmpty()){
-//            isValid = false;
-//            utility.setError(emailEdit);
-//        }
-        if (addressEdit.getText().toString().isEmpty()){
+        // if (emailEdit.getText().toString().isEmpty()){
+        // isValid = false;
+        // utility.setError(emailEdit);
+        // }
+        if (addressEdit.getText().toString().isEmpty()) {
             isValid = false;
             utility.setError(addressEdit);
         }
-        if (townEdit.getText().toString().isEmpty()){
+        if (townEdit.getText().toString().isEmpty()) {
             isValid = false;
             utility.setError(townEdit);
         }
-//        if (locationEdit.getText().toString().isEmpty()){
-//            isValid = false;
-//            utility.setError(locationEdit);
-//        }
-        if (countryEdit.getText().toString().isEmpty()){
+        // if (locationEdit.getText().toString().isEmpty()){
+        // isValid = false;
+        // utility.setError(locationEdit);
+        // }
+        if (countryEdit.getText().toString().isEmpty()) {
             isValid = false;
             utility.setError(countryEdit);
         }
 
-        if (male.isChecked()){
+        if (male.isChecked()) {
             gender = "male";
         } else {
             gender = "female";
         }
 
-        if (company.isChecked()){
+        if (company.isChecked()) {
             acounttype = "company";
         } else {
             acounttype = "individual";
         }
 
-        if (user.getProvince().isEmpty()){
+        if (user.getProvince().isEmpty()) {
             isValid = false;
             utility.setError(provinceSpinner);
         }
-        if (user.getDistrict().isEmpty()){
+        if (user.getDistrict().isEmpty()) {
             isValid = false;
             utility.setError(districtSpinner);
         }
 
-        if (profilePhotoPath.isEmpty() || idPhotoPath.isEmpty()){
+        if (profilePhotoPath.isEmpty() || idPhotoPath.isEmpty()) {
             isValid = false;
             utility.generalDialog("please capture profile and NRC Image!");
         }
         return isValid;
     }
 
-    public void registerUser(User request){
+    public void registerUser(User request) {
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
         builder.setPositiveButton(R.string.ok, new DialogInterface.OnClickListener() {
             @Override
@@ -399,76 +397,77 @@ public class RegisterActivity extends AppCompatActivity {
         RequestBody userRequestBody = RequestBody.create(MediaType.parse("application/json"), userJson);
 
         // Description
-//            RequestBody description = RequestBody.create(MediaType.parse("text/plain"), "Image description");
-        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()){
+        // RequestBody description = RequestBody.create(MediaType.parse("text/plain"),
+        // "Image description");
+        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()) {
             Call<ApiResponse> registerResponseCall = Api.apiCall().register(request, utility.readFile("token"));
             registerResponseCall.enqueue(new Callback<ApiResponse>() {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
 
-                    if (response.isSuccessful()){
+                    if (response.isSuccessful()) {
                         assert response.body() != null;
                         ApiResponse res = response.body();
-                        if (response.body().isSuccess()){
+                        if (response.body().isSuccess()) {
                             Intent intent = new Intent(RegisterActivity.this, CropActivity.class);
                             intent.putExtra("EXTRA_MESSAGE", "Grower Registered successfully");
                             finish();
                             startActivity(intent);
-                        }else{
+                        } else {
                             String message = "";
-                            if (res.getMessage() != null){
+                            if (res.getMessage() != null) {
                                 message = res.getMessage();
                             }
-                            if (message.contains("email")){
+                            if (message.contains("email")) {
                                 utility.setError(emailEdit);
                             }
-                            if (message.contains("nrc") || message.contains("passport") || message.contains("pacra")){
+                            if (message.contains("nrc") || message.contains("passport") || message.contains("pacra")) {
                                 utility.setError(nrcEdit);
                             }
-                            if (message.contains("vznumber")){
+                            if (message.contains("vznumber")) {
                                 utility.setError(vzNumberEdit);
                             }
-                            if (message.contains("buzNumber")){
+                            if (message.contains("buzNumber")) {
                                 utility.setError(buzNumberEdit);
                             }
-                            if (message.contains("grower Name")){
+                            if (message.contains("grower Name")) {
                                 utility.setError(growerNameEdit);
                             }
-                            if (message.contains("phone")){
+                            if (message.contains("phone")) {
                                 utility.setError(phoneEdit);
                             }
-                            if (message.contains("address")){
+                            if (message.contains("address")) {
                                 utility.setError(addressEdit);
                             }
-                            if (message.contains("town")){
+                            if (message.contains("town")) {
                                 utility.setError(townEdit);
                             }
-                            if (message.contains("location")){
+                            if (message.contains("location")) {
                                 utility.setError(locationEdit);
                             }
-                            if (message.contains("country")){
+                            if (message.contains("country")) {
                                 utility.setError(countryEdit);
                             }
 
-                            if (message.contains("gender")){
+                            if (message.contains("gender")) {
                                 utility.setError(radioGroupGender);
                             }
 
-                            if (message.contains("province")){
+                            if (message.contains("province")) {
                                 utility.setError(provinceSpinner);
                             }
-                            if (message.contains("district")){
+                            if (message.contains("district")) {
                                 utility.setError(districtSpinner);
                             }
-                            if (!message.isEmpty()){
+                            if (!message.isEmpty()) {
                                 utility.generalDialog(message);
                             }
                         }
-//
+                        //
                         dialog.dismiss();
-//                        finish();
+                        // finish();
 
-                    }else {
+                    } else {
                         dialog.dismiss();
                         utility.generalDialog("We received an expected response! Please try again");
                     }
@@ -476,8 +475,8 @@ public class RegisterActivity extends AppCompatActivity {
 
                 @Override
                 public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {
-                    String message = "Error : "+t.getLocalizedMessage();
-                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")){
+                    String message = "Error : " + t.getLocalizedMessage();
+                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")) {
                         message = "We are having trouble connecting to the internet! Please make sure you have a working Internet connection.";
                     }
                     utility.generalDialog(message);
@@ -486,7 +485,7 @@ public class RegisterActivity extends AppCompatActivity {
                     alertDialog.show();
                 }
             });
-        }else{
+        } else {
             dialog.dismiss();
             utility.generalDialog("There is no Internet connection!");
         }
@@ -494,7 +493,7 @@ public class RegisterActivity extends AppCompatActivity {
 
     private void imageChooser() {
 
-        if (nrcEdit.getText().toString().isEmpty()){
+        if (nrcEdit.getText().toString().isEmpty()) {
             utility.generalDialog("Enter (NRC or Passport Number or PACRA Number) first!");
             return;
         }
@@ -512,33 +511,33 @@ public class RegisterActivity extends AppCompatActivity {
             // Continue only if the File was successfully created
             if (photoFile != null) {
                 photoURI = FileProvider.getUriForFile(this,
-                        "com.edurole.tbz.fileprovider",
+                        "com.edurole.ibuy.fileprovider",
                         photoFile);
                 takePictureIntent.putExtra(MediaStore.EXTRA_OUTPUT, photoURI);
                 startActivityForResult(takePictureIntent, SELECT_PICTURE);
             }
-        }else {
+        } else {
             Toast.makeText(this, "Failed to open camera", Toast.LENGTH_SHORT).show();
         }
     }
 
-//     Create an image file
+    // Create an image file
     private File createImageFile() throws IOException {
         // Create an image file name
-        String xnr =nrcEdit.getText().toString().trim().replace("/", "");
+        String xnr = nrcEdit.getText().toString().trim().replace("/", "");
         String imageFileName = imageType + xnr + "_";
         File storageDir = getFilesDir();
         File image = File.createTempFile(
-                imageFileName,  /* prefix */
-                ".jpg",         /* suffix */
-                storageDir      /* directory */
+                imageFileName, /* prefix */
+                ".jpg", /* suffix */
+                storageDir /* directory */
         );
 
         // Save a file: path for use with ACTION_VIEW intents
-        if(Objects.equals(imageType, "PROFILE_")){
+        if (Objects.equals(imageType, "PROFILE_")) {
             profilePhotoPath = image.getAbsolutePath();
         }
-        if(Objects.equals(imageType, "ID_")){
+        if (Objects.equals(imageType, "ID_")) {
             idPhotoPath = image.getAbsolutePath();
         }
         return image;
@@ -550,10 +549,10 @@ public class RegisterActivity extends AppCompatActivity {
 
         if (resultCode == RESULT_OK) {
             if (requestCode == SELECT_PICTURE) {
-                if(Objects.equals(imageType, "PROFILE_")){
+                if (Objects.equals(imageType, "PROFILE_")) {
                     IVPreviewImage.setImageURI(photoURI);
                 }
-                if(Objects.equals(imageType, "ID_")){
+                if (Objects.equals(imageType, "ID_")) {
                     idImage.setImageURI(photoURI);
                 }
             }

@@ -1,6 +1,6 @@
 <resources>
     <string name="title_activity_launcher">Welcome</string>
-    <string name="app_name">Tobacco Board</string>
+    <string name="app_name">iBuy App</string>
 
     <!-- Strings related to MainActivity-->
     <string name="profile_button">CHECK PROFILE</string>
@@ -17,7 +17,7 @@
     <string name="low_storage_error">Face detector dependencies cannot be downloaded due to low device storage</string>
 
     <string-array name="universities">
-        <item>TBZ Administration</item>
+        <item>iBuy Administration</item>
 
         <item>Lusaka Main Sales floor</item>
         <item>Kavulamungu Sales Floor</item>
@@ -49,7 +49,7 @@
     <string name="download">Download</string>
     <string name="agree">I Agree</string>
     <string name="whatsnew">
-        By pressing the "I Agree" button you will agree to the terms of the license agreement as shown here. The application you have installed allows you to purchase bales of Tobacco with ease. All contracts submitted through the application can be rejected by the buyer and are otherwise final. TBZ is not responsible for wrongly entered values and amounts.
+        By pressing the "I Agree" button you will agree to the terms of the license agreement as shown here. The application you have installed allows you to purchase bales of Tobacco with ease. All contracts submitted through the application can be rejected by the buyer and are otherwise final. BLTC is not responsible for wrongly entered values and amounts.
     </string>
     <string name="username">username</string>
     <string name="university" />
@@ -95,4 +95,12 @@
         libero vel nunc consequat, quis tincidunt nisl eleifend. Cras bibendum enim a justo luctus
         vestibulum. Fusce dictum libero quis erat maximus, vitae volutpat diam dignissim.
     </string>
+    <string name="title_activity_main">MainActivity</string>
+    <string name="nav_header_title">Android Studio</string>
+    <string name="nav_header_subtitle">android.studio@android.com</string>
+    <string name="nav_header_desc">Navigation header</string>
+
+    <string name="menu_home">Home</string>
+    <string name="menu_gallery">Gallery</string>
+    <string name="menu_slideshow">Slideshow</string>
 </resources>

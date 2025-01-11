@@ -26,21 +26,21 @@
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/ibuylogo"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:roundIcon="@drawable/ibuylogo"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Tbz"
+        android:theme="@style/Theme.ibuy"
         tools:targetApi="31">
 
         <activity
-            android:name=".CropActivity"
+            android:name="com.edurole.ibuy.CropActivity"
             android:exported="false"
-            android:theme="@style/Theme.Tbz" />
+            android:theme="@style/Theme.ibuy" />
 
         <provider
             android:name="androidx.core.content.FileProvider"
-            android:authorities="com.edurole.tbz.fileprovider"
+            android:authorities="com.edurole.ibuy.fileprovider"
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data
@@ -49,17 +49,17 @@
         </provider>
 
         <activity
-            android:name=".ClassifyActivity"
+            android:name="com.edurole.ibuy.ClassifyActivity"
             android:exported="false" />
         <activity
-            android:name=".ProfileActivity"
+            android:name="com.edurole.ibuy.ProfileActivity"
             android:exported="false" />
         <activity
-            android:name=".LauncherActivity"
+            android:name="com.edurole.ibuy.LauncherActivity"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:exported="true"
             android:label="@string/title_activity_launcher"
-            android:theme="@style/Theme.Tbz.Fullscreen">
+            android:theme="@style/Theme.ibuy.Fullscreen">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -67,16 +67,18 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".MainActivity"
+            android:name="com.edurole.ibuy.MainActivity2"
+            android:exported="true" /><activity
+            android:name="com.edurole.ibuy.MainActivity"
             android:exported="true" />
         <activity
-            android:name=".LoginActivity"
+            android:name="com.edurole.ibuy.LoginActivity"
             android:exported="false"
             android:isScrollContainer="true"
             android:theme="@style/Theme.Design.NoActionBar"
             android:windowSoftInputMode="adjustPan" />
         <activity
-            android:name=".RegisterActivity"
+            android:name="com.edurole.ibuy.RegisterActivity"
             android:exported="false"
             android:isScrollContainer="true"
             android:windowSoftInputMode="adjustPan" />

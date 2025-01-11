@@ -1,4 +1,4 @@
-package com.edurole.tbz.Models;
+package com.edurole.ibuy.Models;
 
 public class User {
     private String id = null;

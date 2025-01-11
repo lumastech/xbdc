@@ -1,15 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/bg_login"
-    android:theme="@style/ThemeOverlay.Tbz.FullscreenContainer"
-    tools:context=".LauncherActivity">
+    xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/bg_login" android:theme="@style/ThemeOverlay.ibuy.FullscreenContainer" tools:context="com.edurole.ibuy.LauncherActivity">
 
-    <ProgressBar
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"/>
+    <ProgressBar android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="center"/>
 
 </FrameLayout>

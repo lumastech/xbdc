@@ -1,4 +1,4 @@
-package com.edurole.tbz;
+package com.edurole.ibuy;
 
 import android.app.ProgressDialog;
 import android.content.Context;
@@ -19,8 +19,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.google.gson.Gson;
-import com.edurole.tbz.Models.RegisterRequest;
-import com.edurole.tbz.Models.RegisterResponse;
+import com.edurole.ibuy.Models.RegisterRequest;
+import com.edurole.ibuy.Models.RegisterResponse;
 
 import java.util.Objects;
 
@@ -102,7 +102,7 @@ public class LoginActivity extends AppCompatActivity {
                         if (response.body().isSuccess()){
                             utility.writeToFile("token", response.body().getToken());
                             utility.writeToFile("user", new Gson().toJson(response.body().getUser()));
-                            startActivity(new Intent(context, MainActivity.class));
+                            startActivity(new Intent(context, MainActivity2.class));
                         }else{
                             String message = "";
                             if (res.getMessage() != null){

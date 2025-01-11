@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'com.edurole.tbz'
+    namespace 'com.edurole.ibuy'
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.edurole.tbz"
+        applicationId "com.edurole.ibuy"
         minSdk 24
         targetSdk 34
         versionCode 1
@@ -40,6 +40,8 @@ dependencies {
     implementation libs.navigation.fragment
     implementation libs.navigation.ui
     implementation libs.play.services.location
+    implementation libs.lifecycle.livedata.ktx
+    implementation libs.lifecycle.viewmodel.ktx
     testImplementation libs.junit
     androidTestImplementation libs.ext.junit
     androidTestImplementation libs.espresso.core

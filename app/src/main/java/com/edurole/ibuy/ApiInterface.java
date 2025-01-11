@@ -1,15 +1,12 @@
-package com.edurole.tbz;
+package com.edurole.ibuy;
 
-import android.provider.ContactsContract;
-
-import com.edurole.tbz.Models.ApiResponse;
-import com.edurole.tbz.Models.Crop;
-import com.edurole.tbz.Models.RegisterRequest;
-import com.edurole.tbz.Models.RegisterResponse;
-import com.edurole.tbz.Models.User;
+import com.edurole.ibuy.Models.ApiResponse;
+import com.edurole.ibuy.Models.Crop;
+import com.edurole.ibuy.Models.RegisterRequest;
+import com.edurole.ibuy.Models.RegisterResponse;
+import com.edurole.ibuy.Models.User;
 
 import okhttp3.MultipartBody;
-import okhttp3.RequestBody;
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.GET;
@@ -22,7 +19,7 @@ import retrofit2.http.Part;
 public interface ApiInterface {
     // LOG IN
     @Headers({"Content-Type: application/json", "accept: application/json"})
-    @POST("apilogin")
+    @POST("apilogin/login")
     Call<RegisterResponse> token(@Body RegisterRequest data);
 
 

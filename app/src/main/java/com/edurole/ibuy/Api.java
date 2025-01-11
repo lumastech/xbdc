@@ -1,4 +1,4 @@
-package com.edurole.tbz;
+package com.edurole.ibuy;
 
 import java.util.concurrent.TimeUnit;
 
@@ -22,7 +22,7 @@ public class Api {
 
         return new Retrofit.Builder()
                 .addConverterFactory(GsonConverterFactory.create())
-                .baseUrl("https://brightleaf.tbz.co.zm/api/")
+                .baseUrl("https://ibuy.bltc.co.zm/api/")
                 .client(okHttpClient)
                 .build();
     }
