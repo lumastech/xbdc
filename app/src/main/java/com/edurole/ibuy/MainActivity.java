@@ -38,7 +38,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
                 R.id.nav_home, R.id.nav_register, R.id.nav_update, R.id.nav_contract)
                 .setOpenableLayout(drawer)
                 .build();
-        NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_main);
+        navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_main);
         NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
         NavigationUI.setupWithNavController(navigationView, navController);
     }
