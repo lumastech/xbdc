@@ -1,5 +1,7 @@
 plugins {
-    alias(libs.plugins.android.application)
+//    alias(libs.plugins.android.application)
+    id("com.android.application")
+    id("io.objectbox")
 }
 
 android {
@@ -50,4 +52,8 @@ dependencies {
     implementation libs.okhttp
     implementation(libs.logging.interceptor)
     implementation libs.glide
+//    implementation libs.objectbox.android
+//
+//    implementation("com.android.tools.build:gradle:8.1.0")
+//    implementation("io.objectbox:objectbox-gradle-plugin:3.0.0")
 }

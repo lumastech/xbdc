@@ -1,18 +1,97 @@
 package com.edurole.ibuy;
 
+import static android.app.Activity.RESULT_OK;
+import static com.edurole.ibuy.RegisterActivity.getResId;
+
+import android.Manifest;
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.location.Location;
+import android.net.Uri;
 import android.os.Bundle;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.FileProvider;
 import androidx.fragment.app.Fragment;
 
+import android.provider.MediaStore;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
+import android.widget.Spinner;
+import android.widget.Toast;
+
+import com.edurole.ibuy.Models.User;
+import com.edurole.ibuy.boxdb.ObjectBox;
+import com.google.android.gms.location.FusedLocationProviderClient;
+import com.google.android.gms.location.LocationServices;
+import com.google.android.gms.tasks.OnSuccessListener;
+
+import java.io.File;
+import java.io.IOException;
+import java.util.Objects;
+
+import io.objectbox.BoxStore;
 
 
 public class RegisterFragment extends Fragment {
 
+    Button BSelectImage;
+    Button BSelectImage2;
+    ImageView IVPreviewImage;
+    ImageView idImage;
+    int SELECT_PICTURE = 200;
+    private Uri photoURI;
+    String imageType = null;
+    private String profilePhotoPath = "";
+    private String idPhotoPath = "";
+
+    private EditText nrcEdit;
+    private EditText vzNumberEdit;
+    private EditText buzNumberEdit;
+    private EditText growerNameEdit;
+    private EditText phoneEdit;
+    private EditText emailEdit;
+    private EditText addressEdit;
+    private EditText townEdit;
+    private EditText locationEdit;
+    private EditText countryEdit;
+
+    private Spinner provinceSpinner;
+    private Spinner districtSpinner;
+
+    private RadioGroup companyGroup;
+    private RadioButton company;
+    private RadioButton individual;
+    private RadioGroup radioGroupGender;
+    private RadioButton male;
+    private RadioButton female;
+    User user = null;
+    private static BoxStore boxStore;
+    String gender = "", province = "", district = "", acounttype = "";
+
+    private Button buttonCapture;
+    private Button registerBtn;
+    private FusedLocationProviderClient fusedLocationClient;
+
+    public Spinner rDistrict = null;
+    public Spinner rProvince = null;
+    Utility utility;
+    Context context = null;
 
     public RegisterFragment() {
         // Required empty public constructor
@@ -25,6 +104,7 @@ public class RegisterFragment extends Fragment {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        ObjectBox.init(context);
     }
 
     @Override
@@ -37,5 +117,216 @@ public class RegisterFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+
+        context = getContext();
+        utility = new Utility(context);
+        user = new User();
+
+        nrcEdit = view.findViewById(R.id.editUID);
+        company = view.findViewById(R.id.company);
+        individual = view.findViewById(R.id.individual);
+        growerNameEdit = view.findViewById(R.id.editName);
+        radioGroupGender = view.findViewById(R.id.genderGroup);
+        male = view.findViewById(R.id.male);
+        female = view.findViewById(R.id.female);
+        phoneEdit = view.findViewById(R.id.editPhoneNumber);
+        emailEdit = view.findViewById(R.id.editEmail);
+        addressEdit = view.findViewById(R.id.editAddress);
+        townEdit = view.findViewById(R.id.editTown);
+        provinceSpinner = view.findViewById(R.id.provinceSpinner);
+        districtSpinner = view.findViewById(R.id.districtSpinner);
+        locationEdit = view.findViewById(R.id.editLocation);
+        countryEdit = view.findViewById(R.id.countryText);
+
+        registerBtn = view.findViewById(R.id.buttonSubmitRegistration);
+        BSelectImage = view.findViewById(R.id.BSelectImage);
+        BSelectImage2 = view.findViewById(R.id.BSelectImage2);
+        IVPreviewImage = view.findViewById(R.id.IVPreviewImage);
+        idImage = view.findViewById(R.id.id_image_preview);
+
+        // PROVINCE SPINNER
+        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(context, R.array.provinceArray,
+                android.R.layout.simple_spinner_item);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        provinceSpinner.setAdapter(adapter);
+        getCoordinates();
+
+        provinceSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parentView, View selectedItemView, int position, long id) {
+                String[] provinces = getResources().getStringArray(R.array.provinceArray);
+                String province = provinces[position];
+
+                getResId(province, R.array.class);
+
+                // DISTRICT SPINNER
+                Spinner disSpinner = (Spinner) view.findViewById(R.id.districtSpinner);
+
+                if (!province.equals("Province")) {
+                    ArrayAdapter<CharSequence> dadapter = ArrayAdapter.createFromResource(context,
+                            getResId(province, R.array.class), android.R.layout.simple_spinner_item);
+                    dadapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+                    disSpinner.setAdapter(dadapter);
+                    user.setProvince(province);
+                }
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parentView) {
+
+            }
+        });
+
+        districtSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> adapterView, View view, int pos, long l) {
+                if (!Objects.equals(getResources().getStringArray(R.array.provinceArray)[pos], "District")) {
+                    user.setDistrict(getResources().getStringArray(R.array.provinceArray)[pos]);
+                }
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> adapterView) {
+
+            }
+        });
+
+        BSelectImage.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                imageType = "PROFILE_";
+                imageChooser();
+            }
+        });
+
+        BSelectImage2.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                imageType = "ID_";
+                imageChooser();
+            }
+        });
+    }
+
+    private void imageChooser() {
+
+        if (nrcEdit.getText().toString().isEmpty()) {
+            nrcEdit.setError("Enter (NRC or Passport Number or PACRA Number) first!");
+            utility.generalDialog("Enter (NRC or Passport Number or PACRA Number) first!");
+            return;
+        }
+        Intent takePictureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+        if (takePictureIntent.resolveActivity(requireContext().getPackageManager()) != null) {
+            // Create the File where the photo should go
+            Log.e("Debug", "debug");
+            File photoFile = null;
+            try {
+                photoFile = createImageFile();
+                photoFile.getAbsolutePath();
+            } catch (IOException ex) {
+                utility.generalDialog(ex.getLocalizedMessage());
+            }
+            // Continue only if the File was successfully created
+            if (photoFile != null) {
+                photoURI = FileProvider.getUriForFile(context,
+                        "com.edurole.ibuy.fileprovider",
+                        photoFile);
+                takePictureIntent.putExtra(MediaStore.EXTRA_OUTPUT, photoURI);
+                startActivityForResult(takePictureIntent, SELECT_PICTURE);
+            }
+        } else {
+            Toast.makeText(context, "Failed to open camera", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    // Create an image file
+    private File createImageFile() throws IOException {
+        // Create an image file name
+        String xnr = nrcEdit.getText().toString().trim().replace("/", "");
+        String imageFileName = imageType + xnr + "_";
+        File storageDir = context.getFilesDir();
+        File image = File.createTempFile(
+                imageFileName, /* prefix */
+                ".jpg", /* suffix */
+                storageDir /* directory */
+        );
+
+        // Save a file: path for use with ACTION_VIEW intents
+        if (Objects.equals(imageType, "PROFILE_")) {
+            profilePhotoPath = image.getAbsolutePath();
+        }
+        if (Objects.equals(imageType, "ID_")) {
+            idPhotoPath = image.getAbsolutePath();
+        }
+        return image;
+    }
+
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (resultCode == RESULT_OK) {
+            if (requestCode == SELECT_PICTURE) {
+                if (Objects.equals(imageType, "PROFILE_")) {
+                    IVPreviewImage.setImageURI(photoURI);
+                }
+                if (Objects.equals(imageType, "ID_")) {
+                    idImage.setImageURI(photoURI);
+                }
+            }
+        }
+    }
+
+    private void getCoordinates() {
+        fusedLocationClient = LocationServices.getFusedLocationProviderClient(context);
+        if (ActivityCompat.checkSelfPermission(context,
+                android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
+                && ActivityCompat.checkSelfPermission(context,
+                android.Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            ActivityResultLauncher<String[]> locationPermissionRequest = registerForActivityResult(
+                    new ActivityResultContracts.RequestMultiplePermissions(), result -> {
+                        Boolean fineLocationGranted = result.getOrDefault(
+                                android.Manifest.permission.ACCESS_FINE_LOCATION, false);
+                        Boolean coarseLocationGranted = result.getOrDefault(
+                                android.Manifest.permission.ACCESS_COARSE_LOCATION, false);
+                        if (fineLocationGranted != null && fineLocationGranted) {
+                            // Precise location access granted.
+                            fusedLocationClient.getLastLocation()
+                                    .addOnSuccessListener((Activity) context, new OnSuccessListener<Location>() {
+                                        @Override
+                                        public void onSuccess(Location location) {
+                                            // Got last known location. In some rare situations this can be null.
+                                            if (location != null) {
+                                                String coord = location.getLongitude() + "," + location.getLatitude();
+                                                locationEdit.setText(coord);
+                                            }
+                                        }
+                                    });
+                        } else if (coarseLocationGranted != null && coarseLocationGranted) {
+                            // Only approximate location access granted.
+                        } else {
+                            utility.generalDialog("please give the app location permission and enable location");
+                        }
+                    });
+
+            locationPermissionRequest.launch(new String[] {
+                    android.Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION
+            });
+
+            return;
+        }
+        fusedLocationClient.getLastLocation()
+                .addOnSuccessListener((Activity) context, new OnSuccessListener<Location>() {
+                    @Override
+                    public void onSuccess(Location location) {
+                        // Got last known location. In some rare situations this can be null.
+                        if (location != null) {
+                            String coord = location.getLatitude() + "," + location.getLongitude();
+                            locationEdit.setText(coord);
+                        }
+                    }
+                });
+
     }
 }

@@ -1,7 +1,12 @@
 package com.edurole.ibuy.Models;
 
+import io.objectbox.annotation.Entity;
+import io.objectbox.annotation.Id;
+
+@Entity
 public class User {
-    private String id = null;
+    @Id
+    long id;
     private String role = null;
     private boolean status = false;
     private String Name = null;
