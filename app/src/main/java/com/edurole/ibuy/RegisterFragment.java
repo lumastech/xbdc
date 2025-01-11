@@ -1,4 +1,4 @@
-package com.edurole.ibuy.Register;
+package com.edurole.ibuy;
 
 import android.os.Bundle;
 
@@ -9,8 +9,6 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-
-import com.edurole.ibuy.R;
 
 
 public class RegisterFragment extends Fragment {
