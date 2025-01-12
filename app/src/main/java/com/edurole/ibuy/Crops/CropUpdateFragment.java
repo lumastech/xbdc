@@ -39,7 +39,7 @@ public class CropUpdateFragment extends Fragment {
     Utility utility;
     private static BoxStore boxStore;
     Box<Crop> itemBox;
-    String[] cropTypeList = getResources().getStringArray(R.array.tobaccoTypes);
+    String[] cropTypeList;
     ArrayAdapter<String> listAdapter;
 
     Button BSelectImage;
@@ -74,7 +74,7 @@ public class CropUpdateFragment extends Fragment {
         // Required empty public constructor
     }
 
-    public static CropUpdateFragment newInstance(String param1, String param2) {
+    public static CropUpdateFragment newInstance() {
         return new CropUpdateFragment();
     }
 
@@ -109,6 +109,7 @@ public class CropUpdateFragment extends Fragment {
         editVarietyEdit = view.findViewById(R.id.editVariety1);
         editSeedEdit = view.findViewById(R.id.editSeed1);
 
+        cropTypeList = getResources().getStringArray(R.array.tobaccoTypes);
         cropTypeEdit = view.findViewById(R.id.cropType1);
         listAdapter = new ArrayAdapter<String>(requireContext(), android.R.layout.simple_spinner_item, cropTypeList);
         listAdapter.setDropDownViewResource(android.R.layout.simple_dropdown_item_1line);
