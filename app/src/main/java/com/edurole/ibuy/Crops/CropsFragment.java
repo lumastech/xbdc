@@ -17,8 +17,8 @@ import android.widget.ImageButton;
 import android.widget.TextView;
 
 import com.edurole.ibuy.Contract.ContractAdapter;
-import com.edurole.ibuy.Contract.ContractFragment;
 import com.edurole.ibuy.Models.Contract;
+import com.edurole.ibuy.Models.Crop;
 import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.ObjectBox;
 import com.edurole.ibuy.R;
@@ -33,8 +33,8 @@ import io.objectbox.BoxStore;
 public class CropsFragment extends Fragment {
 
     private static BoxStore boxStore;
-    Box<Contract> itemBox;
-    List<Contract> list;
+    Box<Crop> itemBox;
+    List<Crop> list;
 
     RecyclerView usersListView;
     EditText searchEdit;
@@ -79,34 +79,35 @@ public class CropsFragment extends Fragment {
         noData = view.findViewById(R.id.no_data);
         addContractBtn = view.findViewById(R.id.add_contract_btn);
 
-        getContracts();
+        getCrops();
 
         addContractBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 if(navListener != null){
-                    navListener.onButtonClicked(R.id.nav_add_contract);
+                    navListener.onButtonClicked(R.id.nav_crop_update);
                 }
             }
         });
 
     }
 
-    public void getContracts(){
+    public void getCrops(){
 
         boxStore = ObjectBox.get();
-        itemBox = boxStore.boxFor(Contract.class);
+        itemBox = boxStore.boxFor(Crop.class);
         list = itemBox.getAll();
 
         if (!list.isEmpty()){
             noData.setVisibility(View.GONE);
             usersListView.setLayoutManager(new LinearLayoutManager(context));
-            usersListView.setAdapter(new ContractAdapter(context, list));
+            usersListView.setAdapter(new CropAdapter(context, list));
         }
     }
     @Override
     public void onAttach(@NonNull Context context) {
         super.onAttach(context);
+        this.context = context;
         if (context instanceof NavListener) {
             navListener = (NavListener) context;
         } else {

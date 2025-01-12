@@ -1,0 +1,171 @@
+{
+  "_note1": "KEEP THIS FILE! Check it into a version control system (VCS) like git.",
+  "_note2": "ObjectBox manages crucial IDs for your object model. See docs for details.",
+  "_note3": "If you have VCS merge conflicts, you must resolve them according to ObjectBox docs.",
+  "entities": [
+    {
+      "id": "1:8121198788843442831",
+      "lastPropertyId": "21:5704901488328232553",
+      "name": "User",
+      "properties": [
+        {
+          "id": "1:1601778518346096015",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:8720243129989333872",
+          "name": "role",
+          "type": 9
+        },
+        {
+          "id": "3:6145747018543445460",
+          "name": "status",
+          "type": 1
+        },
+        {
+          "id": "4:3491206167612941012",
+          "name": "Name",
+          "type": 9
+        },
+        {
+          "id": "5:7733376404225726228",
+          "name": "Town",
+          "type": 9
+        },
+        {
+          "id": "6:6915280392819391028",
+          "name": "Type",
+          "type": 9
+        },
+        {
+          "id": "7:2238323360340477423",
+          "name": "Phone",
+          "type": 9
+        },
+        {
+          "id": "8:4047575306516784216",
+          "name": "Location",
+          "type": 9
+        },
+        {
+          "id": "9:2921613364084501172",
+          "name": "Email",
+          "type": 9
+        },
+        {
+          "id": "10:6078768567992405656",
+          "name": "Gender",
+          "type": 9
+        },
+        {
+          "id": "11:51656768990181359",
+          "name": "Address",
+          "type": 9
+        },
+        {
+          "id": "12:5724702546040045321",
+          "name": "District",
+          "type": 9
+        },
+        {
+          "id": "13:3051116822553250513",
+          "name": "Province",
+          "type": 9
+        },
+        {
+          "id": "14:7792864067013179862",
+          "name": "Country",
+          "type": 9
+        },
+        {
+          "id": "15:5269080456398407282",
+          "name": "Username",
+          "type": 9
+        },
+        {
+          "id": "16:5146616114394286906",
+          "name": "uid",
+          "type": 9
+        },
+        {
+          "id": "17:3679670628693210972",
+          "name": "nrc",
+          "type": 9
+        },
+        {
+          "id": "18:5744096070696946609",
+          "name": "idImage",
+          "type": 9
+        },
+        {
+          "id": "19:4477454436636102213",
+          "name": "profileImage",
+          "type": 9
+        },
+        {
+          "id": "20:8101269316872212926",
+          "name": "created_by",
+          "type": 9
+        },
+        {
+          "id": "21:5704901488328232553",
+          "name": "sync_status",
+          "type": 9
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "2:8056124385268656770",
+      "lastPropertyId": "6:8227245465354774069",
+      "name": "Contract",
+      "properties": [
+        {
+          "id": "1:5704850300578849969",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:2079661416458504157",
+          "name": "nrc",
+          "type": 9
+        },
+        {
+          "id": "3:5902992768822586833",
+          "name": "year",
+          "type": 9
+        },
+        {
+          "id": "4:6950567643862922985",
+          "name": "hectares",
+          "type": 9
+        },
+        {
+          "id": "5:4436660870902056749",
+          "name": "crop",
+          "type": 9
+        },
+        {
+          "id": "6:8227245465354774069",
+          "name": "sync_status",
+          "type": 9
+        }
+      ],
+      "relations": []
+    }
+  ],
+  "lastEntityId": "2:8056124385268656770",
+  "lastIndexId": "0:0",
+  "lastRelationId": "0:0",
+  "lastSequenceId": "0:0",
+  "modelVersion": 5,
+  "modelVersionParserMinimum": 5,
+  "retiredEntityUids": [],
+  "retiredIndexUids": [],
+  "retiredPropertyUids": [],
+  "retiredRelationUids": [],
+  "version": 1
+}

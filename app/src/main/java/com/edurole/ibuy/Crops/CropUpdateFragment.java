@@ -11,6 +11,7 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
@@ -38,7 +39,7 @@ public class CropUpdateFragment extends Fragment {
     Utility utility;
     private static BoxStore boxStore;
     Box<Crop> itemBox;
-    String[] cropTypeList = {"Type1", "Type2", "Type3"};
+    String[] cropTypeList = getResources().getStringArray(R.array.tobaccoTypes);
     ArrayAdapter<String> listAdapter;
 
     Button BSelectImage;
@@ -114,6 +115,19 @@ public class CropUpdateFragment extends Fragment {
         cropTypeEdit.setAdapter(listAdapter);
         
         confirmBtn = view.findViewById(R.id.buttonSubmit);
+
+        cropTypeEdit.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> adapterView, View view, int pos, long id) {
+                String[] cropTypeList = getResources().getStringArray(R.array.tobaccoTypes);
+                crop.setCroptype(cropTypeList[pos]);
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> adapterView) {
+
+            }
+        });
 
         confirmBtn.setOnClickListener(new View.OnClickListener() {
             @Override

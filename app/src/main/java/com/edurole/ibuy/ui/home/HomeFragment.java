@@ -50,7 +50,7 @@ public class HomeFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 if(listener != null){
-                    listener.onButtonClicked(R.id.nav_update);
+                    listener.onButtonClicked(R.id.nav_crops);
                 }
             }
         });

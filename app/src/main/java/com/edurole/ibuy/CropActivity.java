@@ -132,18 +132,6 @@ public class CropActivity extends AppCompatActivity {
             }
         });
 
-        sponsorEdit.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> adapterView, View view, int pos, long id) {
-                String[] sponsorsList = getResources().getStringArray(R.array.sponsors);
-                crop.setSponsor(sponsorsList[pos]);
-            }
-
-            @Override
-            public void onNothingSelected(AdapterView<?> adapterView) {
-
-            }
-        });
 
         cropTypeEdit.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
@@ -405,10 +393,6 @@ public class CropActivity extends AppCompatActivity {
         if (crop.getCroptype().isEmpty()) {
             isValid = false;
             utility.setError(cropTypeEdit);
-        }
-        if (crop.getSponsor().isEmpty()) {
-            isValid = false;
-            utility.setError(sponsorEdit);
         }
         return isValid;
     }

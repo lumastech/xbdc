@@ -41,5 +41,17 @@
         android:label="New Contract"
         tools:layout="@layout/fragment_add_contract" />
 
+    <fragment
+        android:id="@+id/nav_crops"
+        android:name="com.edurole.ibuy.Crops.CropsFragment"
+        android:label="Crops"
+        tools:layout="@layout/fragment_crops" />
+
+    <fragment
+        android:id="@+id/nav_crop_update"
+        android:name="com.edurole.ibuy.Crops.CropUpdateFragment"
+        android:label="Update Crop"
+        tools:layout="@layout/fragment_crop_update" />
+
 
 </navigation>

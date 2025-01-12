@@ -8,15 +8,16 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.edurole.ibuy.Models.Contract;
+import com.edurole.ibuy.Models.Crop;
 import com.edurole.ibuy.R;
 
 import java.util.List;
 
 public class CropAdapter extends RecyclerView.Adapter<CropViewHolder> {
-    List<Contract> contracts;
+    List<Crop> contracts;
     Context context;
 
-    public CropAdapter(Context context, List<Contract> contracts) {
+    public CropAdapter(Context context, List<Crop> contracts) {
         this.contracts = contracts;
         this.context = context;
     }
