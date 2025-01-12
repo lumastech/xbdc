@@ -23,9 +23,22 @@ public class User {
     private String Username = null;
     public String uid = null;
     public String nrc = null;
+    public String sync_status;
     public String idImage = null;
     public String profileImage = null;
     public String created_by = null;
+
+    public User() {
+        this.sync_status = "Local";
+    }
+
+    public String getSync_status() {
+        return sync_status;
+    }
+
+    public void setSync_status(String sync_status) {
+        this.sync_status = sync_status;
+    }
 
     public long getId() {
         return id;

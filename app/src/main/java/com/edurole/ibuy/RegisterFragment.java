@@ -36,7 +36,6 @@ import android.widget.Spinner;
 import android.widget.Toast;
 
 import com.edurole.ibuy.Models.User;
-import com.edurole.ibuy.boxdb.ObjectBox;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.tasks.OnSuccessListener;
@@ -151,12 +150,6 @@ public class RegisterFragment extends Fragment {
         boxStore = ObjectBox.get();
         userBox = boxStore.boxFor(User.class);
 
-        List<User> usr = userBox.getAll();
-
-        for (User u : usr){
-            Log.e("debug", u.nrc);
-        }
-
         // PROVINCE SPINNER
         ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(context, R.array.provinceArray,
                 android.R.layout.simple_spinner_item);
@@ -236,7 +229,7 @@ public class RegisterFragment extends Fragment {
                     user.setProvince(province);
                     user.setDistrict(district);
                     user.setType(acounttype);
-//                  userBox.put(user);
+                    userBox.put(user);
                     utility.writeToFile("updateid", user.nrc);
                     if(listener != null){
                         listener.onButtonClicked(R.id.nav_update);

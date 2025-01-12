@@ -17,7 +17,7 @@ import com.edurole.ibuy.R;
 import com.edurole.ibuy.databinding.FragmentHomeBinding;
 
 public class HomeFragment extends Fragment {
-    View updateBtn, registerBtn, contractBtn;
+    View updateBtn, registerBtn, contractBtn, growersBtn;
     private NavListener listener;
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
@@ -35,6 +35,7 @@ public class HomeFragment extends Fragment {
         registerBtn = view.findViewById(R.id.register_farmer_bottom);
         updateBtn = view.findViewById(R.id.update_button);
         contractBtn = view.findViewById(R.id.contract_button);
+        growersBtn = view.findViewById(R.id.growers_button);
 
         registerBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -59,6 +60,15 @@ public class HomeFragment extends Fragment {
             public void onClick(View v) {
                 if(listener != null){
                     listener.onButtonClicked(R.id.nav_contract);
+                }
+            }
+        });
+
+        growersBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if(listener != null){
+                    listener.onButtonClicked(R.id.nav_growers);
                 }
             }
         });

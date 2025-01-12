@@ -1,19 +1,29 @@
 package com.edurole.ibuy.Models;
 
+import io.objectbox.annotation.Entity;
+import io.objectbox.annotation.Id;
+
+@Entity
 public class Crop {
-    private String nrc = null;
-    private String grower_id = null;
-    private String updated_by = null;
-    private String barn = null;
-    private String barnSize = null;
-    private String crop = null;
-    private String sheds = null;
-    private String croptype = null;
-    private String hectarage = null;
-    private String variety = null;
-    private String seed = null;
-    private String yield = null;
-    private String sponsor = null;
+    @Id long id;
+    public String nrc = null;
+    public String grower_id = null;
+    public String updated_by = null;
+    public String barn = null;
+    public String barnSize = null;
+    public String crop = null;
+    public String sheds = null;
+    public String croptype = null;
+    public String hectarage = null;
+    public String variety = null;
+    public String seed = null;
+    public String yield = null;
+
+    public Crop() {
+        this.sync_status = "Local";
+    }
+
+    public String sync_status;
 
     public String getSheds() {
         return sheds;
@@ -111,11 +121,4 @@ public class Crop {
         this.yield = yield;
     }
 
-    public String getSponsor() {
-        return sponsor;
-    }
-
-    public void setSponsor(String sponsor) {
-        this.sponsor = sponsor;
-    }
 }

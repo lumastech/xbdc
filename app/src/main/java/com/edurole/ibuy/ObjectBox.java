@@ -1,4 +1,4 @@
-package com.edurole.ibuy.boxdb;
+package com.edurole.ibuy;
 
 import android.content.Context;
 
