@@ -309,7 +309,7 @@ public class RegisterFragment extends Fragment {
             acounttype = "individual";
         }
 
-        if (user.getProvince().isEmpty()) {
+        if (user.getProvince() == null) {
             isValid = false;
             utility.setError(provinceSpinner);
         }
