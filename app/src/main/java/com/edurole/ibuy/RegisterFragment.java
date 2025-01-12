@@ -313,7 +313,7 @@ public class RegisterFragment extends Fragment {
             isValid = false;
             utility.setError(provinceSpinner);
         }
-        if (user.getDistrict().isEmpty()) {
+        if (user.getDistrict() == null) {
             isValid = false;
             utility.setError(districtSpinner);
         }
