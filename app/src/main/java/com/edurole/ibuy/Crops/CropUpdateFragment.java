@@ -23,16 +23,17 @@ import android.widget.Toast;
 import com.edurole.ibuy.Contract.AddContractFragment;
 import com.edurole.ibuy.Models.Contract;
 import com.edurole.ibuy.Models.Crop;
+import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.ObjectBox;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
+
+import java.util.Objects;
 
 import io.objectbox.Box;
 import io.objectbox.BoxStore;
 
 public class CropUpdateFragment extends Fragment {
-
-    EditText growerId, yearEdit, hectaresEdit, cropEdit;
 
     Button confirmBtn;
     Context context;
@@ -62,12 +63,12 @@ public class CropUpdateFragment extends Fragment {
     private EditText editSeedEdit;
 
     private Spinner cropTypeEdit;
-    private Spinner sponsorEdit;
 
     private String cropType = "";
-    private String sponsor = "";
 
     private Button submitCropBtn;
+
+    NavListener navListener;
     
     Crop crop;
     public CropUpdateFragment() {
@@ -99,6 +100,7 @@ public class CropUpdateFragment extends Fragment {
 
         boxStore = ObjectBox.get();
         itemBox = boxStore.boxFor(Crop.class);
+        crop =new Crop();
 
         nrcEdit = view.findViewById(R.id.editUID);
         barnsEdit = view.findViewById(R.id.barns);
@@ -109,18 +111,20 @@ public class CropUpdateFragment extends Fragment {
         editVarietyEdit = view.findViewById(R.id.editVariety1);
         editSeedEdit = view.findViewById(R.id.editSeed1);
 
-        cropTypeList = getResources().getStringArray(R.array.tobaccoTypes);
+        cropTypeList = context.getResources().getStringArray(R.array.tobaccoTypes);
         cropTypeEdit = view.findViewById(R.id.cropType1);
         listAdapter = new ArrayAdapter<String>(requireContext(), android.R.layout.simple_spinner_item, cropTypeList);
         listAdapter.setDropDownViewResource(android.R.layout.simple_dropdown_item_1line);
         cropTypeEdit.setAdapter(listAdapter);
-        
+
+        nrcEdit.setText(utility.readFile("updateid"));
+        utility.writeToFile("updateid", "");
         confirmBtn = view.findViewById(R.id.buttonSubmit);
 
         cropTypeEdit.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int pos, long id) {
-                String[] cropTypeList = getResources().getStringArray(R.array.tobaccoTypes);
+                String[] cropTypeList = context.getResources().getStringArray(R.array.tobaccoTypes);
                 crop.setCroptype(cropTypeList[pos]);
             }
 
@@ -134,9 +138,7 @@ public class CropUpdateFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 if (validateForm()){
-                    Crop crop = new Crop();
                     crop.nrc = nrcEdit.getText().toString().trim();
-                    crop.grower_id = growerId.getText().toString().trim();
                     crop.barn = barnsEdit.getText().toString().trim();
                     crop.barnSize = barnsizeEdit.getText().toString().trim();
                     crop.sheds = shedEdit.getText().toString().trim();
@@ -146,13 +148,8 @@ public class CropUpdateFragment extends Fragment {
                     crop.seed = editSeedEdit.getText().toString().trim();
 
                     itemBox.put(crop);
-
-                    growerId.setText("");
-                    yearEdit = view.findViewById(R.id.farming_season);
-                    hectaresEdit.setText("");
-                    cropEdit.setText("");
-
                     Toast.makeText(context, "Crop updated added.", Toast.LENGTH_SHORT).show();
+                    requireActivity().onBackPressed();
                 }
             }
         });

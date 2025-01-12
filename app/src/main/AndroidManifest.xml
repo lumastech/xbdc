@@ -58,7 +58,6 @@
             android:name="com.edurole.ibuy.LauncherActivity"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:exported="true"
-            android:label="@string/title_activity_launcher"
             android:theme="@style/Theme.ibuy.Fullscreen">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -68,9 +67,11 @@
         </activity>
         <activity
             android:name="com.edurole.ibuy.MainActivity2"
-            android:exported="true" /><activity
-            android:name="com.edurole.ibuy.MainActivity"
             android:exported="true" />
+        <activity
+            android:name="com.edurole.ibuy.MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.ibuy"/>
         <activity
             android:name="com.edurole.ibuy.LoginActivity"
             android:exported="false"

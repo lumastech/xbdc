@@ -163,7 +163,9 @@ public class RegisterFragment extends Fragment {
                 String[] provinces = getResources().getStringArray(R.array.provinceArray);
                 String province = provinces[position];
 
-                getResId(province, R.array.class);
+                if (!province.equals("Province")) {
+                    getResId(province, R.array.class);
+                }
 
                 // DISTRICT SPINNER
                 Spinner disSpinner = (Spinner) view.findViewById(R.id.districtSpinner);
@@ -232,7 +234,7 @@ public class RegisterFragment extends Fragment {
                     userBox.put(user);
                     utility.writeToFile("updateid", user.nrc);
                     if(listener != null){
-                        listener.onButtonClicked(R.id.nav_update);
+                        listener.onButtonClicked(R.id.nav_crop_update);
                     }
                 }
             }
