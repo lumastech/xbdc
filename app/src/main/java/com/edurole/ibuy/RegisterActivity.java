@@ -205,8 +205,6 @@ public class RegisterActivity extends AppCompatActivity {
                 if (validateForm()) {
                     user.setNrc(nrcEdit.getText().toString());
                     user.setName(growerNameEdit.getText().toString());
-                    user.setVZ(vzNumberEdit.getText().toString());
-                    user.setBUZ(buzNumberEdit.getText().toString());
                     user.setPhone(phoneEdit.getText().toString());
                     user.setEmail(emailEdit.getText().toString());
                     user.setAddress(addressEdit.getText().toString());
@@ -304,14 +302,7 @@ public class RegisterActivity extends AppCompatActivity {
             isValid = false;
             utility.setError(nrcEdit);
         }
-        // if (vzNumberEdit.getText().toString().isEmpty()){
-        // isValid = false;
-        // utility.setError(vzNumberEdit);
-        // }
-        // if (buzNumberEdit.getText().toString().isEmpty()){
-        // isValid = false;
-        // utility.setError(buzNumberEdit);
-        // }
+
         if (growerNameEdit.getText().toString().isEmpty()) {
             isValid = false;
             utility.setError(growerNameEdit);

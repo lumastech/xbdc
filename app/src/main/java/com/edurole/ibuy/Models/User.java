@@ -14,8 +14,6 @@ public class User {
     private String Type = null;
     private String Phone = null;
     private String Location = null;
-    private String VZ = null;
-    private String BUZ = null;
     private String Email = null;
     private String Gender = null;
     private String Address = null;
@@ -29,8 +27,12 @@ public class User {
     public String profileImage = null;
     public String created_by = null;
 
-    public String getId() {
+    public long getId() {
         return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
     }
 
     public String getCreated_by() {
@@ -49,9 +51,7 @@ public class User {
         this.status = status;
     }
 
-    public void setId(String id) {
-        this.id = id;
-    }
+
 
     public String getRole() {
         return role;
@@ -133,21 +133,6 @@ public class User {
         Location = location;
     }
 
-    public String getVZ() {
-        return VZ;
-    }
-
-    public void setVZ(String VZ) {
-        this.VZ = VZ;
-    }
-
-    public String getBUZ() {
-        return BUZ;
-    }
-
-    public void setBUZ(String BUZ) {
-        this.BUZ = BUZ;
-    }
 
     public String getEmail() {
         return Email;

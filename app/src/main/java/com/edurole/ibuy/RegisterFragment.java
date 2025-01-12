@@ -43,8 +43,10 @@ import com.google.android.gms.tasks.OnSuccessListener;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.List;
 import java.util.Objects;
 
+import io.objectbox.Box;
 import io.objectbox.BoxStore;
 
 
@@ -82,6 +84,7 @@ public class RegisterFragment extends Fragment {
     private RadioButton female;
     User user = null;
     private static BoxStore boxStore;
+    Box<User> userBox;
     String gender = "", province = "", district = "", acounttype = "";
 
     private Button buttonCapture;
@@ -92,6 +95,7 @@ public class RegisterFragment extends Fragment {
     public Spinner rProvince = null;
     Utility utility;
     Context context = null;
+    private NavListener listener;
 
     public RegisterFragment() {
         // Required empty public constructor
@@ -104,7 +108,7 @@ public class RegisterFragment extends Fragment {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        ObjectBox.init(context);
+        ObjectBox.init(getContext());
     }
 
     @Override
@@ -143,6 +147,15 @@ public class RegisterFragment extends Fragment {
         BSelectImage2 = view.findViewById(R.id.BSelectImage2);
         IVPreviewImage = view.findViewById(R.id.IVPreviewImage);
         idImage = view.findViewById(R.id.id_image_preview);
+
+        boxStore = ObjectBox.get();
+        userBox = boxStore.boxFor(User.class);
+
+        List<User> usr = userBox.getAll();
+
+        for (User u : usr){
+            Log.e("debug", u.nrc);
+        }
 
         // PROVINCE SPINNER
         ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(context, R.array.provinceArray,
@@ -206,6 +219,104 @@ public class RegisterFragment extends Fragment {
                 imageChooser();
             }
         });
+
+        registerBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (validateForm()) {
+                    user.setNrc(nrcEdit.getText().toString());
+                    user.setName(growerNameEdit.getText().toString());
+                    user.setPhone(phoneEdit.getText().toString());
+                    user.setEmail(emailEdit.getText().toString());
+                    user.setAddress(addressEdit.getText().toString());
+                    user.setTown(townEdit.getText().toString());
+                    user.setLocation(locationEdit.getText().toString());
+                    user.setCountry(countryEdit.getText().toString());
+                    user.setGender(gender);
+                    user.setProvince(province);
+                    user.setDistrict(district);
+                    user.setType(acounttype);
+//                  userBox.put(user);
+                    utility.writeToFile("updateid", user.nrc);
+                    if(listener != null){
+                        listener.onButtonClicked(R.id.nav_update);
+                    }
+                }
+            }
+        });
+    }
+
+    private boolean validateForm() {
+        boolean isValid = true;
+        utility.removeError(nrcEdit);
+        utility.removeError(growerNameEdit);
+        utility.removeError(phoneEdit);
+        utility.removeError(emailEdit);
+        utility.removeError(addressEdit);
+        utility.removeError(townEdit);
+        utility.removeError(locationEdit);
+        utility.removeError(countryEdit);
+
+        if (nrcEdit.getText().toString().isEmpty()) {
+            isValid = false;
+            utility.setError(nrcEdit);
+        }
+
+        if (growerNameEdit.getText().toString().isEmpty()) {
+            isValid = false;
+            utility.setError(growerNameEdit);
+        }
+        if (phoneEdit.getText().toString().isEmpty()) {
+            isValid = false;
+            utility.setError(phoneEdit);
+        }
+         if (emailEdit.getText().toString().isEmpty()){
+             isValid = false;
+             utility.setError(emailEdit);
+         }
+        if (addressEdit.getText().toString().isEmpty()) {
+            isValid = false;
+            utility.setError(addressEdit);
+        }
+        if (townEdit.getText().toString().isEmpty()) {
+            isValid = false;
+            utility.setError(townEdit);
+        }
+        // if (locationEdit.getText().toString().isEmpty()){
+        // isValid = false;
+        // utility.setError(locationEdit);
+        // }
+        if (countryEdit.getText().toString().isEmpty()) {
+            isValid = false;
+            utility.setError(countryEdit);
+        }
+
+        if (male.isChecked()) {
+            gender = "male";
+        } else {
+            gender = "female";
+        }
+
+        if (company.isChecked()) {
+            acounttype = "company";
+        } else {
+            acounttype = "individual";
+        }
+
+        if (user.getProvince().isEmpty()) {
+            isValid = false;
+            utility.setError(provinceSpinner);
+        }
+        if (user.getDistrict().isEmpty()) {
+            isValid = false;
+            utility.setError(districtSpinner);
+        }
+
+        if (profilePhotoPath.isEmpty() || idPhotoPath.isEmpty()) {
+            isValid = false;
+            utility.generalDialog("please capture profile and NRC Image!");
+        }
+        return isValid;
     }
 
     private void imageChooser() {
@@ -316,17 +427,28 @@ public class RegisterFragment extends Fragment {
 
             return;
         }
-        fusedLocationClient.getLastLocation()
-                .addOnSuccessListener((Activity) context, new OnSuccessListener<Location>() {
-                    @Override
-                    public void onSuccess(Location location) {
-                        // Got last known location. In some rare situations this can be null.
-                        if (location != null) {
-                            String coord = location.getLatitude() + "," + location.getLongitude();
-                            locationEdit.setText(coord);
-                        }
-                    }
-                });
 
+        fusedLocationClient.getLastLocation()
+            .addOnSuccessListener((Activity) context, new OnSuccessListener<Location>() {
+            @Override
+            public void onSuccess(Location location) {
+                // Got last known location. In some rare situations this can be null.
+                if (location != null) {
+                    String coord = location.getLatitude() + "," + location.getLongitude();
+                    locationEdit.setText(coord);
+                }
+            }
+        });
+    }
+
+    @Override
+    public void onAttach(@NonNull Context context) {
+        super.onAttach(context);
+        if (context instanceof NavListener) {
+            listener = (NavListener) context;
+        } else {
+            throw new RuntimeException(context.toString()
+                    + " must implement OnFragmentInteractionListener");
+        }
     }
 }

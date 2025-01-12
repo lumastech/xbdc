@@ -221,11 +221,11 @@ public class CropActivity extends AppCompatActivity {
                         assert response.body() != null;
                         ApiResponse res = response.body();
                         if (response.body().isSuccess()) {
-                            crop.setGrower_id(response.body().getUser().getId());
+//                            crop.setGrower_id(response.body().getUser().getId());
                             crop.setNrc(response.body().getUser().getNrc());
-                            crop.setGrower_id(response.body().getUser().getId());
+//                            crop.setGrower_id(response.body().getUser().getId());
                             growerName.setText(response.body().getUser().getName());
-                            tbxNumber.setText(response.body().getUser().getId());
+//                            tbxNumber.setText(response.body().getUser().getId());
                             nrcView.setText(response.body().getUser().getNrc());
                             showViews(true);
                         } else {
