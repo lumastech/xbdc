@@ -1,7 +1,6 @@
 package com.edurole.ibuy;
 
 import static android.app.Activity.RESULT_OK;
-import static com.edurole.ibuy.RegisterActivity.getResId;
 
 import android.Manifest;
 import android.app.Activity;
@@ -42,6 +41,7 @@ import com.google.android.gms.tasks.OnSuccessListener;
 
 import java.io.File;
 import java.io.IOException;
+import java.lang.reflect.Field;
 import java.util.List;
 import java.util.Objects;
 
@@ -239,6 +239,17 @@ public class RegisterFragment extends Fragment {
                 }
             }
         });
+    }
+
+    public static int getResId(String resName, Class<?> c) {
+
+        try {
+            Field idField = c.getDeclaredField(resName);
+            return idField.getInt(idField);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return -1;
+        }
     }
 
     private boolean validateForm() {

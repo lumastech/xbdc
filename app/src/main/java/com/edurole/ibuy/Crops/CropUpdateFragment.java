@@ -60,7 +60,6 @@ public class CropUpdateFragment extends Fragment {
     private EditText yieldsEdit;
     private EditText editHectarageEdit;
     private EditText editVarietyEdit;
-    private EditText editSeedEdit;
 
     private Spinner cropTypeEdit;
 
@@ -109,7 +108,6 @@ public class CropUpdateFragment extends Fragment {
         yieldsEdit = view.findViewById(R.id.editYield1);
         editHectarageEdit = view.findViewById(R.id.editHectarage1);
         editVarietyEdit = view.findViewById(R.id.editVariety1);
-        editSeedEdit = view.findViewById(R.id.editSeed1);
 
         cropTypeList = context.getResources().getStringArray(R.array.tobaccoTypes);
         cropTypeEdit = view.findViewById(R.id.cropType1);
@@ -145,7 +143,6 @@ public class CropUpdateFragment extends Fragment {
                     crop.yield = yieldsEdit.getText().toString().trim();
                     crop.hectarage = editHectarageEdit.getText().toString().trim();
                     crop.variety = editVarietyEdit.getText().toString().trim();
-                    crop.seed = editSeedEdit.getText().toString().trim();
 
                     itemBox.put(crop);
                     Toast.makeText(context, "Crop updated added.", Toast.LENGTH_SHORT).show();
@@ -212,14 +209,6 @@ public class CropUpdateFragment extends Fragment {
             valid = false;
         } else {
             editVarietyEdit.setError(null);
-        }
-
-        // Check if editSeedEdit is empty
-        if (editSeedEdit.getText().toString().trim().isEmpty()) {
-            editSeedEdit.setError("Seed type is required");
-            valid = false;
-        } else {
-            editSeedEdit.setError(null);
         }
 
         return valid;

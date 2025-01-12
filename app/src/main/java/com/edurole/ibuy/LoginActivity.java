@@ -101,8 +101,9 @@ public class LoginActivity extends AppCompatActivity {
                         RegisterResponse res = response.body();
                         if (response.body().isSuccess()){
                             utility.writeToFile("token", response.body().getToken());
-                            utility.writeToFile("user", new Gson().toJson(response.body().getUser()));
-                            startActivity(new Intent(context, MainActivity2.class));
+                            utility.writeToFile("username", response.body().getUser().getName());
+                            utility.writeToFile("userid", String.valueOf(response.body().getUser().getId()));
+                            startActivity(new Intent(context, MainActivity.class));
                         }else{
                             String message = "";
                             if (res.getMessage() != null){

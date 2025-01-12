@@ -15,29 +15,45 @@
 
                     <androidx.cardview.widget.CardView app:contentPadding="8dp" android:clickable="true" android:focusable="true" android:foreground="?android:attr/selectableItemBackground" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="8dp" app:cardCornerRadius="8dp" android:padding="16dp">
 
-                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-                            <ImageView android:layout_width="32dp" android:layout_height="32dp" android:background="@drawable/cercleshape" android:padding="10dp" android:layout_gravity="center" android:src="@drawable/ic_person_pin_white_24dp" />
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
 
-                            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginLeft="10dp">
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                                <ImageView android:layout_width="32dp" android:layout_height="32dp" android:background="@drawable/cercleshape" android:padding="10dp" android:layout_gravity="center" android:src="@drawable/ic_person_pin_white_24dp" />
 
-                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Welcome" />
+                                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginLeft="10dp">
 
-                                <TextView android:id="@+id/username" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="10pt" android:text=""/>
+                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Welcome" />
+
+                                    <TextView android:id="@+id/username" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="10pt" android:text=""/>
+                                </LinearLayout>
                             </LinearLayout>
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="1dp"
+                                android:background="@color/colorAccent"
+                                android:layout_marginVertical="4dp"/>
+                            <TextView android:clickable="true" android:focusable="true" android:foreground="?android:attr/selectableItemBackground" android:id="@+id/introduction" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/userWelcome" android:layout_alignParentStart="true" android:layout_weight="0.19" android:gravity="center" android:padding="10dp" android:text="Welcome to the iBuy mobile application. This application allows for the registration of growers, mobile access to information, filing inspection reports and requesting permits." android:textAlignment="center" android:textStyle="bold" />
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="1dp"
+                                android:background="@color/colorAccent"
+                                android:layout_marginVertical="4dp"/>
+
+                            <ImageView android:id="@+id/imageView2" android:layout_width="match_parent" android:layout_height="102dp" app:srcCompat="@drawable/ibuylogo" />
+
                         </LinearLayout>
+
                     </androidx.cardview.widget.CardView>
 
-                    <androidx.cardview.widget.CardView android:clickable="true" android:focusable="true" android:foreground="?android:attr/selectableItemBackground" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="8dp" android:padding="4dp" app:cardCornerRadius="8dp">
-
-                        <ImageView android:id="@+id/imageView2" android:layout_width="match_parent" android:layout_height="102dp" app:srcCompat="@drawable/ibuylogo" />
-                    </androidx.cardview.widget.CardView>
-
-                    <androidx.cardview.widget.CardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="8dp" app:cardCornerRadius="8dp" android:padding="16dp">
-
-                        <TextView android:clickable="true" android:focusable="true" android:foreground="?android:attr/selectableItemBackground" android:id="@+id/introduction" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/userWelcome" android:layout_alignParentStart="true" android:layout_weight="0.19" android:gravity="center" android:padding="10dp" android:text="Welcome to the iBuy mobile application. This application allows for the registration of growers, mobile access to information, filing inspection reports and requesting permits." android:textAlignment="center" android:textStyle="bold" />
-                    </androidx.cardview.widget.CardView>
-
-                    <androidx.cardview.widget.CardView android:clickable="true" android:focusable="true" android:foreground="?android:attr/selectableItemBackground" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="8dp" app:cardCornerRadius="8dp" android:padding="16dp">
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        app:cardCornerRadius="8dp"
+                        android:padding="16dp">
 
 
                         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">

@@ -40,7 +40,7 @@ public class Utility {
 
     public String readFile(String filename){
         SharedPreferences sharedPreferences = context.getSharedPreferences(filename, Context.MODE_PRIVATE);
-        return  sharedPreferences.getString(filename, "null");
+        return  sharedPreferences.getString(filename, null);
     }
 
     public void logout() {

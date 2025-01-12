@@ -26,7 +26,7 @@
     <fragment
         android:id="@+id/nav_contract"
         android:name="com.edurole.ibuy.Contract.ContractFragment"
-        android:label="Contract"
+        android:label="Contracts"
         tools:layout="@layout/fragment_contract" />
 
     <fragment
