@@ -120,7 +120,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
                 // sync crops
                 if (getCrops()){
                     for (Crop cp: crops){
-//                        postCrop(cp);
+                        postCrop(cp);
                     }
                 }
 
