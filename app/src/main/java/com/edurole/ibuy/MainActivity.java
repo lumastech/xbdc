@@ -1,5 +1,7 @@
 package com.edurole.ibuy;
 
+import static android.provider.CalendarContract.Reminders.query;
+
 import android.content.Context;
 import android.net.ConnectivityManager;
 import android.os.Bundle;
@@ -7,8 +9,11 @@ import android.view.Menu;
 
 import com.edurole.ibuy.Models.ApiResponse;
 import com.edurole.ibuy.Models.Contract;
+import com.edurole.ibuy.Models.Contract_;
 import com.edurole.ibuy.Models.Crop;
+import com.edurole.ibuy.Models.Crop_;
 import com.edurole.ibuy.Models.User;
+import com.edurole.ibuy.Models.User_;
 import com.google.android.material.navigation.NavigationView;
 
 import androidx.annotation.NonNull;
@@ -26,6 +31,7 @@ import java.util.Objects;
 
 import io.objectbox.Box;
 import io.objectbox.BoxStore;
+import io.objectbox.Property;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -125,7 +131,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         boolean pass = true;
         boxStore = ObjectBox.get();
         userBox = boxStore.boxFor(User.class);
-        growers = userBox.getAll();
+        growers = userBox.query().equal(User_.sync_status, "Local".getBytes()).build().find();
         if (growers.isEmpty()) pass=false;
         return  pass;
     }
@@ -133,7 +139,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         boolean pass = true;
         boxStore = ObjectBox.get();
         cropBox = boxStore.boxFor(Crop.class);
-        crops = cropBox.getAll();
+        crops = cropBox.query().equal(Crop_.sync_status, "Local".getBytes()).build().find();
         if (crops.isEmpty()) pass=false;
         return  pass;
     }
@@ -141,7 +147,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         boolean pass = true;
         boxStore = ObjectBox.get();
         contractBox = boxStore.boxFor(Contract.class);
-        contracts = contractBox.getAll();
+        contracts = contractBox.query().equal(Contract_.sync_status, "Local".getBytes()).build().find();
         if (growers.isEmpty()) pass=false;
         return  pass;
     }
