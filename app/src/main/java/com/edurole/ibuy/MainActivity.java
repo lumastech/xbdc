@@ -120,7 +120,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
                 // sync crops
                 if (getCrops()){
                     for (Crop cp: crops){
-                        postCrop(cp);
+//                        postCrop(cp);
                     }
                 }
 
@@ -166,7 +166,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         contractBox = boxStore.boxFor(Contract.class);
         contracts = contractBox.getAll();
 //        contracts = contractBox.query().equal(Contract_.sync_status, "Local".getBytes()).build().find();
-        if (growers.isEmpty()) pass=false;
+        if (contracts.isEmpty()) pass=false;
         return  pass;
     }
 
