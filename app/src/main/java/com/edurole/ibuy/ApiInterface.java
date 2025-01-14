@@ -55,7 +55,7 @@ public interface ApiInterface {
     Call<ApiResponse> postCrop(@Body Crop data, @Header("Authorization") String token);
 
     @Headers({"Content-Type: application/json", "accept: application/json"})
-    @POST("mobileapi/cropcreate")
+    @POST("mobileapi/contractcreate")
     Call<ApiResponse> postContract(@Body Contract data, @Header("Authorization") String token);
 
     // GET PROFILE -- use search route instead
