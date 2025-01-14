@@ -1,6 +1,7 @@
 package com.edurole.ibuy;
 
 import com.edurole.ibuy.Models.ApiResponse;
+import com.edurole.ibuy.Models.Contract;
 import com.edurole.ibuy.Models.Crop;
 import com.edurole.ibuy.Models.RegisterRequest;
 import com.edurole.ibuy.Models.RegisterResponse;
@@ -51,7 +52,11 @@ public interface ApiInterface {
     // UPDATE PROFILE
     @Headers({"Content-Type: application/json", "accept: application/json"})
     @POST("mobileapi/cropcreate")
-    Call<ApiResponse> cropUpdate(@Body Crop data, @Header("Authorization") String token);
+    Call<ApiResponse> postCrop(@Body Crop data, @Header("Authorization") String token);
+
+    @Headers({"Content-Type: application/json", "accept: application/json"})
+    @POST("mobileapi/cropcreate")
+    Call<ApiResponse> postContract(@Body Contract data, @Header("Authorization") String token);
 
     // GET PROFILE -- use search route instead
     @Headers({"Content-Type: application/json", "accept: application/json"})
