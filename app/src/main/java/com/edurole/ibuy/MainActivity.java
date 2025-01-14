@@ -1,18 +1,14 @@
 package com.edurole.ibuy;
 
-import static androidx.core.content.ContentProviderCompat.requireContext;
-
 import android.content.Context;
 import android.net.ConnectivityManager;
 import android.os.Bundle;
-import android.view.View;
 import android.view.Menu;
 
 import com.edurole.ibuy.Models.ApiResponse;
 import com.edurole.ibuy.Models.Contract;
 import com.edurole.ibuy.Models.Crop;
 import com.edurole.ibuy.Models.User;
-import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.navigation.NavigationView;
 
 import androidx.annotation.NonNull;
@@ -28,6 +24,8 @@ import com.edurole.ibuy.databinding.ActivityMainBinding;
 import java.util.List;
 import java.util.Objects;
 
+import io.objectbox.Box;
+import io.objectbox.BoxStore;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -43,6 +41,10 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     List<User> growers;
     List<Crop> crops;
     List<Contract> contracts;
+    private static BoxStore boxStore;
+    Box<User> userBox;
+    Box<Crop> cropBox;
+    Box<Contract> contractBox;
 
 
     @Override
@@ -53,6 +55,8 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         setContentView(binding.getRoot());
         context = getApplicationContext();
         utility = new Utility(context);
+
+        boxStore = ObjectBox.get();
 
         setSupportActionBar(binding.appBarMain.toolbar);
         DrawerLayout drawer = binding.drawerLayout;
@@ -93,15 +97,54 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         assert cm != null;
         // check for network
         if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnectedOrConnecting()){
+            if (getGrowers()){
+                for (User usr: growers){
+                    registerUser(usr);
+                }
+            }
 
+            // sync crops
+            if (getCrops()){
+                for (Crop cp: crops){
+                    postCrop(cp);
+                }
+            }
+
+            // sync crops
+            if (getCrops()){
+                for (Contract cp: contracts){
+                    postContract(cp);
+                }
+            }
         }else{
         }
     }
 
     // get from local json database
-    public void getGrowers(){}
-    public void getCrops(){}
-    public void getContracts(){}
+    public boolean getGrowers(){
+        boolean pass = true;
+        boxStore = ObjectBox.get();
+        userBox = boxStore.boxFor(User.class);
+        growers = userBox.getAll();
+        if (growers.isEmpty()) pass=false;
+        return  pass;
+    }
+    public boolean getCrops(){
+        boolean pass = true;
+        boxStore = ObjectBox.get();
+        cropBox = boxStore.boxFor(Crop.class);
+        crops = cropBox.getAll();
+        if (crops.isEmpty()) pass=false;
+        return  pass;
+    }
+    public boolean getContracts(){
+        boolean pass = true;
+        boxStore = ObjectBox.get();
+        contractBox = boxStore.boxFor(Contract.class);
+        contracts = contractBox.getAll();
+        if (growers.isEmpty()) pass=false;
+        return  pass;
+    }
 
     public void registerUser(User request){
         try {
