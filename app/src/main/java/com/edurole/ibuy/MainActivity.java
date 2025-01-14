@@ -5,6 +5,7 @@ import static android.provider.CalendarContract.Reminders.query;
 import android.content.Context;
 import android.net.ConnectivityManager;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.Menu;
 
 import com.edurole.ibuy.Models.ApiResponse;
@@ -65,7 +66,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         context = getApplicationContext();
         utility = new Utility(context);
 
-        boxStore = ObjectBox.get();
+        ObjectBox.init(context);
 
         setSupportActionBar(binding.appBarMain.toolbar);
         DrawerLayout drawer = binding.drawerLayout;
@@ -104,6 +105,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     // should be call in background
     public void synData() {
         executorService.execute(() -> {
+
             // Background thread for querying and updating database
             ConnectivityManager cm = getSystemService(ConnectivityManager.class);
             assert cm != null;
@@ -123,11 +125,14 @@ public class MainActivity extends AppCompatActivity implements NavListener {
                 }
 
                 // sync crops
-                if (getCrops()){
+
+                if (getContracts()){
                     for (Contract cp: contracts){
                         postContract(cp);
                     }
                 }
+            }else {
+                Log.e("loke", "wewewe");
             }
         });
 
@@ -138,9 +143,11 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     // get from local json database
     public boolean getGrowers(){
         boolean pass = true;
+        ObjectBox.init(context);
         boxStore = ObjectBox.get();
         userBox = boxStore.boxFor(User.class);
-        growers = userBox.query().equal(User_.sync_status, "Local".getBytes()).build().find();
+        growers = userBox.getAll();
+//        growers = userBox.query().equal(User_.sync_status, "Local".getBytes()).build().find();
         if (growers.isEmpty()) pass=false;
         return  pass;
     }
@@ -148,7 +155,8 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         boolean pass = true;
         boxStore = ObjectBox.get();
         cropBox = boxStore.boxFor(Crop.class);
-        crops = cropBox.query().equal(Crop_.sync_status, "Local".getBytes()).build().find();
+        crops = cropBox.getAll();
+//        crops = cropBox.query().equal(Crop_.sync_status, "Local".getBytes()).build().find();
         if (crops.isEmpty()) pass=false;
         return  pass;
     }
@@ -156,7 +164,8 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         boolean pass = true;
         boxStore = ObjectBox.get();
         contractBox = boxStore.boxFor(Contract.class);
-        contracts = contractBox.query().equal(Contract_.sync_status, "Local".getBytes()).build().find();
+        contracts = contractBox.getAll();
+//        contracts = contractBox.query().equal(Contract_.sync_status, "Local".getBytes()).build().find();
         if (growers.isEmpty()) pass=false;
         return  pass;
     }

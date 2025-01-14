@@ -6,7 +6,7 @@ import io.objectbox.annotation.Id;
 @Entity
 public class User {
     @Id
-    long id;
+    public long id;
     private String role = null;
     private boolean status = false;
     private String Name = null;
@@ -27,6 +27,7 @@ public class User {
     public String idImage = null;
     public String profileImage = null;
     public String created_by = null;
+
 
     public User() {
         this.sync_status = "Local";
