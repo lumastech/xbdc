@@ -80,7 +80,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_main);
         NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
         NavigationUI.setupWithNavController(navigationView, navController);
-        synData();
+        syncData();
     }
 
     @Override
@@ -103,39 +103,69 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     }
 
     // should be call in background
-    public void synData() {
-        executorService.execute(() -> {
+//    public void synData() {
+//        executorService.execute(() -> {
+//
+//            // Background thread for querying and updating database
+//            ConnectivityManager cm = getSystemService(ConnectivityManager.class);
+//            assert cm != null;
+//            // check for network
+//            if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnectedOrConnecting()){
+//                if (getGrowers()){
+//                    for (User usr: growers){
+//                        registerUser(usr);
+//                    }
+//                }
+//
+//                // sync crops
+//                if (getCrops()){
+//                    for (Crop cp: crops){
+//                        postCrop(cp);
+//                    }
+//                }
+//
+//                // sync crops
+//
+//                if (getContracts()){
+//                    for (Contract cp: contracts){
+//                        postContract(cp);
+//                    }
+//                }
+//            }else {
+//                Log.e("loke", "wewewe");
+//            }
+//        });
+//
+//    }
 
-            // Background thread for querying and updating database
-            ConnectivityManager cm = getSystemService(ConnectivityManager.class);
-            assert cm != null;
-            // check for network
-            if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnectedOrConnecting()){
-                if (getGrowers()){
-                    for (User usr: growers){
-                        registerUser(usr);
-                    }
-                }
+    public void syncData() {
+        syncGrowers();
+        syncCrops();
+        syncContracts();
+    }
 
-                // sync crops
-                if (getCrops()){
-                    for (Crop cp: crops){
-                        postCrop(cp);
-                    }
-                }
-
-                // sync crops
-
-                if (getContracts()){
-                    for (Contract cp: contracts){
-                        postContract(cp);
-                    }
-                }
-            }else {
-                Log.e("loke", "wewewe");
+    private void syncGrowers() {
+        if (getGrowers()) {
+            for (User usr : growers) {
+                registerUser(usr);
             }
-        });
+        }
+    }
 
+    private void syncCrops() {
+        if (getCrops()) {
+            for (Crop cp : crops) {
+                postCrop(cp);
+            }
+        }
+    }
+
+    private void syncContracts() {
+        if (getContracts()) {
+            for (Contract cp : contracts) {
+                postContract(cp);
+            }
+        }
     }
 
 
