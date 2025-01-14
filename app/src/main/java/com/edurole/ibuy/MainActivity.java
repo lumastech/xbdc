@@ -28,6 +28,8 @@ import com.edurole.ibuy.databinding.ActivityMainBinding;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 import io.objectbox.Box;
 import io.objectbox.BoxStore;
@@ -51,6 +53,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     Box<User> userBox;
     Box<Crop> cropBox;
     Box<Contract> contractBox;
+    private static final ExecutorService executorService = Executors.newSingleThreadExecutor();
 
 
     @Override
@@ -76,6 +79,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_main);
         NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
         NavigationUI.setupWithNavController(navigationView, navController);
+        synData();
     }
 
     @Override
@@ -99,32 +103,37 @@ public class MainActivity extends AppCompatActivity implements NavListener {
 
     // should be call in background
     public void synData() {
-        ConnectivityManager cm = getSystemService(ConnectivityManager.class);
-        assert cm != null;
-        // check for network
-        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnectedOrConnecting()){
-            if (getGrowers()){
-                for (User usr: growers){
-                    registerUser(usr);
+        executorService.execute(() -> {
+            // Background thread for querying and updating database
+            ConnectivityManager cm = getSystemService(ConnectivityManager.class);
+            assert cm != null;
+            // check for network
+            if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnectedOrConnecting()){
+                if (getGrowers()){
+                    for (User usr: growers){
+                        registerUser(usr);
+                    }
                 }
-            }
 
-            // sync crops
-            if (getCrops()){
-                for (Crop cp: crops){
-                    postCrop(cp);
+                // sync crops
+                if (getCrops()){
+                    for (Crop cp: crops){
+                        postCrop(cp);
+                    }
                 }
-            }
 
-            // sync crops
-            if (getCrops()){
-                for (Contract cp: contracts){
-                    postContract(cp);
+                // sync crops
+                if (getCrops()){
+                    for (Contract cp: contracts){
+                        postContract(cp);
+                    }
                 }
             }
-        }else{
-        }
+        });
+
     }
+
+
 
     // get from local json database
     public boolean getGrowers(){
@@ -163,9 +172,8 @@ public class MainActivity extends AppCompatActivity implements NavListener {
 
                     if (response.isSuccessful()){
                         if (response.body() != null) {
-                            // on success, update local data status to online
-
-
+                            request.sync_status = "Synced";  // Change sync status
+                            userBox.put(request);  // Save updated user
                         }
 //                        dialog.dismiss();
                     }
@@ -213,7 +221,8 @@ public class MainActivity extends AppCompatActivity implements NavListener {
                     if (response.isSuccessful()){
                         if (response.body() != null) {
                             // on success, update local data status to online
-
+                            request.sync_status = "Synced";  // Change sync status
+                            cropBox.put(request);
 
                         }
 //                        dialog.dismiss();
@@ -262,7 +271,8 @@ public class MainActivity extends AppCompatActivity implements NavListener {
                     if (response.isSuccessful()){
                         if (response.body() != null) {
                             // on success, update local data status to online
-
+                            request.sync_status = "Synced";  // Change sync status
+                            contractBox.put(request);
 
                         }
 //                        dialog.dismiss();
