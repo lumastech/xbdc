@@ -17,6 +17,7 @@ import android.widget.ImageButton;
 import android.widget.TextView;
 
 import com.edurole.ibuy.Models.User;
+import com.edurole.ibuy.Models.User_;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
 import com.edurole.ibuy.ObjectBox;
@@ -25,6 +26,7 @@ import java.util.List;
 
 import io.objectbox.Box;
 import io.objectbox.BoxStore;
+import io.objectbox.query.Query;
 
 public class GrowersFragment extends Fragment {
 
@@ -80,6 +82,8 @@ public class GrowersFragment extends Fragment {
         boxStore = ObjectBox.get();
         userBox = boxStore.boxFor(User.class);
         users = userBox.getAll();
+
+
 
         if (!users.isEmpty()){
             noData.setVisibility(View.GONE);
