@@ -14,6 +14,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
+import com.edurole.ibuy.DataSync;
 import com.edurole.ibuy.Models.Contract;
 import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.ObjectBox;
@@ -30,6 +31,7 @@ public class AddContractFragment extends Fragment {
     Button confirmBtn;
     Context context;
     Utility utility;
+    DataSync dataSync;
     private static BoxStore boxStore;
     Box<Contract> itemBox;
     public AddContractFragment() {
@@ -58,6 +60,7 @@ public class AddContractFragment extends Fragment {
         context = getContext();
         utility = new Utility(context);
         ObjectBox.init(context);
+        dataSync = new DataSync(context);
 
         boxStore = ObjectBox.get();
         itemBox = boxStore.boxFor(Contract.class);
@@ -85,7 +88,9 @@ public class AddContractFragment extends Fragment {
                     hectaresEdit.setText("");
                     cropEdit.setText("");
 
+
                     Toast.makeText(context, "Contract added.", Toast.LENGTH_SHORT).show();
+                    dataSync.syncContracts();
                 }
             }
         });

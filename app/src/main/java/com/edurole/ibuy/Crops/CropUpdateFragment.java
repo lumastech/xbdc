@@ -21,6 +21,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.edurole.ibuy.Contract.AddContractFragment;
+import com.edurole.ibuy.DataSync;
 import com.edurole.ibuy.Models.Contract;
 import com.edurole.ibuy.Models.Crop;
 import com.edurole.ibuy.NavListener;
@@ -68,6 +69,7 @@ public class CropUpdateFragment extends Fragment {
     private Button submitCropBtn;
 
     NavListener navListener;
+    DataSync dataSync;
     
     Crop crop;
     public CropUpdateFragment() {
@@ -96,6 +98,7 @@ public class CropUpdateFragment extends Fragment {
         context = getContext();
         utility = new Utility(context);
         ObjectBox.init(context);
+        dataSync = new DataSync(context);
 
         boxStore = ObjectBox.get();
         itemBox = boxStore.boxFor(Crop.class);
@@ -146,6 +149,7 @@ public class CropUpdateFragment extends Fragment {
 
                     itemBox.put(crop);
                     Toast.makeText(context, "Crop updated added.", Toast.LENGTH_SHORT).show();
+                    dataSync.syncCrops();
                     requireActivity().onBackPressed();
                 }
             }

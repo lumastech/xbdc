@@ -95,6 +95,7 @@ public class RegisterFragment extends Fragment {
     Utility utility;
     Context context = null;
     private NavListener listener;
+    private DataSync dataSync;
 
     public RegisterFragment() {
         // Required empty public constructor
@@ -124,6 +125,7 @@ public class RegisterFragment extends Fragment {
         context = getContext();
         utility = new Utility(context);
         user = new User();
+        dataSync = new DataSync(context);
 
         nrcEdit = view.findViewById(R.id.editUID);
         company = view.findViewById(R.id.company);
@@ -233,6 +235,7 @@ public class RegisterFragment extends Fragment {
                     user.setType(acounttype);
                     userBox.put(user);
                     utility.writeToFile("updateid", user.nrc);
+                    dataSync.syncGrowers();
                     if(listener != null){
                         listener.onButtonClicked(R.id.nav_crop_update);
                     }
