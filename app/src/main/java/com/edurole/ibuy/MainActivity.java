@@ -46,6 +46,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     NavController navController;
     Utility utility;
     Context context;
+    DataSync dataSync;
 
     List<User> growers;
     List<Crop> crops;
@@ -54,6 +55,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     Box<User> userBox;
     Box<Crop> cropBox;
     Box<Contract> contractBox;
+
     private static final ExecutorService executorService = Executors.newSingleThreadExecutor();
 
 
@@ -65,8 +67,9 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         setContentView(binding.getRoot());
         context = getApplicationContext();
         utility = new Utility(context);
-
         ObjectBox.init(context);
+        dataSync = new DataSync(context);
+        dataSync.syncData();
 
         setSupportActionBar(binding.appBarMain.toolbar);
         DrawerLayout drawer = binding.drawerLayout;
@@ -80,7 +83,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_main);
         NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
         NavigationUI.setupWithNavController(navigationView, navController);
-        syncData();
+//        syncData();
     }
 
     @Override
@@ -109,61 +112,47 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     }
 
     private void syncGrowers() {
-        if (getGrowers()) {
-            for (User usr : growers) {
-                registerUser(usr);
+        try {
+            ObjectBox.init(context);
+            boxStore = ObjectBox.get();
+            userBox = boxStore.boxFor(User.class);
+            growers = userBox.getAll();
+//        growers = userBox.query().equal(User_.sync_status, "Local".getBytes()).build().find();
+            if (!growers.isEmpty()) {
+                for (User usr : growers) {
+                    registerUser(usr);
+                }
             }
-        }
+        } catch (Exception ignored) {}
     }
 
     private void syncCrops() {
-        if (getCrops()) {
-            for (Crop cp : crops) {
-                postCrop(cp);
-            }
-        }
+       try {
+           boxStore = ObjectBox.get();
+           cropBox = boxStore.boxFor(Crop.class);
+           crops = cropBox.getAll();
+//        crops = cropBox.query().equal(Crop_.sync_status, "Local".getBytes()).build().find();
+           if (!crops.isEmpty()) {
+               for (Crop cp : crops) {
+                   postCrop(cp);
+               }
+           }
+       } catch (Exception ignored) { }
     }
 
     private void syncContracts() {
-        if (getContracts()) {
-            for (Contract cp : contracts) {
-                postContract(cp);
-            }
-        }
-    }
-
-
-
-    // get from local json database
-    public boolean getGrowers(){
-        boolean pass = true;
-        ObjectBox.init(context);
-        boxStore = ObjectBox.get();
-        userBox = boxStore.boxFor(User.class);
-        growers = userBox.getAll();
-//        growers = userBox.query().equal(User_.sync_status, "Local".getBytes()).build().find();
-        if (growers.isEmpty()) pass=false;
-        return  pass;
-    }
-    public boolean getCrops(){
-        boolean pass = true;
-        boxStore = ObjectBox.get();
-        cropBox = boxStore.boxFor(Crop.class);
-        crops = cropBox.getAll();
-//        crops = cropBox.query().equal(Crop_.sync_status, "Local".getBytes()).build().find();
-        if (crops.isEmpty()) pass=false;
-        return  pass;
-    }
-    public boolean getContracts(){
-        boolean pass = true;
-        boxStore = ObjectBox.get();
-        contractBox = boxStore.boxFor(Contract.class);
-        contracts = contractBox.getAll();
+        try {
+            boxStore = ObjectBox.get();
+            contractBox = boxStore.boxFor(Contract.class);
+            contracts = contractBox.getAll();
 //        contracts = contractBox.query().equal(Contract_.sync_status, "Local".getBytes()).build().find();
-        if (contracts.isEmpty()) pass=false;
-        return  pass;
+            if (!contracts.isEmpty()) {
+                for (Contract cp : contracts) {
+                    postContract(cp);
+                }
+            }
+        } catch (Exception ignored) {}
     }
-
 
 
 
