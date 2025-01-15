@@ -102,42 +102,6 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         navController.navigate(id);
     }
 
-    // should be call in background
-//    public void synData() {
-//        executorService.execute(() -> {
-//
-//            // Background thread for querying and updating database
-//            ConnectivityManager cm = getSystemService(ConnectivityManager.class);
-//            assert cm != null;
-//            // check for network
-//            if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnectedOrConnecting()){
-//                if (getGrowers()){
-//                    for (User usr: growers){
-//                        registerUser(usr);
-//                    }
-//                }
-//
-//                // sync crops
-//                if (getCrops()){
-//                    for (Crop cp: crops){
-//                        postCrop(cp);
-//                    }
-//                }
-//
-//                // sync crops
-//
-//                if (getContracts()){
-//                    for (Contract cp: contracts){
-//                        postContract(cp);
-//                    }
-//                }
-//            }else {
-//                Log.e("loke", "wewewe");
-//            }
-//        });
-//
-//    }
-
     public void syncData() {
         syncGrowers();
         syncCrops();
@@ -199,6 +163,9 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         if (contracts.isEmpty()) pass=false;
         return  pass;
     }
+
+
+
 
     public void registerUser(User request){
         try {
@@ -345,6 +312,11 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         } catch (Exception ignored) {
 
         }
+
+    }
+
+    // POST FILES
+    public void fileUpload(){
 
     }
 }
