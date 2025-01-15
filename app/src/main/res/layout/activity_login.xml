@@ -52,7 +52,7 @@
                 android:layout_marginBottom="8dp"
                 android:drawableStart="@drawable/baseline_account_box_24"
                 android:drawablePadding="8dp"
-                android:text="admin"
+                android:text=""
                 android:hint="@string/username" />
 
             <EditText
@@ -64,8 +64,8 @@
                 android:drawableStart="@drawable/baseline_lock_24"
                 android:inputType="textPassword"
                 android:drawablePadding="8dp"
-                android:text="PASSWORD"
-                android:hint="****" />
+                android:text=""
+                android:hint="*******" />
 
             <Button
                 android:id="@+id/login_btn"
