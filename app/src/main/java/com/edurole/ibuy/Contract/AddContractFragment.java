@@ -1,6 +1,7 @@
 package com.edurole.ibuy.Contract;
 
 import android.content.Context;
+import android.os.Build;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -10,8 +11,11 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Spinner;
 import android.widget.Toast;
 
 import com.edurole.ibuy.DataSync;
@@ -21,19 +25,27 @@ import com.edurole.ibuy.ObjectBox;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
 
+import java.time.Year;
+
 import io.objectbox.Box;
 import io.objectbox.BoxStore;
 
 
 public class AddContractFragment extends Fragment {
-    EditText growerId, yearEdit, hectaresEdit, cropEdit;
+    EditText growerId, hectaresEdit;
 
     Button confirmBtn;
+    Contract contract;
     Context context;
     Utility utility;
     DataSync dataSync;
     private static BoxStore boxStore;
     Box<Contract> itemBox;
+    String[] cropTypeList, seasons;
+
+    private Spinner cropTypeEdit;
+    private Spinner yearSpinner;
+    ArrayAdapter<String> listAdapter;
     public AddContractFragment() {
         // Required empty public constructor
     }
@@ -60,37 +72,66 @@ public class AddContractFragment extends Fragment {
         context = getContext();
         utility = new Utility(context);
         ObjectBox.init(context);
+        contract = new Contract();
+        seasonGen();
         dataSync = new DataSync(context);
 
         boxStore = ObjectBox.get();
         itemBox = boxStore.boxFor(Contract.class);
 
         growerId = view.findViewById(R.id.grower);
-        yearEdit = view.findViewById(R.id.farming_season);
         hectaresEdit = view.findViewById(R.id.hectarage);
-        cropEdit = view.findViewById(R.id.cropType);
+//        cropEdit = view.findViewById(R.id.cropType);
         confirmBtn = view.findViewById(R.id.confirm_btn);
+
+        cropTypeList = context.getResources().getStringArray(R.array.tobaccoTypes);
+        cropTypeEdit = view.findViewById(R.id.cropType1);
+        listAdapter = new ArrayAdapter<String>(requireContext(), android.R.layout.simple_spinner_item, cropTypeList);
+        listAdapter.setDropDownViewResource(android.R.layout.simple_dropdown_item_1line);
+        cropTypeEdit.setAdapter(listAdapter);
+
+        seasonGen();
+        yearSpinner = view.findViewById(R.id.yearSpinner);
+        listAdapter = new ArrayAdapter<String>(requireContext(), android.R.layout.simple_spinner_item, seasons);
+        listAdapter.setDropDownViewResource(android.R.layout.simple_dropdown_item_1line);
+        yearSpinner.setAdapter(listAdapter);
+
+        cropTypeEdit.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> adapterView, View view, int pos, long id) {
+                String[] cropTypeList = context.getResources().getStringArray(R.array.tobaccoTypes);
+                contract.crop = cropTypeList[pos];
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> adapterView) {
+
+            }
+        });
+
+        yearSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> adapterView, View view, int pos, long id) {
+                contract.year = seasons[pos];
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> adapterView) {
+
+            }
+        });
 
         confirmBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 if (validateForm()){
-                    Contract contract = new Contract();
+                    contract = new Contract();
                     contract.nrc = growerId.getText().toString().trim();
-                    contract.year = yearEdit.getText().toString().trim();
                     contract.hectares = hectaresEdit.getText().toString().trim();
-                    contract.crop = cropEdit.getText().toString().trim();
-
                     itemBox.put(contract);
-
                     growerId.setText("");
-                    yearEdit = view.findViewById(R.id.farming_season);
                     hectaresEdit.setText("");
-                    cropEdit.setText("");
-
-
                     Toast.makeText(context, "Contract added.", Toast.LENGTH_SHORT).show();
-                    dataSync.syncContracts();
                 }
             }
         });
@@ -107,14 +148,6 @@ public class AddContractFragment extends Fragment {
             growerId.setError(null);
         }
 
-        // Check if farmingSeason is empty
-        if (yearEdit.getText().toString().trim().isEmpty()) {
-            yearEdit.setError("Farming season is required");
-            valid = false;
-        } else {
-            yearEdit.setError(null);
-        }
-
         // Check if hectarage is empty
         if (hectaresEdit.getText().toString().trim().isEmpty()) {
             hectaresEdit.setError("Hectarage is required");
@@ -123,14 +156,20 @@ public class AddContractFragment extends Fragment {
             hectaresEdit.setError(null);
         }
 
-        // Check if cropType is empty
-        if (cropEdit.getText().toString().trim().isEmpty()) {
-            cropEdit.setError("Crop type is required");
-            valid = false;
-        } else {
-            cropEdit.setError(null);
-        }
-
         return valid;
+    }
+
+    private void seasonGen(){
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            seasons[0] = String.valueOf(Year.now().getValue());
+        }
+        seasons[1] = "2024";
+        seasons[2] = "2025";
+        seasons[3] = "2026";
+        seasons[4] = "2027";
+        seasons[5] = "2028";
+        seasons[6] = "2029";
+        seasons[7] = "2030";
+        seasons[8] = "2031";
     }
 }

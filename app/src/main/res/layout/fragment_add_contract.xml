@@ -46,17 +46,17 @@
                 android:textColor="@color/input_login"
                 android:textColorHint="@color/input_login_hint" />
 
-            <EditText
-                android:id="@+id/farming_season"
+            <Spinner
+                android:id="@+id/yearSpinner"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
                 android:background="@drawable/bg_oultline"
-                android:hint="Farming season"
-                android:inputType="text"
-                android:padding="10dp"
-                android:textColor="@color/input_login"
-                android:textColorHint="@color/input_login_hint" />
+                android:padding="8dp"
+                android:hint="Crop"
+                android:gravity="center"
+                android:ems="10"
+                android:textAlignment="center"
+                android:layout_marginTop="10dp"/>
 
             <EditText
                 android:id="@+id/hectarage"
@@ -70,17 +70,30 @@
                 android:textColor="@color/input_login"
                 android:textColorHint="@color/input_login_hint" />
 
-            <EditText
-                android:id="@+id/cropType"
+            <Spinner
+                android:id="@+id/cropType1"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
                 android:background="@drawable/bg_oultline"
-                android:hint="CROP TYPE"
-                android:inputType="text"
-                android:padding="10dp"
-                android:textColor="@color/input_login"
-                android:textColorHint="@color/input_login_hint" />
+                android:padding="8dp"
+                android:hint="Crop"
+                android:gravity="center"
+                android:ems="10"
+                android:textAlignment="center"
+                android:layout_marginTop="10dp"/>
+
+
+<!--            <EditText-->
+<!--                android:id="@+id/cropType"-->
+<!--                android:layout_width="fill_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_marginBottom="10dp"-->
+<!--                android:background="@drawable/bg_oultline"-->
+<!--                android:hint="CROP TYPE"-->
+<!--                android:inputType="text"-->
+<!--                android:padding="10dp"-->
+<!--                android:textColor="@color/input_login"-->
+<!--                android:textColorHint="@color/input_login_hint" />-->
 
             <!-- Login Button -->
 
