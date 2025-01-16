@@ -25,7 +25,7 @@ public class CropAdapter extends RecyclerView.Adapter<CropViewHolder> {
     @NonNull
     @Override
     public CropViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        return new CropViewHolder(LayoutInflater.from(context).inflate(R.layout.grower_item, parent, false));
+        return new CropViewHolder(LayoutInflater.from(context).inflate(R.layout.crop_item, parent, false));
     }
 
     @Override

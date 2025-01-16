@@ -24,7 +24,7 @@ public class ContractAdapter extends RecyclerView.Adapter<ContractViewHolder> {
     @NonNull
     @Override
     public ContractViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        return new ContractViewHolder(LayoutInflater.from(context).inflate(R.layout.grower_item, parent, false));
+        return new ContractViewHolder(LayoutInflater.from(context).inflate(R.layout.crop_item, parent, false));
     }
 
     @Override
