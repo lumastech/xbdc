@@ -26,6 +26,9 @@ import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
 
 import java.time.Year;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 import io.objectbox.Box;
 import io.objectbox.BoxStore;
@@ -46,6 +49,7 @@ public class AddContractFragment extends Fragment {
     private Spinner cropTypeEdit;
     private Spinner yearSpinner;
     ArrayAdapter<String> listAdapter;
+    List<String> seasonList = new ArrayList<>(Arrays.asList("2024", "2025", "2026", "2027", "2028", "2029", "2030", "2031"));
     public AddContractFragment() {
         // Required empty public constructor
     }
@@ -73,7 +77,6 @@ public class AddContractFragment extends Fragment {
         utility = new Utility(context);
         ObjectBox.init(context);
         contract = new Contract();
-        seasonGen();
         dataSync = new DataSync(context);
 
         boxStore = ObjectBox.get();
@@ -90,9 +93,8 @@ public class AddContractFragment extends Fragment {
         listAdapter.setDropDownViewResource(android.R.layout.simple_dropdown_item_1line);
         cropTypeEdit.setAdapter(listAdapter);
 
-        seasonGen();
         yearSpinner = view.findViewById(R.id.yearSpinner);
-        listAdapter = new ArrayAdapter<String>(requireContext(), android.R.layout.simple_spinner_item, seasons);
+        listAdapter = new ArrayAdapter<String>(requireContext(), android.R.layout.simple_spinner_item, seasonList);
         listAdapter.setDropDownViewResource(android.R.layout.simple_dropdown_item_1line);
         yearSpinner.setAdapter(listAdapter);
 
@@ -112,7 +114,7 @@ public class AddContractFragment extends Fragment {
         yearSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int pos, long id) {
-                contract.year = seasons[pos];
+                contract.year = seasonList.get(pos);
             }
 
             @Override
@@ -157,19 +159,5 @@ public class AddContractFragment extends Fragment {
         }
 
         return valid;
-    }
-
-    private void seasonGen(){
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            seasons[0] = String.valueOf(Year.now().getValue());
-        }
-        seasons[1] = "2024";
-        seasons[2] = "2025";
-        seasons[3] = "2026";
-        seasons[4] = "2027";
-        seasons[5] = "2028";
-        seasons[6] = "2029";
-        seasons[7] = "2030";
-        seasons[8] = "2031";
     }
 }

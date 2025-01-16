@@ -12,12 +12,14 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
 import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.Models.User_;
+import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
 import com.edurole.ibuy.ObjectBox;
@@ -41,6 +43,8 @@ public class GrowersFragment extends Fragment {
     Context context;
     Utility utility;
     TextView noData;
+    Button addGrowertBtn;
+    NavListener navListener;
 
     public GrowersFragment() {
         // Required empty public constructor
@@ -73,8 +77,18 @@ public class GrowersFragment extends Fragment {
         searchBtn = view.findViewById(R.id.search_btn);
         searchEdit = view.findViewById(R.id.searchEdit);
         noData = view.findViewById(R.id.no_data);
+        addGrowertBtn = view.findViewById(R.id.add_contract_btn);
 
         getGrowers();
+
+        addGrowertBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if(navListener != null){
+                    navListener.onButtonClicked(R.id.nav_register);
+                }
+            }
+        });
     }
 
     public void getGrowers(){
@@ -89,6 +103,18 @@ public class GrowersFragment extends Fragment {
             noData.setVisibility(View.GONE);
             usersListView.setLayoutManager(new LinearLayoutManager(context));
             usersListView.setAdapter(new UserAdapter(context, users));
+        }
+    }
+
+    @Override
+    public void onAttach(@NonNull Context context) {
+        super.onAttach(context);
+        this.context = context;
+        if (context instanceof NavListener) {
+            navListener = (NavListener) context;
+        } else {
+            throw new RuntimeException(context.toString()
+                    + " must implement OnFragmentInteractionListener");
         }
     }
 }

@@ -68,6 +68,7 @@
                 android:inputType="text"
                 android:padding="10dp"
                 android:textColor="@color/input_login"
+                android:layout_marginTop="10dp"
                 android:textColorHint="@color/input_login_hint" />
 
             <Spinner

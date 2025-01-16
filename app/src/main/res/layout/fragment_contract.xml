@@ -40,7 +40,7 @@
                 android:drawableLeft="@drawable/baseline_add_24"
                 android:drawableTint="@color/green_300"
                 android:backgroundTint="@color/gold"
-                android:layout_marginLeft="31dp"
+                android:layout_marginLeft="16dp"
                 android:text="New"
                 android:textSize="8pt" />
         </LinearLayout>
