@@ -35,7 +35,7 @@ import io.objectbox.BoxStore;
 
 
 public class AddContractFragment extends Fragment {
-    EditText growerId, hectaresEdit;
+    EditText growerId, hectaresEdit, tpinEdit, dobEdit, tbzidEdit, clubEdit;
 
     Button confirmBtn;
     Contract contract;
@@ -127,13 +127,19 @@ public class AddContractFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 if (validateForm()){
-                    contract = new Contract();
+//                    contract = new Contract();
                     contract.nrc = growerId.getText().toString().trim();
                     contract.hectares = hectaresEdit.getText().toString().trim();
+                    contract.tbznumber = tbzidEdit.getText().toString().trim();
+                    contract.dob = dobEdit.getText().toString().trim();
+                    contract.tpin = tpinEdit.getText().toString().trim();
+                    contract.club = clubEdit.getText().toString().trim();
                     itemBox.put(contract);
+                    dataSync.syncContracts();
                     growerId.setText("");
                     hectaresEdit.setText("");
                     Toast.makeText(context, "Contract added.", Toast.LENGTH_SHORT).show();
+
                 }
             }
         });
@@ -156,6 +162,38 @@ public class AddContractFragment extends Fragment {
             valid = false;
         } else {
             hectaresEdit.setError(null);
+        }
+
+        // Check if tbs number is empty
+        if (tbzidEdit.getText().toString().trim().isEmpty()) {
+            tbzidEdit.setError("TBZ Number is required");
+            valid = false;
+        } else {
+            tbzidEdit.setError(null);
+        }
+
+        // Check if T-PIN is empty
+        if (tpinEdit.getText().toString().trim().isEmpty()) {
+            tpinEdit.setError("T-PIN is required");
+            valid = false;
+        } else {
+            tpinEdit.setError(null);
+        }
+
+        // Check if date of birth is empty
+        if (dobEdit.getText().toString().trim().isEmpty()) {
+            dobEdit.setError("Date of birth is required");
+            valid = false;
+        } else {
+            dobEdit.setError(null);
+        }
+
+        // Check if Club name is empty
+        if (clubEdit.getText().toString().trim().isEmpty()) {
+            clubEdit.setError("Club name is required");
+            valid = false;
+        } else {
+            clubEdit.setError(null);
         }
 
         return valid;

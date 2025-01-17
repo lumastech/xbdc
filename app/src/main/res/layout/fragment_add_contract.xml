@@ -46,6 +46,54 @@
                 android:textColor="@color/input_login"
                 android:textColorHint="@color/input_login_hint" />
 
+            <EditText
+                android:id="@+id/tbznumber"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_oultline"
+                android:hint="TBZ Number"
+                android:inputType="text"
+                android:padding="10dp"
+                android:textColor="@color/input_login"
+                android:textColorHint="@color/input_login_hint" />
+
+            <EditText
+                android:id="@+id/tpin"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_oultline"
+                android:hint="T-PIN"
+                android:inputType="text"
+                android:padding="10dp"
+                android:textColor="@color/input_login"
+                android:textColorHint="@color/input_login_hint" />
+
+            <EditText
+                android:id="@+id/dob"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_oultline"
+                android:hint="Date of Birth"
+                android:inputType="date"
+                android:padding="10dp"
+                android:textColor="@color/input_login"
+                android:textColorHint="@color/input_login_hint" />
+
+            <EditText
+                android:id="@+id/club"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_oultline"
+                android:hint="Club Name"
+                android:inputType="text"
+                android:padding="10dp"
+                android:textColor="@color/input_login"
+                android:textColorHint="@color/input_login_hint" />
+
             <Spinner
                 android:id="@+id/yearSpinner"
                 android:layout_width="fill_parent"

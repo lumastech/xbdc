@@ -7,7 +7,7 @@ import io.objectbox.annotation.Id;
 public class Contract {
 
     @Id long id;
-    public String nrc, year, hectares, crop;
+    public String nrc, year, hectares, crop, dob, tbznumber, tpin, club;
     public String sync_status;
 
     public Contract() {

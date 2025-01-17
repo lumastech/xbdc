@@ -36,7 +36,6 @@ public class ContractFragment extends Fragment {
 
     RecyclerView usersListView;
     EditText searchEdit;
-    ImageButton searchBtn;
     Context context;
     Utility utility;
     TextView noData;
@@ -72,7 +71,6 @@ public class ContractFragment extends Fragment {
         utility = new Utility(context);
         ObjectBox.init(context);
         usersListView = view.findViewById(R.id.growers_recycler_view);
-        searchBtn = view.findViewById(R.id.search_btn);
         searchEdit = view.findViewById(R.id.searchEdit);
         noData = view.findViewById(R.id.no_data);
         addContractBtn = view.findViewById(R.id.add_contract_btn);
