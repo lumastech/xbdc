@@ -20,26 +20,23 @@
                 android:id="@+id/searchEdit"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:padding="8dp"
-                android:hint="Search grower id/nrc"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="12dp"
+                android:hint="Search Names, nrc"
+                android:drawableRight="@drawable/baseline_search_24"
                 android:background="@drawable/bg_oultline"
-                android:drawableTint="@color/white"
+                android:drawableTint="@color/gold"
                 android:layout_weight="1" />
-
-            <ImageButton
-                android:id="@+id/search_btn"
-                android:layout_width="wrap_content"
-                android:layout_height="50dp"
-                android:backgroundTint="@color/gold"
-                android:src="@drawable/baseline_person_search_24" />
 
             <Button
                 android:id="@+id/add_contract_btn"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:drawableLeft="@drawable/baseline_add_24"
-                android:drawableTint="@color/green_300"
+                android:drawablePadding="1dp"
+                android:drawableTint="@color/white"
                 android:backgroundTint="@color/gold"
+                android:padding="8dp"
                 android:layout_marginLeft="16dp"
                 android:text="New"
                 android:textSize="8pt" />
