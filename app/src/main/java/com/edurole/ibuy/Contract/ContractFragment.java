@@ -17,6 +17,7 @@ import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
+import com.edurole.ibuy.DataSync;
 import com.edurole.ibuy.Growers.UserAdapter;
 import com.edurole.ibuy.Models.Contract;
 import com.edurole.ibuy.NavListener;
@@ -42,6 +43,7 @@ public class ContractFragment extends Fragment {
     NavListener navListener;
 
     Button addContractBtn;
+    DataSync dataSync;
 
     public ContractFragment() {
         // Required empty public constructor
@@ -74,8 +76,9 @@ public class ContractFragment extends Fragment {
         searchEdit = view.findViewById(R.id.searchEdit);
         noData = view.findViewById(R.id.no_data);
         addContractBtn = view.findViewById(R.id.add_contract_btn);
-
         getContracts();
+        dataSync = new DataSync(context);
+        dataSync.syncContracts();
 
         addContractBtn.setOnClickListener(new View.OnClickListener() {
             @Override

@@ -83,38 +83,6 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Date Of Birth" />
-            <EditText
-                android:id="@+id/dob"
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
-                android:background="@drawable/bg_oultline"
-                android:hint="DD-MM-YYYY"
-                android:inputType="date"
-                android:padding="10dp"
-                android:textColor="@color/input_login"
-                android:textColorHint="@color/input_login_hint" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Club Name" />
-            <EditText
-                android:id="@+id/club"
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
-                android:background="@drawable/bg_oultline"
-                android:hint="Club Name"
-                android:inputType="text"
-                android:padding="10dp"
-                android:textColor="@color/input_login"
-                android:textColorHint="@color/input_login_hint" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
                 android:text="Season start year" />
             <Spinner
                 android:id="@+id/yearSpinner"
@@ -126,7 +94,7 @@
                 android:gravity="center"
                 android:ems="10"
                 style="@style/AppTheme"
-                android:layout_marginTop="10dp"/>
+                android:layout_marginBottom="10dp"/>
 
             <TextView
                 android:layout_width="wrap_content"
@@ -140,7 +108,6 @@
                 android:background="@drawable/bg_oultline"
                 android:hint="HECTARES"
                 android:inputType="text"
-                android:layout_marginTop="10dp"
                 android:padding="10dp"
                 android:textColor="@color/input_login"
                 android:textColorHint="@color/input_login_hint" />

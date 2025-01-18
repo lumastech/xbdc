@@ -21,6 +21,7 @@ import android.widget.Toast;
 import com.edurole.ibuy.DataSync;
 import com.edurole.ibuy.Models.Contract;
 import com.edurole.ibuy.Models.User;
+import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.ObjectBox;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
@@ -35,7 +36,7 @@ import io.objectbox.BoxStore;
 
 
 public class AddContractFragment extends Fragment {
-    EditText growerId, hectaresEdit, tpinEdit, dobEdit, tbzidEdit, clubEdit;
+    EditText growerId, hectaresEdit, tpinEdit, tbzidEdit;
 
     Button confirmBtn;
     Contract contract;
@@ -49,6 +50,7 @@ public class AddContractFragment extends Fragment {
     private Spinner cropTypeEdit;
     private Spinner yearSpinner;
     List<String> seasonsList;
+    NavListener navListener;
     ArrayAdapter<String> listAdapter;
     public AddContractFragment() {
         // Required empty public constructor
@@ -85,7 +87,8 @@ public class AddContractFragment extends Fragment {
 
         growerId = view.findViewById(R.id.grower);
         hectaresEdit = view.findViewById(R.id.hectarage);
-//        cropEdit = view.findViewById(R.id.cropType);
+        tbzidEdit = view.findViewById(R.id.tbznumber);
+        tpinEdit = view.findViewById(R.id.tpin);
         confirmBtn = view.findViewById(R.id.confirm_btn);
 
         cropTypeList = context.getResources().getStringArray(R.array.tobaccoTypes);
@@ -138,15 +141,15 @@ public class AddContractFragment extends Fragment {
                     contract.nrc = growerId.getText().toString().trim();
                     contract.hectares = hectaresEdit.getText().toString().trim();
                     contract.tbznumber = tbzidEdit.getText().toString().trim();
-                    contract.dob = dobEdit.getText().toString().trim();
                     contract.tpin = tpinEdit.getText().toString().trim();
-                    contract.club = clubEdit.getText().toString().trim();
                     itemBox.put(contract);
                     dataSync.syncContracts();
                     growerId.setText("");
                     hectaresEdit.setText("");
                     Toast.makeText(context, "Contract added.", Toast.LENGTH_SHORT).show();
-
+                    if(navListener != null){
+                        navListener.onButtonClicked(R.id.nav_contract);
+                    }
                 }
             }
         });
@@ -187,22 +190,17 @@ public class AddContractFragment extends Fragment {
             tpinEdit.setError(null);
         }
 
-        // Check if date of birth is empty
-        if (dobEdit.getText().toString().trim().isEmpty()) {
-            dobEdit.setError("Date of birth is required");
-            valid = false;
-        } else {
-            dobEdit.setError(null);
-        }
-
-        // Check if Club name is empty
-        if (clubEdit.getText().toString().trim().isEmpty()) {
-            clubEdit.setError("Club name is required");
-            valid = false;
-        } else {
-            clubEdit.setError(null);
-        }
-
         return valid;
+    }
+
+    @Override
+    public void onAttach(@NonNull Context context) {
+        super.onAttach(context);
+        if (context instanceof NavListener) {
+            navListener = (NavListener) context;
+        } else {
+            throw new RuntimeException(context.toString()
+                    + " must implement OnFragmentInteractionListener");
+        }
     }
 }

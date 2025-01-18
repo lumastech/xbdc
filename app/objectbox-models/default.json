@@ -154,11 +154,6 @@
           "type": 9
         },
         {
-          "id": "7:1541134190562209727",
-          "name": "dob",
-          "type": 9
-        },
-        {
           "id": "8:3125575233667926439",
           "name": "tbznumber",
           "type": 9
@@ -166,11 +161,6 @@
         {
           "id": "9:9075274386247327086",
           "name": "tpin",
-          "type": 9
-        },
-        {
-          "id": "10:901721369417405007",
-          "name": "club",
           "type": 9
         }
       ],
@@ -264,7 +254,10 @@
   "modelVersionParserMinimum": 5,
   "retiredEntityUids": [],
   "retiredIndexUids": [],
-  "retiredPropertyUids": [],
+  "retiredPropertyUids": [
+    1541134190562209727,
+    901721369417405007
+  ],
   "retiredRelationUids": [],
   "version": 1
 }

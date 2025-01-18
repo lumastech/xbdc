@@ -39,6 +39,8 @@ public class DataSync {
         this.context = context;
         this.utility = new Utility(context);
         ObjectBox.init(context);
+
+        // user
     }
 
     public void syncData() {
@@ -49,11 +51,8 @@ public class DataSync {
 
     public void syncGrowers() {
         try {
-            ObjectBox.init(context);
             boxStore = ObjectBox.get();
             userBox = boxStore.boxFor(User.class);
-//            growers = userBox.getAll();
-
             Query<User> query = userBox.query(User_.sync_status.equal("Local")).build();
             growers = query.find();
             query.close();
@@ -70,8 +69,6 @@ public class DataSync {
         try {
             boxStore = ObjectBox.get();
             cropBox = boxStore.boxFor(Crop.class);
-//            crops = cropBox.getAll();
-
             Query<Crop> query = cropBox.query(Crop_.sync_status.equal("Local")).build();
             crops = query.find();
             query.close();
@@ -88,7 +85,6 @@ public class DataSync {
         try {
             boxStore = ObjectBox.get();
             contractBox = boxStore.boxFor(Contract.class);
-//            contracts = contractBox.getAll();
             Query<Contract> query = contractBox.query(Contract_.sync_status.equal("Local")).build();
             contracts = query.find();
             query.close();
@@ -101,9 +97,6 @@ public class DataSync {
         } catch (Exception ignored) {}
     }
 
-
-
-
     public void registerUser(User request){
         try {
             Call<ApiResponse> ticketResponseCall = Api.apiCall().register(request, utility.token());
@@ -111,145 +104,60 @@ public class DataSync {
             ticketResponseCall.enqueue(new Callback<ApiResponse>() {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
-
-
                     if (response.isSuccessful()){
                         if (response.body() != null) {
                             request.sync_status = "Synced";  // Change sync status
                             userBox.put(request);  // Save updated user
                         }
-//                        dialog.dismiss();
                     }
-
-                    if (response.code() == 401){
-                        utility.logout();
-                    }
-
-                    if (response.code() == 404){
-
-                    }
-
-                    if (response.code() == 400 || response.code() == 500){
-                    }
-
-                    if (response.code() == 403){
-
-                    }
-
                 }
 
                 @Override
-                public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {
-                    String message = "Error : "+t.getLocalizedMessage();
-                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")){
-                        message = "We are having trouble connecting to the internet! Please make sure you have a working Internet connection.";
-                    }
-                }
+                public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {}
             });
-        } catch (Exception ignored) {
-
-        }
-
+        } catch (Exception ignored) {}
     }
 
     public void postCrop(Crop request){
         try {
             Call<ApiResponse> ticketResponseCall = Api.apiCall().postCrop(request, utility.token());
-
             ticketResponseCall.enqueue(new Callback<ApiResponse>() {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
-
-
                     if (response.isSuccessful()){
                         if (response.body() != null) {
                             // on success, update local data status to online
                             request.sync_status = "Synced";  // Change sync status
                             cropBox.put(request);
-
                         }
-//                        dialog.dismiss();
                     }
-
-                    if (response.code() == 401){
-                        utility.logout();
-                    }
-
-                    if (response.code() == 404){
-
-                    }
-
-                    if (response.code() == 400 || response.code() == 500){
-                    }
-
-                    if (response.code() == 403){
-
-                    }
-
                 }
 
                 @Override
-                public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {
-                    String message = "Error : "+t.getLocalizedMessage();
-                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")){
-                        message = "We are having trouble connecting to the internet! Please make sure you have a working Internet connection.";
-                    }
-                }
+                public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {}
             });
-        } catch (Exception ignored) {
-
-        }
-
+        } catch (Exception ignored) {}
     }
 
     public void postContract(Contract request){
         try {
             Call<ApiResponse> ticketResponseCall = Api.apiCall().postContract(request, utility.token());
-
             ticketResponseCall.enqueue(new Callback<ApiResponse>() {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
-
-
                     if (response.isSuccessful()){
                         if (response.body() != null) {
                             // on success, update local data status to online
                             request.sync_status = "Synced";  // Change sync status
                             contractBox.put(request);
-
                         }
-//                        dialog.dismiss();
                     }
-
-                    if (response.code() == 401){
-                        utility.logout();
-                    }
-
-                    if (response.code() == 404){
-
-                    }
-
-                    if (response.code() == 400 || response.code() == 500){
-                    }
-
-                    if (response.code() == 403){
-
-                    }
-
                 }
 
                 @Override
-                public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {
-                    String message = "Error : "+t.getLocalizedMessage();
-                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")){
-                        message = "We are having trouble connecting to the internet! Please make sure you have a working Internet connection.";
-                    }
-                }
+                public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {}
             });
-        } catch (Exception ignored) {
-
-        }
-
+        } catch (Exception ignored) {}
     }
 
     // POST FILES
