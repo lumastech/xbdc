@@ -34,6 +34,10 @@
                 android:layout_alignParentTop="true"
                 android:layout_alignParentStart="true" />
 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="FARMER NRC" />
             <EditText
                 android:id="@+id/grower"
                 android:layout_width="fill_parent"
@@ -45,7 +49,10 @@
                 android:padding="10dp"
                 android:textColor="@color/input_login"
                 android:textColorHint="@color/input_login_hint" />
-
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="TBZ Number" />
             <EditText
                 android:id="@+id/tbznumber"
                 android:layout_width="fill_parent"
@@ -57,7 +64,10 @@
                 android:padding="10dp"
                 android:textColor="@color/input_login"
                 android:textColorHint="@color/input_login_hint" />
-
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="T-PIN" />
             <EditText
                 android:id="@+id/tpin"
                 android:layout_width="fill_parent"
@@ -70,18 +80,26 @@
                 android:textColor="@color/input_login"
                 android:textColorHint="@color/input_login_hint" />
 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Date Of Birth" />
             <EditText
                 android:id="@+id/dob"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="10dp"
                 android:background="@drawable/bg_oultline"
-                android:hint="Date of Birth"
+                android:hint="DD-MM-YYYY"
                 android:inputType="date"
                 android:padding="10dp"
                 android:textColor="@color/input_login"
                 android:textColorHint="@color/input_login_hint" />
 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Club Name" />
             <EditText
                 android:id="@+id/club"
                 android:layout_width="fill_parent"
@@ -94,18 +112,26 @@
                 android:textColor="@color/input_login"
                 android:textColorHint="@color/input_login_hint" />
 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Season start year" />
             <Spinner
                 android:id="@+id/yearSpinner"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_oultline"
                 android:padding="8dp"
-                android:hint="Crop"
+                android:hint="Season start year"
                 android:gravity="center"
                 android:ems="10"
                 style="@style/AppTheme"
                 android:layout_marginTop="10dp"/>
 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="HECTARES" />
             <EditText
                 android:id="@+id/hectarage"
                 android:layout_width="fill_parent"
@@ -119,6 +145,10 @@
                 android:textColor="@color/input_login"
                 android:textColorHint="@color/input_login_hint" />
 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Crop Type" />
             <Spinner
                 android:id="@+id/cropType1"
                 android:layout_width="fill_parent"
@@ -126,8 +156,7 @@
                 android:background="@drawable/bg_oultline"
                 android:padding="8dp"
                 android:hint="Crop"
-                android:ems="10"
-                android:layout_marginTop="10dp"/>
+                android:ems="10"/>
 
 
             <Button
