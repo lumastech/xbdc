@@ -1,6 +1,7 @@
 package com.edurole.ibuy;
 
 
+import static android.content.Intent.FLAG_ACTIVITY_NEW_TASK;
 import static androidx.core.content.ContextCompat.getSystemService;
 import static androidx.core.content.ContextCompat.startActivity;
 
@@ -46,8 +47,6 @@ public class Utility {
     public void logout() {
         writeToFile("username", null);
         writeToFile("token", null);
-        ((Activity)context).startActivity(new Intent(context, MainActivity.class));
-        ((Activity)context).finish();
     }
 
 

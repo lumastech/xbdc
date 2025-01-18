@@ -44,12 +44,12 @@ public class AddContractFragment extends Fragment {
     DataSync dataSync;
     private static BoxStore boxStore;
     Box<Contract> itemBox;
-    String[] cropTypeList, seasons;
+    String[] cropTypeList;
 
     private Spinner cropTypeEdit;
     private Spinner yearSpinner;
+    List<String> seasonsList;
     ArrayAdapter<String> listAdapter;
-    List<String> seasonList = new ArrayList<>(Arrays.asList("2024", "2025", "2026", "2027", "2028", "2029", "2030", "2031"));
     public AddContractFragment() {
         // Required empty public constructor
     }
@@ -77,6 +77,7 @@ public class AddContractFragment extends Fragment {
         utility = new Utility(context);
         ObjectBox.init(context);
         contract = new Contract();
+
         dataSync = new DataSync(context);
 
         boxStore = ObjectBox.get();
@@ -93,8 +94,14 @@ public class AddContractFragment extends Fragment {
         listAdapter.setDropDownViewResource(android.R.layout.simple_dropdown_item_1line);
         cropTypeEdit.setAdapter(listAdapter);
 
+        String curreYear = "select year";
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            curreYear  = String.valueOf(Year.now().getValue());
+        }
+
+        seasonsList = new ArrayList<>(Arrays.asList(curreYear, "2024", "2025", "2026", "2027", "2028", "2029", "2030", "2031"));
         yearSpinner = view.findViewById(R.id.yearSpinner);
-        listAdapter = new ArrayAdapter<String>(requireContext(), android.R.layout.simple_spinner_item, seasonList);
+        listAdapter = new ArrayAdapter<String>(requireContext(), android.R.layout.simple_spinner_item, seasonsList);
         listAdapter.setDropDownViewResource(android.R.layout.simple_dropdown_item_1line);
         yearSpinner.setAdapter(listAdapter);
 
@@ -114,7 +121,7 @@ public class AddContractFragment extends Fragment {
         yearSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int pos, long id) {
-                contract.year = seasonList.get(pos);
+                contract.year = seasonsList.get(pos);
             }
 
             @Override
@@ -127,7 +134,7 @@ public class AddContractFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 if (validateForm()){
-//                    contract = new Contract();
+                    contract = new Contract();
                     contract.nrc = growerId.getText().toString().trim();
                     contract.hectares = hectaresEdit.getText().toString().trim();
                     contract.tbznumber = tbzidEdit.getText().toString().trim();

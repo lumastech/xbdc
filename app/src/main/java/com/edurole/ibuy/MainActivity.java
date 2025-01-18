@@ -1,20 +1,12 @@
 package com.edurole.ibuy;
 
-import static android.provider.CalendarContract.Reminders.query;
-
 import android.content.Context;
-import android.net.ConnectivityManager;
+import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
 
-import com.edurole.ibuy.Models.ApiResponse;
-import com.edurole.ibuy.Models.Contract;
-import com.edurole.ibuy.Models.Contract_;
-import com.edurole.ibuy.Models.Crop;
-import com.edurole.ibuy.Models.Crop_;
-import com.edurole.ibuy.Models.User;
-import com.edurole.ibuy.Models.User_;
 import com.google.android.material.navigation.NavigationView;
 
 import androidx.annotation.NonNull;
@@ -27,17 +19,8 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.edurole.ibuy.databinding.ActivityMainBinding;
 
-import java.util.List;
-import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-
-import io.objectbox.Box;
-import io.objectbox.BoxStore;
-import io.objectbox.Property;
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
 
 public class MainActivity extends AppCompatActivity implements NavListener {
 
@@ -68,7 +51,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         // Passing each menu ID as a set of Ids because each
         // menu should be considered as top level destinations.
         mAppBarConfiguration = new AppBarConfiguration.Builder(
-                R.id.nav_home, R.id.nav_register, R.id.nav_update, R.id.nav_contract, R.id.nav_growers)
+                R.id.nav_home, R.id.nav_register, R.id.nav_contract, R.id.nav_growers)
                 .setOpenableLayout(drawer)
                 .build();
         navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_main);
@@ -94,4 +77,22 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     public void onButtonClicked(int id) {
         navController.navigate(id);
     }
+    @Override
+    public void onCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater inflater) {
+        inflater.inflate(R.menu.main, menu); // Inflate the menu
+        super.onCreateOptionsMenu(menu);
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        if (item.getItemId() == R.id.action_logout) {
+            utility.logout();
+            startActivity(new Intent(context, LoginActivity.class));
+            finish();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+
 }
