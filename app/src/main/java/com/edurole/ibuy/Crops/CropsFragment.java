@@ -18,6 +18,7 @@ import android.widget.ImageButton;
 import android.widget.TextView;
 
 import com.edurole.ibuy.Contract.ContractAdapter;
+import com.edurole.ibuy.DataSync;
 import com.edurole.ibuy.Models.Contract;
 import com.edurole.ibuy.Models.Crop;
 import com.edurole.ibuy.NavListener;
@@ -32,9 +33,6 @@ import io.objectbox.BoxStore;
 
 
 public class CropsFragment extends Fragment {
-
-    private static BoxStore boxStore;
-    Box<Crop> itemBox;
     List<Crop> list;
 
     RecyclerView usersListView;
@@ -45,6 +43,7 @@ public class CropsFragment extends Fragment {
     NavListener navListener;
 
     Button addContractBtn;
+    DataSync dataSync;
 
     public CropsFragment() {
         // Required empty public constructor
@@ -78,7 +77,10 @@ public class CropsFragment extends Fragment {
         noData = view.findViewById(R.id.no_data);
         addContractBtn = view.findViewById(R.id.add_contract_btn);
 
+        dataSync = new DataSync(context);
         getCrops();
+        dataSync.syncCrops();
+
 
         addContractBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -92,10 +94,7 @@ public class CropsFragment extends Fragment {
     }
 
     public void getCrops(){
-
-        boxStore = ObjectBox.get();
-        itemBox = boxStore.boxFor(Crop.class);
-        list = itemBox.getAll();
+        list = dataSync.getAllCrops();
 
         if (!list.isEmpty()){
             noData.setVisibility(View.GONE);

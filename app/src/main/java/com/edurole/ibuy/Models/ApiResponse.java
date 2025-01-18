@@ -3,13 +3,20 @@ package com.edurole.ibuy.Models;
 import java.lang.reflect.Array;
 
 public class ApiResponse {
-    String message = "", token= "null";
+    String message = "", token= "null", status = null;
     boolean success = false;
 
     User user;
 
     Array errors;
 
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
 
     public ApiResponse(String message, String token, boolean success, User user, Array errors) {
         this.message = message;

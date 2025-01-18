@@ -31,8 +31,6 @@ import io.objectbox.Box;
 import io.objectbox.BoxStore;
 
 public class ContractFragment extends Fragment {
-    private static BoxStore boxStore;
-    Box<Contract> itemBox;
     List<Contract> list;
 
     RecyclerView usersListView;
@@ -76,9 +74,9 @@ public class ContractFragment extends Fragment {
         searchEdit = view.findViewById(R.id.searchEdit);
         noData = view.findViewById(R.id.no_data);
         addContractBtn = view.findViewById(R.id.add_contract_btn);
-        getContracts();
         dataSync = new DataSync(context);
         dataSync.syncContracts();
+        getContracts();
 
         addContractBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -92,10 +90,7 @@ public class ContractFragment extends Fragment {
     }
 
     public void getContracts(){
-
-        boxStore = ObjectBox.get();
-        itemBox = boxStore.boxFor(Contract.class);
-        list = itemBox.getAll();
+        list = dataSync.getAllContracts();
 
         if (!list.isEmpty()){
             noData.setVisibility(View.GONE);

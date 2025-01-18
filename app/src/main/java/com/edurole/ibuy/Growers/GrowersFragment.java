@@ -17,6 +17,7 @@ import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
+import com.edurole.ibuy.DataSync;
 import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.Models.User_;
 import com.edurole.ibuy.NavListener;
@@ -33,8 +34,6 @@ import io.objectbox.query.Query;
 public class GrowersFragment extends Fragment {
 
     User user = null;
-    private static BoxStore boxStore;
-    Box<User> userBox;
     List<User> users;
 
     RecyclerView usersListView;
@@ -44,6 +43,7 @@ public class GrowersFragment extends Fragment {
     TextView noData;
     Button addGrowertBtn;
     NavListener navListener;
+    DataSync dataSync;
 
     public GrowersFragment() {
         // Required empty public constructor
@@ -77,7 +77,9 @@ public class GrowersFragment extends Fragment {
         noData = view.findViewById(R.id.no_data);
         addGrowertBtn = view.findViewById(R.id.add_contract_btn);
 
+        dataSync = new DataSync(context);
         getGrowers();
+        dataSync.syncGrowers();
 
         addGrowertBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -90,12 +92,7 @@ public class GrowersFragment extends Fragment {
     }
 
     public void getGrowers(){
-
-        boxStore = ObjectBox.get();
-        userBox = boxStore.boxFor(User.class);
-        users = userBox.getAll();
-
-
+        users = dataSync.getAllUsers();
 
         if (!users.isEmpty()){
             noData.setVisibility(View.GONE);
@@ -111,7 +108,7 @@ public class GrowersFragment extends Fragment {
         if (context instanceof NavListener) {
             navListener = (NavListener) context;
         } else {
-            throw new RuntimeException(context.toString()
+            utility.generalDialog(context.toString()
                     + " must implement OnFragmentInteractionListener");
         }
     }

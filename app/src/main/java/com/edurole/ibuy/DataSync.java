@@ -91,7 +91,7 @@ public class DataSync {
     public void syncContracts() {
         try {
             Query<Contract> query = contractBox.query(Contract_.sync_status.equal("Local")).build();
-            contracts = contractBox.getAll();  //query.find();
+            contracts = query.find();
             query.close();
 
             if (!contracts.isEmpty()) {
@@ -111,7 +111,12 @@ public class DataSync {
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
                     if (response.isSuccessful()){
                         if (response.body() != null) {
-                            request.sync_status = "Synced";  // Change sync status
+                            String s = "Synced";
+                            if (response.body().getStatus() != null){
+                                s = response.body().getStatus();
+                            }
+                            // on success, update local data status to online
+                            request.sync_status = s;  // Update sync status
                             userBox.put(request);  // Save updated user
                         }
                     }
@@ -131,8 +136,12 @@ public class DataSync {
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
                     if (response.isSuccessful()){
                         if (response.body() != null) {
+                            String s = "Synced";
+                            if (response.body().getStatus() != null){
+                                s = response.body().getStatus();
+                            }
                             // on success, update local data status to online
-                            request.sync_status = "Synced";  // Change sync status
+                            request.sync_status = s;  // Update sync status
                             cropBox.put(request);
                         }
                     }
@@ -153,8 +162,8 @@ public class DataSync {
                     if (response.isSuccessful()){
                         if (response.body() != null) {
                             String s = "Synced";
-                            if (response.body().getMessage() != null){
-                                s = response.body().getMessage();
+                            if (response.body().getStatus() != null){
+                                s = response.body().getStatus();
                             }
                             // on success, update local data status to online
                             request.sync_status = s;  // Update sync status
