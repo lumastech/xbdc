@@ -27,6 +27,8 @@ public class User {
     public String idImage = null;
     public String profileImage = null;
     public String created_by = null;
+    public String dob = null;
+    public String club = null;
 
 
     public User() {
