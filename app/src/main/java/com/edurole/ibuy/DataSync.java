@@ -40,7 +40,17 @@ public class DataSync {
         this.utility = new Utility(context);
         ObjectBox.init(context);
 
-        // user
+        // user box
+        boxStore = ObjectBox.get();
+        userBox = boxStore.boxFor(User.class);
+
+        // crop box
+        boxStore = ObjectBox.get();
+        cropBox = boxStore.boxFor(Crop.class);
+
+        // contract box
+        boxStore = ObjectBox.get();
+        contractBox = boxStore.boxFor(Contract.class);
     }
 
     public void syncData() {
@@ -51,8 +61,6 @@ public class DataSync {
 
     public void syncGrowers() {
         try {
-            boxStore = ObjectBox.get();
-            userBox = boxStore.boxFor(User.class);
             Query<User> query = userBox.query(User_.sync_status.equal("Local")).build();
             growers = query.find();
             query.close();
@@ -67,8 +75,6 @@ public class DataSync {
 
     public void syncCrops() {
         try {
-            boxStore = ObjectBox.get();
-            cropBox = boxStore.boxFor(Crop.class);
             Query<Crop> query = cropBox.query(Crop_.sync_status.equal("Local")).build();
             crops = query.find();
             query.close();
@@ -83,8 +89,6 @@ public class DataSync {
 
     public void syncContracts() {
         try {
-            boxStore = ObjectBox.get();
-            contractBox = boxStore.boxFor(Contract.class);
             Query<Contract> query = contractBox.query(Contract_.sync_status.equal("Local")).build();
             contracts = query.find();
             query.close();
