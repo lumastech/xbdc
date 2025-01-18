@@ -91,7 +91,7 @@ public class DataSync {
     public void syncContracts() {
         try {
             Query<Contract> query = contractBox.query(Contract_.sync_status.equal("Local")).build();
-            contracts = query.find();
+            contracts = contractBox.getAll();  //query.find();
             query.close();
 
             if (!contracts.isEmpty()) {
@@ -152,8 +152,12 @@ public class DataSync {
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
                     if (response.isSuccessful()){
                         if (response.body() != null) {
+                            String s = "Synced";
+                            if (response.body().getMessage() != null){
+                                s = response.body().getMessage();
+                            }
                             // on success, update local data status to online
-                            request.sync_status = "Synced";  // Change sync status
+                            request.sync_status = s;  // Update sync status
                             contractBox.put(request);
                         }
                     }
