@@ -205,15 +205,18 @@ public class DataSync {
     // store user
     public void putData(User item){
         userBox.put(item);
+        this.syncGrowers();
     }
 
     // store Contract
     public void putData(Contract item){
         contractBox.put(item);
+        this.syncContracts();
     }
 
     // store crop
     public void putData(Crop item){
         cropBox.put(item);
+        this.syncCrops();
     }
 }

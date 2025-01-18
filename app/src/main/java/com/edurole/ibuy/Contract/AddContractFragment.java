@@ -43,8 +43,6 @@ public class AddContractFragment extends Fragment {
     Context context;
     Utility utility;
     DataSync dataSync;
-    private static BoxStore boxStore;
-    Box<Contract> itemBox;
     String[] cropTypeList;
 
     private Spinner cropTypeEdit;
@@ -79,11 +77,7 @@ public class AddContractFragment extends Fragment {
         utility = new Utility(context);
         ObjectBox.init(context);
         contract = new Contract();
-
         dataSync = new DataSync(context);
-
-        boxStore = ObjectBox.get();
-        itemBox = boxStore.boxFor(Contract.class);
 
         growerId = view.findViewById(R.id.grower);
         hectaresEdit = view.findViewById(R.id.hectarage);
@@ -142,8 +136,7 @@ public class AddContractFragment extends Fragment {
                     contract.hectares = hectaresEdit.getText().toString().trim();
                     contract.tbznumber = tbzidEdit.getText().toString().trim();
                     contract.tpin = tpinEdit.getText().toString().trim();
-                    itemBox.put(contract);
-                    dataSync.syncContracts();
+                    dataSync.putData(contract);
                     growerId.setText("");
                     hectaresEdit.setText("");
                     Toast.makeText(context, "Contract added.", Toast.LENGTH_SHORT).show();

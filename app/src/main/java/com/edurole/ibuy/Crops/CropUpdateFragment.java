@@ -39,8 +39,6 @@ public class CropUpdateFragment extends Fragment {
     Button confirmBtn;
     Context context;
     Utility utility;
-    private static BoxStore boxStore;
-    Box<Crop> itemBox;
     String[] cropTypeList;
     ArrayAdapter<String> listAdapter;
 
@@ -99,10 +97,7 @@ public class CropUpdateFragment extends Fragment {
         utility = new Utility(context);
         ObjectBox.init(context);
         dataSync = new DataSync(context);
-
-        boxStore = ObjectBox.get();
-        itemBox = boxStore.boxFor(Crop.class);
-        crop =new Crop();
+        crop = new Crop();
 
         nrcEdit = view.findViewById(R.id.editUID);
         barnsEdit = view.findViewById(R.id.barns);
@@ -147,9 +142,8 @@ public class CropUpdateFragment extends Fragment {
                     crop.hectarage = editHectarageEdit.getText().toString().trim();
                     crop.variety = editVarietyEdit.getText().toString().trim();
 
-                    itemBox.put(crop);
+                    dataSync.putData(crop);
                     Toast.makeText(context, "Crop updated added.", Toast.LENGTH_SHORT).show();
-                    dataSync.syncCrops();
                     requireActivity().onBackPressed();
                 }
             }

@@ -1,4 +1,4 @@
-package com.edurole.ibuy;
+package com.edurole.ibuy.Growers;
 
 import static android.app.Activity.RESULT_OK;
 
@@ -34,7 +34,12 @@ import android.widget.RadioGroup;
 import android.widget.Spinner;
 import android.widget.Toast;
 
+import com.edurole.ibuy.DataSync;
 import com.edurole.ibuy.Models.User;
+import com.edurole.ibuy.NavListener;
+import com.edurole.ibuy.ObjectBox;
+import com.edurole.ibuy.R;
+import com.edurole.ibuy.Utility;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.tasks.OnSuccessListener;
@@ -42,7 +47,6 @@ import com.google.android.gms.tasks.OnSuccessListener;
 import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Field;
-import java.util.List;
 import java.util.Objects;
 
 import io.objectbox.Box;
@@ -82,8 +86,6 @@ public class RegisterFragment extends Fragment {
     private RadioButton male;
     private RadioButton female;
     User user = null;
-    private static BoxStore boxStore;
-    Box<User> userBox;
     String gender = "", province = "", district = "", acounttype = "";
 
     private Button buttonCapture;
@@ -148,9 +150,6 @@ public class RegisterFragment extends Fragment {
         BSelectImage2 = view.findViewById(R.id.BSelectImage2);
         IVPreviewImage = view.findViewById(R.id.IVPreviewImage);
         idImage = view.findViewById(R.id.id_image_preview);
-
-        boxStore = ObjectBox.get();
-        userBox = boxStore.boxFor(User.class);
 
         // PROVINCE SPINNER
         ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(context, R.array.provinceArray,
@@ -233,9 +232,8 @@ public class RegisterFragment extends Fragment {
                     user.setProvince(province);
                     user.setDistrict(district);
                     user.setType(acounttype);
-                    userBox.put(user);
+                    dataSync.putData(user);
                     utility.writeToFile("updateid", user.nrc);
-                    dataSync.syncGrowers();
                     if(listener != null){
                         listener.onButtonClicked(R.id.nav_crop_update);
                     }
