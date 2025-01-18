@@ -62,4 +62,8 @@ public interface ApiInterface {
     @Headers({"Content-Type: application/json", "accept: application/json"})
     @GET("mobileapi/profile")
     Call<ApiResponse> profile(@Header("Authorization") String token);
+
+    @Headers({"Content-Type: application/json", "accept: application/json"})
+    @GET("mobileapi/clubs")
+    Call<ApiResponse> getClubs(@Header("Authorization") String token);
 }

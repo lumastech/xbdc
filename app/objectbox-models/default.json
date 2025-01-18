@@ -5,7 +5,7 @@
   "entities": [
     {
       "id": "1:8121198788843442831",
-      "lastPropertyId": "21:5704901488328232553",
+      "lastPropertyId": "23:3253983679168951980",
       "name": "User",
       "properties": [
         {
@@ -112,6 +112,16 @@
         {
           "id": "21:5704901488328232553",
           "name": "sync_status",
+          "type": 9
+        },
+        {
+          "id": "22:3666947652695863251",
+          "name": "dob",
+          "type": 9
+        },
+        {
+          "id": "23:3253983679168951980",
+          "name": "club",
           "type": 9
         }
       ],
@@ -244,9 +254,38 @@
         }
       ],
       "relations": []
+    },
+    {
+      "id": "4:7340199858143355803",
+      "lastPropertyId": "4:3895028967749747367",
+      "name": "Club",
+      "properties": [
+        {
+          "id": "1:5526869871954954334",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:4339074356576753965",
+          "name": "Name",
+          "type": 9
+        },
+        {
+          "id": "3:413337470311987595",
+          "name": "Supervisor",
+          "type": 9
+        },
+        {
+          "id": "4:3895028967749747367",
+          "name": "RegionID",
+          "type": 9
+        }
+      ],
+      "relations": []
     }
   ],
-  "lastEntityId": "3:7326552434262488862",
+  "lastEntityId": "4:7340199858143355803",
   "lastIndexId": "0:0",
   "lastRelationId": "0:0",
   "lastSequenceId": "0:0",

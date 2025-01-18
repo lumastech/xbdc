@@ -75,6 +75,8 @@ public class RegisterFragment extends Fragment {
     private EditText townEdit;
     private EditText locationEdit;
     private EditText countryEdit;
+    private EditText clubEdit;
+    private EditText dobEdit;
 
     private Spinner provinceSpinner;
     private Spinner districtSpinner;
@@ -144,6 +146,8 @@ public class RegisterFragment extends Fragment {
         districtSpinner = view.findViewById(R.id.districtSpinner);
         locationEdit = view.findViewById(R.id.editLocation);
         countryEdit = view.findViewById(R.id.countryText);
+        dobEdit = view.findViewById(R.id.dob);
+        clubEdit = view.findViewById(R.id.club);
 
         registerBtn = view.findViewById(R.id.buttonSubmitRegistration);
         BSelectImage = view.findViewById(R.id.BSelectImage);
@@ -232,6 +236,9 @@ public class RegisterFragment extends Fragment {
                     user.setProvince(province);
                     user.setDistrict(district);
                     user.setType(acounttype);
+                    user.dob = dobEdit.getText().toString();
+                    user.club = clubEdit.getText().toString();
+
                     dataSync.putData(user);
                     utility.writeToFile("updateid", user.nrc);
                     if(listener != null){
@@ -289,14 +296,12 @@ public class RegisterFragment extends Fragment {
             isValid = false;
             utility.setError(townEdit);
         }
-        // if (locationEdit.getText().toString().isEmpty()){
-        // isValid = false;
-        // utility.setError(locationEdit);
-        // }
+
         if (countryEdit.getText().toString().isEmpty()) {
             isValid = false;
             utility.setError(countryEdit);
         }
+
 
         if (male.isChecked()) {
             gender = "male";

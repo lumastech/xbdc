@@ -5,6 +5,7 @@ import android.content.Context;
 import androidx.annotation.NonNull;
 
 import com.edurole.ibuy.Models.ApiResponse;
+import com.edurole.ibuy.Models.Club;
 import com.edurole.ibuy.Models.Contract;
 import com.edurole.ibuy.Models.Contract_;
 import com.edurole.ibuy.Models.Crop;
@@ -35,29 +36,26 @@ public class DataSync {
     Box<User> userBox;
     Box<Crop> cropBox;
     Box<Contract> contractBox;
+    Box<Club> clubBox;
 
     public DataSync(Context context) {
         this.context = context;
         this.utility = new Utility(context);
         ObjectBox.init(context);
-
-        // user box
         boxStore = ObjectBox.get();
+
+        // boxes
         userBox = boxStore.boxFor(User.class);
-
-        // crop box
-        boxStore = ObjectBox.get();
         cropBox = boxStore.boxFor(Crop.class);
-
-        // contract box
-        boxStore = ObjectBox.get();
         contractBox = boxStore.boxFor(Contract.class);
+        clubBox = boxStore.boxFor(Club.class);
     }
 
     public void syncData() {
         syncGrowers();
         syncCrops();
         syncContracts();
+        syncClubs();
     }
 
     public void syncGrowers() {
@@ -218,5 +216,34 @@ public class DataSync {
     public void putData(Crop item){
         cropBox.put(item);
         this.syncCrops();
+    }
+
+    public void putData(Club item){
+        clubBox.put(item);
+        this.syncCrops();
+    }
+
+
+    public void syncClubs(){
+        try {
+            Call<ApiResponse> ticketResponseCall = Api.apiCall().getClubs(utility.token());
+            ticketResponseCall.enqueue(new Callback<ApiResponse>() {
+                @Override
+                public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
+                    if (response.isSuccessful()){
+                        if (response.body() != null) {
+                            if (!response.body().getClubs().isEmpty()){
+                                for (Club club: response.body().getClubs()){
+                                    putData(club);
+                                }
+                            }
+                        }
+                    }
+                }
+
+                @Override
+                public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {}
+            });
+        } catch (Exception ignored) {}
     }
 }

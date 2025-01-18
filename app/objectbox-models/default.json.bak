@@ -5,7 +5,7 @@
   "entities": [
     {
       "id": "1:8121198788843442831",
-      "lastPropertyId": "21:5704901488328232553",
+      "lastPropertyId": "23:3253983679168951980",
       "name": "User",
       "properties": [
         {
@@ -113,6 +113,16 @@
           "id": "21:5704901488328232553",
           "name": "sync_status",
           "type": 9
+        },
+        {
+          "id": "22:3666947652695863251",
+          "name": "dob",
+          "type": 9
+        },
+        {
+          "id": "23:3253983679168951980",
+          "name": "club",
+          "type": 9
         }
       ],
       "relations": []
@@ -154,11 +164,6 @@
           "type": 9
         },
         {
-          "id": "7:1541134190562209727",
-          "name": "dob",
-          "type": 9
-        },
-        {
           "id": "8:3125575233667926439",
           "name": "tbznumber",
           "type": 9
@@ -166,11 +171,6 @@
         {
           "id": "9:9075274386247327086",
           "name": "tpin",
-          "type": 9
-        },
-        {
-          "id": "10:901721369417405007",
-          "name": "club",
           "type": 9
         }
       ],
@@ -264,7 +264,10 @@
   "modelVersionParserMinimum": 5,
   "retiredEntityUids": [],
   "retiredIndexUids": [],
-  "retiredPropertyUids": [],
+  "retiredPropertyUids": [
+    1541134190562209727,
+    901721369417405007
+  ],
   "retiredRelationUids": [],
   "version": 1
 }

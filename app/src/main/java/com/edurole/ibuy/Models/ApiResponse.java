@@ -1,6 +1,7 @@
 package com.edurole.ibuy.Models;
 
 import java.lang.reflect.Array;
+import java.util.ArrayList;
 
 public class ApiResponse {
     String message = "", token= "null", status = null;
@@ -9,6 +10,15 @@ public class ApiResponse {
     User user;
 
     Array errors;
+    ArrayList<Club> clubs;
+
+    public ArrayList<Club> getClubs() {
+        return clubs;
+    }
+
+    public void setClubs(ArrayList<Club> clubs) {
+        this.clubs = clubs;
+    }
 
     public String getStatus() {
         return status;
