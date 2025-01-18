@@ -12,6 +12,7 @@ import com.edurole.ibuy.Models.Crop_;
 import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.Models.User_;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -167,5 +168,24 @@ public class DataSync {
     // POST FILES
     public void fileUpload(){
 
+    }
+
+
+    public List<User> getAllUsers(){
+        List<User> list = new ArrayList<>();
+        list = userBox.getAll();
+        return list;
+    }
+
+    public List<Crop> getAllCrops(){
+        List<Crop> list = new ArrayList<>();
+        list = cropBox.getAll();
+        return list;
+    }
+
+    public List<Contract> getAllContracts(){
+        List<Contract> list = new ArrayList<>();
+        list = contractBox.getAll();
+        return list;
     }
 }
