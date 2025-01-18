@@ -201,4 +201,19 @@ public class DataSync {
         list = contractBox.getAll();
         return list;
     }
+
+    // store user
+    public void putData(User item){
+        userBox.put(item);
+    }
+
+    // store Contract
+    public void putData(Contract item){
+        contractBox.put(item);
+    }
+
+    // store crop
+    public void putData(Crop item){
+        cropBox.put(item);
+    }
 }
