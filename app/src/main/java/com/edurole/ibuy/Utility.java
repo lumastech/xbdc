@@ -80,7 +80,10 @@ public class Utility {
         view.setBackgroundResource(R.drawable.bg_oultline);
     }
 
-    public String getValueFromJsom(String filename, String string){
+    public void putFromJson(){
+        // this function will be used to save class object into string
+    }
+    public String getFromJson(String filename, String string){
         String value = "";
         try {
             String profileText = readFile(filename);
