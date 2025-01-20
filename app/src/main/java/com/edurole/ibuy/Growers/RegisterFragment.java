@@ -40,6 +40,7 @@ import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.ObjectBox;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
+import com.edurole.ibuy.NavListener;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.tasks.OnSuccessListener;
@@ -241,6 +242,7 @@ public class RegisterFragment extends Fragment {
 
                     dataSync.putData(user);
                     utility.writeToFile("updateid", user.nrc);
+                    dataSync.syncGrowers();
                     if(listener != null){
                         listener.onButtonClicked(R.id.nav_crop_update);
                     }
@@ -301,7 +303,6 @@ public class RegisterFragment extends Fragment {
             isValid = false;
             utility.setError(countryEdit);
         }
-
 
         if (male.isChecked()) {
             gender = "male";
