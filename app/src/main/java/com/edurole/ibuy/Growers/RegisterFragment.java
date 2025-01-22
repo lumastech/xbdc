@@ -35,6 +35,7 @@ import android.widget.Spinner;
 import android.widget.Toast;
 
 import com.edurole.ibuy.DataSync;
+import com.edurole.ibuy.Models.Club;
 import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.ObjectBox;
@@ -48,6 +49,9 @@ import com.google.android.gms.tasks.OnSuccessListener;
 import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Field;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.Objects;
 
 import io.objectbox.Box;
@@ -76,7 +80,7 @@ public class RegisterFragment extends Fragment {
     private EditText townEdit;
     private EditText locationEdit;
     private EditText countryEdit;
-    private EditText clubEdit;
+    private Spinner clubSpinner;
     private EditText dobEdit;
 
     private Spinner provinceSpinner;
@@ -89,6 +93,7 @@ public class RegisterFragment extends Fragment {
     private RadioButton male;
     private RadioButton female;
     User user = null;
+    List<Club> clubs;
     String gender = "", province = "", district = "", acounttype = "";
 
     private Button buttonCapture;
@@ -101,6 +106,7 @@ public class RegisterFragment extends Fragment {
     Context context = null;
     private NavListener listener;
     private DataSync dataSync;
+    ArrayAdapter<CharSequence> adapter;
 
     public RegisterFragment() {
         // Required empty public constructor
@@ -148,7 +154,7 @@ public class RegisterFragment extends Fragment {
         locationEdit = view.findViewById(R.id.editLocation);
         countryEdit = view.findViewById(R.id.countryText);
         dobEdit = view.findViewById(R.id.dob);
-        clubEdit = view.findViewById(R.id.club);
+        clubSpinner = view.findViewById(R.id.club);
 
         registerBtn = view.findViewById(R.id.buttonSubmitRegistration);
         BSelectImage = view.findViewById(R.id.BSelectImage);
@@ -157,11 +163,19 @@ public class RegisterFragment extends Fragment {
         idImage = view.findViewById(R.id.id_image_preview);
 
         // PROVINCE SPINNER
-        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(context, R.array.provinceArray,
+        adapter = ArrayAdapter.createFromResource(context, R.array.provinceArray,
                 android.R.layout.simple_spinner_item);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         provinceSpinner.setAdapter(adapter);
         getCoordinates();
+
+
+        // clubs SPINNER
+        clubs = dataSync.getAllClubs();
+        adapter = new ArrayAdapter<>(context,  android.R.layout.simple_spinner_item, getClubName(clubs));
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        clubSpinner.setAdapter(adapter);
+
 
         provinceSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
@@ -205,6 +219,20 @@ public class RegisterFragment extends Fragment {
             }
         });
 
+        clubSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> adapterView, View view, int pos, long l) {
+                if (!clubs.isEmpty()){
+                    user.club = clubs.get(pos).Name;
+                }
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> adapterView) {
+
+            }
+        });
+
         BSelectImage.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -238,7 +266,6 @@ public class RegisterFragment extends Fragment {
                     user.setDistrict(district);
                     user.setType(acounttype);
                     user.dob = dobEdit.getText().toString();
-                    user.club = clubEdit.getText().toString();
 
                     dataSync.putData(user);
                     utility.writeToFile("updateid", user.nrc);
@@ -249,6 +276,16 @@ public class RegisterFragment extends Fragment {
                 }
             }
         });
+    }
+
+    private List<CharSequence> getClubName(List<Club> clubs) {
+        ArrayList<CharSequence> s = new ArrayList<>();
+        for (Club c: clubs){
+            s.add(c.Name);
+        }
+
+//        s = new ArrayList<>(s);
+        return s;
     }
 
     public static int getResId(String resName, Class<?> c) {
@@ -404,15 +441,15 @@ public class RegisterFragment extends Fragment {
     private void getCoordinates() {
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(context);
         if (ActivityCompat.checkSelfPermission(context,
-                android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
+                Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
                 && ActivityCompat.checkSelfPermission(context,
-                android.Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+                Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             ActivityResultLauncher<String[]> locationPermissionRequest = registerForActivityResult(
                     new ActivityResultContracts.RequestMultiplePermissions(), result -> {
                         Boolean fineLocationGranted = result.getOrDefault(
-                                android.Manifest.permission.ACCESS_FINE_LOCATION, false);
+                                Manifest.permission.ACCESS_FINE_LOCATION, false);
                         Boolean coarseLocationGranted = result.getOrDefault(
-                                android.Manifest.permission.ACCESS_COARSE_LOCATION, false);
+                                Manifest.permission.ACCESS_COARSE_LOCATION, false);
                         if (fineLocationGranted != null && fineLocationGranted) {
                             // Precise location access granted.
                             fusedLocationClient.getLastLocation()
@@ -434,7 +471,7 @@ public class RegisterFragment extends Fragment {
                     });
 
             locationPermissionRequest.launch(new String[] {
-                    android.Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_FINE_LOCATION,
                     Manifest.permission.ACCESS_COARSE_LOCATION
             });
 

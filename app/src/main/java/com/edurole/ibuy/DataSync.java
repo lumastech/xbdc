@@ -55,7 +55,9 @@ public class DataSync {
         syncGrowers();
         syncCrops();
         syncContracts();
-        syncClubs();
+        if (clubBox.isEmpty()){
+            syncClubs();
+        }
     }
 
     public void syncGrowers() {
@@ -200,6 +202,12 @@ public class DataSync {
         return list;
     }
 
+    public List<Club> getAllClubs(){
+        List<Club> list = new ArrayList<>();
+        list = clubBox.getAll();
+        return list;
+    }
+
     // store user
     public void putData(User item){
         userBox.put(item);
@@ -231,11 +239,10 @@ public class DataSync {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
                     if (response.isSuccessful()){
-                        if (response.body() != null) {
-                            if (!response.body().getClubs().isEmpty()){
-                                for (Club club: response.body().getClubs()){
-                                    putData(club);
-                                }
+                        if (response.body() != null && !response.body().getClubs().isEmpty()) {
+                            clubBox.removeAll();
+                            for (Club club: response.body().getClubs()){
+                                putData(club);
                             }
                         }
                     }

@@ -95,24 +95,27 @@ xmlns:tools="http://schemas.android.com/tools"
                     android:id="@+id/dob"
                     android:layout_width="fill_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginVertical="10dp"
                     android:background="@drawable/bg_oultline"
                     android:padding="8dp"
                     android:ems="10"
                     android:hint="Date Of Birth"
                     android:inputType="date"/>
 
-                <EditText
-                    android:id="@+id/club"
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="Club Name" />
+                <Spinner android:id="@+id/club"
                     android:layout_width="fill_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="10dp"
                     android:background="@drawable/bg_oultline"
                     android:padding="8dp"
                     android:ems="10"
                     android:hint="Club Name"
-                    android:inputType="text"/>
-
+                    android:textAlignment="center" />
 
                 <EditText android:id="@+id/editAddress" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/bg_oultline" android:padding="8dp" android:ems="10"  android:hint="Address/Farm/Plot Number" android:inputType="text"/>
 
