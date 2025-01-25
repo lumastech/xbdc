@@ -13,7 +13,7 @@ public class User {
     public String MiddleName = null;
     public String Surname = null;
     private String role = null;
-    private boolean status = false;
+    private String status = null;
     private String Name = null;
     private String Town = null;
     private String Type = null;
@@ -39,29 +39,25 @@ public class User {
         this.sync_status = "Local";
     }
     public User(Grower grower) {
-        this.status = grower.isStatus();
-        this.FirstName = grower.FirstName;
-        this.MiddleName = grower.MiddleName;
-        this.Surname = grower.Surname;
-        this.Name = grower.FirstName + " " + grower.MiddleName + " " + grower.Surname ;
+        this.status = grower.getStatus();
+        this.FirstName = grower.getFirstName();
+        this.MiddleName = grower.getMiddleName();
+        this.Surname = grower.getSurname();
+        this.Name = grower.getFirstName() + " " + grower.getMiddleName() + " " + grower.getSurname() ;
         this.Town = grower.getTown() ;
-        this.Type = grower.getType() ;
-        this.Phone = grower.getPhone() ;
-        this.Location = grower.getLocation();
-        this.Email = grower.getEmail();
-        this.Gender = grower.getGender();
-        this.Address = grower.getAddress();
+        this.Type = grower.getAccountType() ;
+        this.Phone = grower.getMobilePhone() ;
+        this.Email = grower.getPrivateEmail();
+        this.Gender = grower.getSex();
+        this.Address = grower.getStreetName();
         this.District = grower.getDistrict();
         this.Province = grower.getProvince();
         this.Country = grower.getCountry();
-        this.Username = grower.getUsername();
-        this.uid = grower.getUid();
-        this.nrc = grower.getNrc();
+        this.Username = grower.getID();
+        this.uid = grower.getID();
+        this.nrc = grower.getGovernmentID();
         this.sync_status = "Online";
-        this.idImage = grower.idImage;
-        this.profileImage = grower.profileImage;
-        this.created_by = grower. created_by;
-        this.dob = grower.dob;
+        this.dob = grower.getDateOfBirth();
         this.club = grower.club;
     }
 
@@ -89,15 +85,53 @@ public class User {
         this.created_by = created_by;
     }
 
-    public boolean isStatus() {
+    public String getFirstName() {
+        return FirstName;
+    }
+
+    public void setFirstName(String firstName) {
+        FirstName = firstName;
+    }
+
+    public String getMiddleName() {
+        return MiddleName;
+    }
+
+    public void setMiddleName(String middleName) {
+        MiddleName = middleName;
+    }
+
+    public String getSurname() {
+        return Surname;
+    }
+
+    public void setSurname(String surname) {
+        Surname = surname;
+    }
+
+    public String getStatus() {
         return status;
     }
 
-    public void setStatus(boolean status) {
+    public void setStatus(String status) {
         this.status = status;
     }
 
+    public String getDob() {
+        return dob;
+    }
 
+    public void setDob(String dob) {
+        this.dob = dob;
+    }
+
+    public String getClub() {
+        return club;
+    }
+
+    public void setClub(String club) {
+        this.club = club;
+    }
 
     public String getRole() {
         return role;
