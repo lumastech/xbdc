@@ -1,5 +1,6 @@
 package com.edurole.ibuy.Growers;
 
+import android.content.Context;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -9,11 +10,27 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+import android.widget.Toast;
 
+import com.bumptech.glide.Glide;
+import com.edurole.ibuy.DataSync;
+import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.R;
+import com.edurole.ibuy.Utility;
 
 public class ViewGrowerFragment extends Fragment {
 
+    private TextView phone2, email2, addressView, tvFirstName, tvMiddleName, tvSurname, tvRole, tvStatus, tvName, tvTown, tvType, tvPhone,
+            tvLocation, tvEmail, tvGender, tvAddress, tvDistrict, tvProvince, tvCountry, tvUsername, tvUid,
+            tvNrc, tvSyncStatus, tvCreatedBy, tvDob, tvClub;
+    ImageView tvProfileImage;
+    private User user;
+    private Utility utility;
+    private DataSync dataSync;
+    Context context;
+    String userid;
 
     public ViewGrowerFragment() {
         // Required empty public constructor
@@ -39,5 +56,81 @@ public class ViewGrowerFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+
+        context = getContext();
+        utility = new Utility(context);
+        dataSync = new DataSync(context);
+        userid = utility.readFile("selectuser");
+        user = dataSync.getuser(userid);
+
+        tvFirstName = view.findViewById(R.id.tvFirstName);
+        tvMiddleName = view.findViewById(R.id.tvMiddleName);
+        tvSurname = view.findViewById(R.id.tvSurname);
+        tvRole = view.findViewById(R.id.tvRole);
+        tvStatus = view.findViewById(R.id.tvStatus);
+        tvName = view.findViewById(R.id.tvName);
+        tvTown = view.findViewById(R.id.tvTown);
+        tvType = view.findViewById(R.id.tvType);
+        tvPhone = view.findViewById(R.id.tvPhone);
+        tvLocation = view.findViewById(R.id.tvLocation);
+        tvEmail = view.findViewById(R.id.tvEmail);
+        tvGender = view.findViewById(R.id.tvGender);
+        tvAddress = view.findViewById(R.id.tvAddress);
+        tvDistrict = view.findViewById(R.id.tvDistrict);
+        tvProvince = view.findViewById(R.id.tvProvince);
+        tvCountry = view.findViewById(R.id.tvCountry);
+        tvUsername = view.findViewById(R.id.tvUsername);
+        tvUid = view.findViewById(R.id.tvUid);
+        tvNrc = view.findViewById(R.id.tvNrc);
+        tvSyncStatus = view.findViewById(R.id.tvSyncStatus);
+        tvProfileImage = view.findViewById(R.id.pImage);
+        tvCreatedBy = view.findViewById(R.id.tvCreatedBy);
+        tvDob = view.findViewById(R.id.tvDob);
+        tvClub = view.findViewById(R.id.tvClub);
+        addressView = view.findViewById(R.id.addressView);
+        phone2 = view.findViewById(R.id.tvPhones);
+        email2 = view.findViewById(R.id.tvEmails);
+
+
+        setViews(user);
+    }
+
+    public void setViews(User user){
+        if (user != null) {
+            tvFirstName.setText((user.FirstName != null ? user.FirstName : "N/A"));
+            tvMiddleName.setText((user.MiddleName != null ? user.MiddleName : "N/A"));
+            tvSurname.setText((user.Surname != null ? user.Surname : "N/A"));
+            tvRole.setText((user.getRole() != null ? user.getRole() : "N/A"));
+            tvStatus.setText((user.getStatus() != null ? user.getStatus() : "N/A"));
+            tvName.setText((user.getName() != null ? user.getName() : "N/A"));
+            tvTown.setText((user.getTown() != null ? user.getTown() : "N/A"));
+            tvType.setText((user.getType() != null ? user.getType() : "N/A"));
+            tvPhone.setText((user.getPhone() != null ? user.getPhone() : "N/A"));
+            tvLocation.setText((user.getLocation() != null ? user.getLocation() : "N/A"));
+            tvEmail.setText((user.getEmail() != null ? user.getEmail() : "N/A"));
+            tvGender.setText((user.getGender() != null ? user.getGender() : "N/A"));
+            tvAddress.setText((user.getAddress() != null ? user.getAddress() : "N/A"));
+            tvDistrict.setText((user.getDistrict() != null ? user.getDistrict() : "N/A"));
+            tvProvince.setText((user.getProvince() != null ? user.getProvince() : "N/A"));
+            tvCountry.setText((user.getCountry() != null ? user.getCountry() : "N/A"));
+            tvUsername.setText((user.getUsername() != null ? user.getUsername() : "N/A"));
+            tvUid.setText((user.getUid() != null ? user.getUid() : "N/A"));
+            tvNrc.setText((user.getNrc() != null ? user.getNrc() : "N/A"));
+            tvSyncStatus.setText((user.sync_status != null ? user.sync_status : "N/A"));
+            tvCreatedBy.setText((user.created_by != null ? user.created_by : "N/A"));
+            tvDob.setText((user.dob != null ? user.dob : "N/A"));
+            tvClub.setText((user.club != null ? user.club : "N/A"));
+            addressView.setText((user.getEmail() != null ? user.getEmail() : " No email"));
+
+            phone2.setText((user.getPhone() != null ? user.getPhone() : "No phone"));
+            email2.setText((user.getEmail() != null ? user.getEmail() : "No email"));
+
+            String initial = user.getName().replace(" ", "+");
+            initial = initial.replace("++", "+");
+            Glide.with(context).load("https://ui-avatars.com/api/?name="+initial+"&background=random&length=2&rounded=true&font-size=0.33").into(tvProfileImage);
+
+        }else {
+            Toast.makeText(context, "nouser", Toast.LENGTH_SHORT).show();
+        }
     }
 }
