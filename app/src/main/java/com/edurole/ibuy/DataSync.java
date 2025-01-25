@@ -5,11 +5,14 @@ import android.content.Context;
 import androidx.annotation.NonNull;
 
 import com.edurole.ibuy.Models.ApiResponse;
+import com.edurole.ibuy.Models.Bank;
+import com.edurole.ibuy.Models.Bank_;
 import com.edurole.ibuy.Models.Club;
 import com.edurole.ibuy.Models.Contract;
 import com.edurole.ibuy.Models.Contract_;
 import com.edurole.ibuy.Models.Crop;
 import com.edurole.ibuy.Models.Crop_;
+import com.edurole.ibuy.Models.Grower;
 import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.Models.User_;
 
@@ -32,11 +35,13 @@ public class DataSync {
     List<User> growers;
     List<Crop> crops;
     List<Contract> contracts;
+    List<Bank> banks;
     private static BoxStore boxStore;
     Box<User> userBox;
     Box<Crop> cropBox;
     Box<Contract> contractBox;
     Box<Club> clubBox;
+    Box<Bank> bankBox;
 
     public DataSync(Context context) {
         this.context = context;
@@ -58,6 +63,7 @@ public class DataSync {
         if (clubBox.isEmpty()){
             syncClubs();
         }
+        getData();
     }
 
     public void syncGrowers() {
@@ -97,6 +103,20 @@ public class DataSync {
             if (!contracts.isEmpty()) {
                 for (Contract cp : contracts) {
                     postContract(cp);
+                }
+            }
+        } catch (Exception ignored) {}
+    }
+
+    public void syncBanks() {
+        try {
+            Query<Bank> query = bankBox.query(Bank_.sync_status.equal("Local")).build();
+            banks = query.find();
+            query.close();
+
+            if (!banks.isEmpty()) {
+                for (Bank bk : banks) {
+                    postBank(bk);
                 }
             }
         } catch (Exception ignored) {}
@@ -178,6 +198,31 @@ public class DataSync {
         } catch (Exception ignored) {}
     }
 
+    public void postBank(Bank request){
+        try {
+            Call<ApiResponse> ticketResponseCall = Api.apiCall().postBank(request, utility.token());
+            ticketResponseCall.enqueue(new Callback<ApiResponse>() {
+                @Override
+                public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
+                    if (response.isSuccessful()){
+                        if (response.body() != null) {
+                            String s = "Synced";
+                            if (response.body().getStatus() != null){
+                                s = response.body().getStatus();
+                            }
+                            // on success, update local data status to online
+                            request.sync_status = s;  // Update sync status
+                            bankBox.put(request);
+                        }
+                    }
+                }
+
+                @Override
+                public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {}
+            });
+        } catch (Exception ignored) {}
+    }
+
     // POST FILES
     public void fileUpload(){
 
@@ -231,6 +276,11 @@ public class DataSync {
         this.syncCrops();
     }
 
+    public void putData(Bank bank) {
+        bankBox.put(bank);
+        this.syncBanks();
+    }
+
 
     public void syncClubs(){
         try {
@@ -253,4 +303,40 @@ public class DataSync {
             });
         } catch (Exception ignored) {}
     }
+
+    public void getData(){
+        try {
+            Call<ApiResponse> ticketResponseCall2 = Api.apiCall().getData(utility.token());
+            ticketResponseCall2.enqueue(new Callback<ApiResponse>() {
+                @Override
+                public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
+                    if (response.isSuccessful()){
+                        if (response.body() != null && !response.body().getGrowers().isEmpty()) {
+                            userBox.removeAll();
+                            contractBox.removeAll();
+                            cropBox.removeAll();
+                            for (Grower grower: response.body().getGrowers()){
+                                for (Crop crop: grower.crops){
+                                    putData(crop);
+                                }
+
+                                for (Contract contract: grower.contracts){
+                                    putData(contract);
+                                }
+                                grower.crops = null;
+                                grower.contracts = null;
+                                User user = new User(grower);
+                                putData(user);
+                            }
+                        }
+                    }
+                }
+
+                @Override
+                public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {}
+            });
+        } catch (Exception ignored) {}
+    }
+
+
 }
