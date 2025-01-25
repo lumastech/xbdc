@@ -19,11 +19,11 @@ public class Crop {
     public String seed = null;
     public String yield = null;
 
+    public String sync_status;
+
     public Crop() {
         this.sync_status = "Local";
     }
-
-    public String sync_status;
 
     public String getSheds() {
         return sheds;
