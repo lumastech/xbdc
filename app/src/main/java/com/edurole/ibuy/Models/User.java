@@ -1,5 +1,7 @@
 package com.edurole.ibuy.Models;
 
+import java.util.ArrayList;
+
 import io.objectbox.annotation.Entity;
 import io.objectbox.annotation.Id;
 
@@ -7,6 +9,9 @@ import io.objectbox.annotation.Id;
 public class User {
     @Id
     public long id;
+    public String FirstName = null;
+    public String MiddleName = null;
+    public String Surname = null;
     private String role = null;
     private boolean status = false;
     private String Name = null;
@@ -30,9 +35,34 @@ public class User {
     public String dob = null;
     public String club = null;
 
-
     public User() {
         this.sync_status = "Local";
+    }
+    public User(Grower grower) {
+        this.status = grower.isStatus();
+        this.FirstName = grower.FirstName;
+        this.MiddleName = grower.MiddleName;
+        this.Surname = grower.Surname;
+        this.Name = grower.FirstName + " " + grower.MiddleName + " " + grower.Surname ;
+        this.Town = grower.getTown() ;
+        this.Type = grower.getType() ;
+        this.Phone = grower.getPhone() ;
+        this.Location = grower.getLocation();
+        this.Email = grower.getEmail();
+        this.Gender = grower.getGender();
+        this.Address = grower.getAddress();
+        this.District = grower.getDistrict();
+        this.Province = grower.getProvince();
+        this.Country = grower.getCountry();
+        this.Username = grower.getUsername();
+        this.uid = grower.getUid();
+        this.nrc = grower.getNrc();
+        this.sync_status = "Online";
+        this.idImage = grower.idImage;
+        this.profileImage = grower.profileImage;
+        this.created_by = grower. created_by;
+        this.dob = grower.dob;
+        this.club = grower.club;
     }
 
     public String getSync_status() {
