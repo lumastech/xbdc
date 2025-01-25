@@ -27,7 +27,11 @@
         android:id="@+id/nav_growers"
         android:name="com.edurole.ibuy.Growers.GrowersFragment"
         android:label="Growers"
-        tools:layout="@layout/fragment_growers" />
+        tools:layout="@layout/fragment_growers" >
+        <action
+            android:id="@+id/action_nav_growers_to_nav_grower"
+            app:destination="@id/nav_grower" />
+    </fragment>
 
     <fragment
         android:id="@+id/nav_add_contract"
@@ -46,6 +50,12 @@
         android:name="com.edurole.ibuy.Crops.CropUpdateFragment"
         android:label="Update Crop"
         tools:layout="@layout/fragment_crop_update" />
+
+    <fragment
+        android:id="@+id/nav_grower"
+        android:name="com.edurole.ibuy.Growers.ViewGrowerFragment"
+        android:label="Update Crop"
+        tools:layout="@layout/fragment_view_grower" />
 
 
 </navigation>
