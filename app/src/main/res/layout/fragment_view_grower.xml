@@ -35,6 +35,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="16dp"
                     android:gravity="center"
+                    android:textStyle="bold"
+                    android:textSize="8pt"
                     android:text="Name" />
 
                 <TextView
@@ -127,42 +129,68 @@
                     android:layout_marginBottom="16dp"
                     android:orientation="horizontal">
 
-                    <Button
+                    <TextView
                         android:id="@+id/ucrop"
-                        android:layout_width="match_parent"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:backgroundTint="@color/colorAccent"
+                        android:background="@drawable/bg_oultline"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?android:attr/selectableItemBackground"
                         android:drawableLeft="@drawable/baseline_edit_note_24"
                         android:drawableTint="@color/green"
-                        android:paddingHorizontal="4dp"
+                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="4dp"
+                        android:gravity="center"
+                        android:layout_weight="1"
                         android:text="Crop"
                         android:textSize="4pt" />
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:layout_weight="1"/>
 
-                    <Button
+                    <TextView
                         android:id="@+id/ucontract"
-                        android:layout_width="match_parent"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginHorizontal="8dp"
-                        android:layout_weight="1"
-                        android:backgroundTint="@color/colorAccent"
+                        android:background="@drawable/bg_oultline"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?android:attr/selectableItemBackground"
                         android:drawableLeft="@drawable/baseline_edit_note_24"
                         android:drawableTint="@color/green"
-                        android:paddingHorizontal="4dp"
+                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="4dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
                         android:text="Contract"
                         android:textSize="4pt" />
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:layout_weight="1"/>
 
-                    <Button
+                    <TextView
                         android:id="@+id/ubank"
-                        android:layout_width="match_parent"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:backgroundTint="@color/colorAccent"
+                        android:background="@drawable/bg_oultline"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?android:attr/selectableItemBackground"
                         android:drawableLeft="@drawable/baseline_edit_note_24"
                         android:drawableTint="@color/green"
-                        android:paddingHorizontal="4dp"
+                        android:gravity="center"
+                        android:layout_weight="1"
+                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="4dp"
                         android:text="Bank"
                         android:textSize="4pt" />
+
 
 
                 </LinearLayout>

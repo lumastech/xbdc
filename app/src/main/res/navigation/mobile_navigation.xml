@@ -54,7 +54,7 @@
     <fragment
         android:id="@+id/nav_grower"
         android:name="com.edurole.ibuy.Growers.ViewGrowerFragment"
-        android:label="Update Crop"
+        android:label="Grower Profile"
         tools:layout="@layout/fragment_view_grower" />
 
 

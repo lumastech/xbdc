@@ -120,7 +120,7 @@ public class ViewGrowerFragment extends Fragment {
             tvCreatedBy.setText((user.created_by != null ? user.created_by : "N/A"));
             tvDob.setText((user.dob != null ? user.dob : "N/A"));
             tvClub.setText((user.club != null ? user.club : "N/A"));
-            addressView.setText((user.getEmail() != null ? user.getEmail() : " No email"));
+            addressView.setText((user.getAddress() != null ? user.getAddress() : "N/A"));
 
             phone2.setText((user.getPhone() != null ? user.getPhone() : "No phone"));
             email2.setText((user.getEmail() != null ? user.getEmail() : "No email"));
@@ -130,7 +130,7 @@ public class ViewGrowerFragment extends Fragment {
             Glide.with(context).load("https://ui-avatars.com/api/?name="+initial+"&background=random&length=2&rounded=true&font-size=0.33").into(tvProfileImage);
 
         }else {
-            Toast.makeText(context, "nouser", Toast.LENGTH_SHORT).show();
+            Toast.makeText(context, "no user found!", Toast.LENGTH_SHORT).show();
         }
     }
 }
