@@ -1,6 +1,7 @@
 package com.edurole.ibuy;
 
 import android.content.Context;
+import android.util.Log;
 
 import androidx.annotation.NonNull;
 
@@ -43,6 +44,19 @@ public class DataSync {
     Box<Club> clubBox;
     Box<Bank> bankBox;
 
+    public void syncData() {
+        syncGrowers();
+        syncCrops();
+        syncContracts();
+        if (clubBox.isEmpty()){
+            syncClubs();
+        }
+
+        if (userBox.isEmpty()){
+            getData();
+        }
+    }
+
     public DataSync(Context context) {
         this.context = context;
         this.utility = new Utility(context);
@@ -54,16 +68,6 @@ public class DataSync {
         cropBox = boxStore.boxFor(Crop.class);
         contractBox = boxStore.boxFor(Contract.class);
         clubBox = boxStore.boxFor(Club.class);
-    }
-
-    public void syncData() {
-        syncGrowers();
-        syncCrops();
-        syncContracts();
-        if (clubBox.isEmpty()){
-            syncClubs();
-        }
-        getData();
     }
 
     public void syncGrowers() {
@@ -316,15 +320,15 @@ public class DataSync {
                             contractBox.removeAll();
                             cropBox.removeAll();
                             for (Grower grower: response.body().getGrowers()){
-                                for (Crop crop: grower.crops){
-                                    putData(crop);
-                                }
-
-                                for (Contract contract: grower.contracts){
-                                    putData(contract);
-                                }
-                                grower.crops = null;
-                                grower.contracts = null;
+//                                for (Crop crop: grower.crops){
+//                                    putData(crop);
+//                                }
+//
+//                                for (Contract contract: grower.contracts){
+//                                    putData(contract);
+//                                }
+//                                grower.crops = null;
+//                                grower.contracts = null;
                                 User user = new User(grower);
                                 putData(user);
                             }
@@ -338,5 +342,31 @@ public class DataSync {
         } catch (Exception ignored) {}
     }
 
+
+    public User getuser(String userid) {
+        User user = null;
+        try {
+            // Convert userId to long
+            long userIdLong = Long.parseLong(userid);
+
+            // Query for the user with the specified ID
+            Query<User> query = userBox.query(User_.id.equal(userIdLong)).build();
+            List<User> results = query.find();
+            query.close();
+
+            if (!results.isEmpty()) {
+                user = results.get(0);  // Get the first result
+                Log.d("DB", "User found: " + user.getFirstName());
+            } else {
+                Log.d("DB", "No user found with ID: " + userid);
+            }
+        } catch (NumberFormatException e) {
+            Log.e("DB", "Invalid user ID: " + userid, e);
+        } catch (Exception e) {
+            Log.e("DB", "Error querying user", e);
+        }
+
+        return user;
+    }
 
 }
