@@ -7,6 +7,7 @@ import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 
+import com.edurole.ibuy.Models.User;
 import com.google.android.material.navigation.NavigationView;
 
 import androidx.annotation.NonNull;
@@ -30,6 +31,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     Utility utility;
     Context context;
     DataSync dataSync;
+    User user;
 
     private static final ExecutorService executorService = Executors.newSingleThreadExecutor();
 
