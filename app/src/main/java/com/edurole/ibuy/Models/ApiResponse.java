@@ -8,9 +8,27 @@ public class ApiResponse {
     boolean success = false;
 
     User user;
+    ArrayList<Grower> growers;
 
     Array errors;
     ArrayList<Club> clubs;
+    ArrayList<Bank> banks;
+
+    public ArrayList<Bank> getBanks() {
+        return banks;
+    }
+
+    public void setBanks(ArrayList<Bank> banks) {
+        this.banks = banks;
+    }
+
+    public ArrayList<Grower> getGrowers() {
+        return growers;
+    }
+
+    public void setGrowers(ArrayList<Grower> growers) {
+        this.growers = growers;
+    }
 
     public ArrayList<Club> getClubs() {
         return clubs;
@@ -78,4 +96,5 @@ public class ApiResponse {
     public void setErrors(Array errors) {
         this.errors = errors;
     }
+
 }
