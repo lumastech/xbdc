@@ -7,200 +7,35 @@ import io.objectbox.annotation.Id;
 
 
 public class Grower {
-    private String role = "0";
-    public String FirstName = "";
-    public String MiddleName = "";
-    public String Surname = "";
-    private boolean status = false;
-    private String Name = "";
-    private String Town = "";
-    private String Type = "";
-    private String Phone = "";
-    private String Location = "";
-    private String Email = "";
-    private String Gender = "";
-    private String Address = "";
-    private String District = "";
-    private String Province = "";
-    private String Country = "";
-    private String Username = "";
-    public String uid = "";
-    public String nrc = "";
+    private String FirstName;
+    private String MiddleName;
+    private String Surname;
+    private String Sex;
+    private String ID;
+    private String GovernmentID;
+    private String DateOfBirth;
+    private String PlaceOfBirth;
+    private String Nationality;
+    private String StreetName;
+    private String PostalCode;
+    private String Town;
+    private String Country;
+    private String District;
+    private String MobilePhone;
+    private String Disability;
+    private String Province;
+    private String PrivateEmail;
+    private String MaritalStatus;
+    private String AccountType;
+    private String Status;
+    private String ShortID;
+    private String TBZNO;
+    private String TPIN;
     public String sync_status;
-    public String idImage = "";
-    public String profileImage = "";
-    public String created_by = "";
-    public String dob = "";
+    private String role = "0";
     public String club = "";
-
-    public ArrayList<Crop> crops;
-    public ArrayList<Contract> contracts;
-
-    public ArrayList<Contract> getContracts() {
-        return contracts;
-    }
-
-    public void setContracts(ArrayList<Contract> contracts) {
-        this.contracts = contracts;
-    }
-
-    public ArrayList<Crop> getCrops() {
-        return crops;
-    }
-
-    public void setCrops(ArrayList<Crop> crops) {
-        this.crops = crops;
-    }
-
     public Grower() {
-        this.sync_status = "Local";
-    }
-
-    public String getSync_status() {
-        return sync_status;
-    }
-
-    public void setSync_status(String sync_status) {
-        this.sync_status = sync_status;
-    }
-
-    public String getCreated_by() {
-        return created_by;
-    }
-
-    public void setCreated_by(String created_by) {
-        this.created_by = created_by;
-    }
-
-    public boolean isStatus() {
-        return status;
-    }
-
-    public void setStatus(boolean status) {
-        this.status = status;
-    }
-
-
-
-    public String getRole() {
-        return role;
-    }
-
-    public void setRole(String role) {
-        this.role = role;
-    }
-
-    public String getIdImage() {
-        return idImage;
-    }
-
-    public void setIdImage(String idImage) {
-        this.idImage = idImage;
-    }
-
-    public String getProfileImage() {
-        return profileImage;
-    }
-
-    public void setProfileImage(String profileImage) {
-        this.profileImage = profileImage;
-    }
-
-    public String getUid() {
-        return uid;
-    }
-
-    public void setUid(String uid) {
-        this.uid = uid;
-    }
-
-    public String getNrc() {
-        return nrc;
-    }
-
-    public void setNrc(String nrc) {
-        this.nrc = nrc;
-    }
-
-    public String getName() {
-        return Name;
-    }
-
-    public void setName(String name) {
-        Name = name;
-    }
-
-    public String getTown() {
-        return Town;
-    }
-
-    public void setTown(String town) {
-        Town = town;
-    }
-
-    public String getType() {
-        return Type;
-    }
-
-    public void setType(String type) {
-        Type = type;
-    }
-
-    public String getPhone() {
-        return Phone;
-    }
-
-    public void setPhone(String phone) {
-        Phone = phone;
-    }
-
-    public String getLocation() {
-        return Location;
-    }
-
-    public void setLocation(String location) {
-        Location = location;
-    }
-
-
-    public String getEmail() {
-        return Email;
-    }
-
-    public void setEmail(String email) {
-        Email = email;
-    }
-
-    public String getGender() {
-        return Gender;
-    }
-
-    public void setGender(String gender) {
-        Gender = gender;
-    }
-
-    public String getAddress() {
-        return Address;
-    }
-
-    public void setAddress(String address) {
-        Address = address;
-    }
-
-    public String getDistrict() {
-        return District;
-    }
-
-    public void setDistrict(String district) {
-        District = district;
-    }
-
-    public String getProvince() {
-        return Province;
-    }
-
-    public void setProvince(String province) {
-        Province = province;
+        this.sync_status = "online";
     }
 
     public String getCountry() {
@@ -211,11 +46,211 @@ public class Grower {
         Country = country;
     }
 
-    public String getUsername() {
-        return Username;
+    public String getFirstName() {
+        return FirstName;
     }
 
-    public void setUsername(String username) {
-        Username = username;
+    public void setFirstName(String firstName) {
+        FirstName = firstName;
+    }
+
+    public String getMiddleName() {
+        return MiddleName;
+    }
+
+    public void setMiddleName(String middleName) {
+        MiddleName = middleName;
+    }
+
+    public String getSurname() {
+        return Surname;
+    }
+
+    public void setSurname(String surname) {
+        Surname = surname;
+    }
+
+    public String getSex() {
+        return Sex;
+    }
+
+    public void setSex(String sex) {
+        Sex = sex;
+    }
+
+    public String getID() {
+        return ID;
+    }
+
+    public void setID(String ID) {
+        this.ID = ID;
+    }
+
+    public String getGovernmentID() {
+        return GovernmentID;
+    }
+
+    public void setGovernmentID(String governmentID) {
+        GovernmentID = governmentID;
+    }
+
+    public String getDateOfBirth() {
+        return DateOfBirth;
+    }
+
+    public void setDateOfBirth(String dateOfBirth) {
+        DateOfBirth = dateOfBirth;
+    }
+
+    public String getPlaceOfBirth() {
+        return PlaceOfBirth;
+    }
+
+    public void setPlaceOfBirth(String placeOfBirth) {
+        PlaceOfBirth = placeOfBirth;
+    }
+
+    public String getNationality() {
+        return Nationality;
+    }
+
+    public void setNationality(String nationality) {
+        Nationality = nationality;
+    }
+
+    public String getStreetName() {
+        return StreetName;
+    }
+
+    public void setStreetName(String streetName) {
+        StreetName = streetName;
+    }
+
+    public String getPostalCode() {
+        return PostalCode;
+    }
+
+    public void setPostalCode(String postalCode) {
+        PostalCode = postalCode;
+    }
+
+    public String getTown() {
+        return Town;
+    }
+
+    public void setTown(String town) {
+        Town = town;
+    }
+
+    public String getDistrict() {
+        return District;
+    }
+
+    public void setDistrict(String district) {
+        District = district;
+    }
+
+    public String getMobilePhone() {
+        return MobilePhone;
+    }
+
+    public void setMobilePhone(String mobilePhone) {
+        MobilePhone = mobilePhone;
+    }
+
+    public String getDisability() {
+        return Disability;
+    }
+
+    public void setDisability(String disability) {
+        Disability = disability;
+    }
+
+    public String getProvince() {
+        return Province;
+    }
+
+    public void setProvince(String province) {
+        Province = province;
+    }
+
+    public String getPrivateEmail() {
+        return PrivateEmail;
+    }
+
+    public void setPrivateEmail(String privateEmail) {
+        PrivateEmail = privateEmail;
+    }
+
+    public String getMaritalStatus() {
+        return MaritalStatus;
+    }
+
+    public void setMaritalStatus(String maritalStatus) {
+        MaritalStatus = maritalStatus;
+    }
+
+    public String getAccountType() {
+        return AccountType;
+    }
+
+    public void setAccountType(String accountType) {
+        AccountType = accountType;
+    }
+
+    public String getStatus() {
+        return Status;
+    }
+
+    public void setStatus(String status) {
+        Status = status;
+    }
+
+    public String getShortID() {
+        return ShortID;
+    }
+
+    public void setShortID(String shortID) {
+        ShortID = shortID;
+    }
+
+    public String getTBZNO() {
+        return TBZNO;
+    }
+
+    public void setTBZNO(String TBZNO) {
+        this.TBZNO = TBZNO;
+    }
+
+    public String getTPIN() {
+        return TPIN;
+    }
+
+    public void setTPIN(String TPIN) {
+        this.TPIN = TPIN;
+    }
+
+    public String getSync_status() {
+        return sync_status;
+    }
+
+    public void setSync_status(String sync_status) {
+        this.sync_status = sync_status;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
+    }
+
+    public String getClub() {
+        return club;
+    }
+
+    public void setClub(String club) {
+        this.club = club;
     }
 }
