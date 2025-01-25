@@ -1,6 +1,7 @@
 package com.edurole.ibuy;
 
 import com.edurole.ibuy.Models.ApiResponse;
+import com.edurole.ibuy.Models.Bank;
 import com.edurole.ibuy.Models.Contract;
 import com.edurole.ibuy.Models.Crop;
 import com.edurole.ibuy.Models.RegisterRequest;
@@ -58,6 +59,10 @@ public interface ApiInterface {
     @POST("mobileapi/contractcreate")
     Call<ApiResponse> postContract(@Body Contract data, @Header("Authorization") String token);
 
+    @Headers({"Content-Type: application/json", "accept: application/json"})
+    @POST("mobileapi/postbank")
+    Call<ApiResponse> postBank(@Body Bank data, @Header("Authorization") String token);
+
     // GET PROFILE -- use search route instead
     @Headers({"Content-Type: application/json", "accept: application/json"})
     @GET("mobileapi/profile")
@@ -66,4 +71,9 @@ public interface ApiInterface {
     @Headers({"Content-Type: application/json", "accept: application/json"})
     @GET("mobileapi/clubs")
     Call<ApiResponse> getClubs(@Header("Authorization") String token);
+
+
+    @Headers({"Content-Type: application/json", "accept: application/json"})
+    @GET("mobileapi/data")
+    Call<ApiResponse> getData(@Header("Authorization") String token);
 }
