@@ -7,4 +7,9 @@ import io.objectbox.annotation.Id;
 public class Club {
     @Id long id;
     public String Name, Supervisor, RegionID;
+    public String sync_status;
+
+    public Club() {
+        this.sync_status = "Local";
+    }
 }
