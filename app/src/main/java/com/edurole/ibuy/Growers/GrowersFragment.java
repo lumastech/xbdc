@@ -16,6 +16,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.edurole.ibuy.DataSync;
 import com.edurole.ibuy.Models.User;
@@ -97,7 +98,16 @@ public class GrowersFragment extends Fragment {
         if (!users.isEmpty()){
             noData.setVisibility(View.GONE);
             usersListView.setLayoutManager(new LinearLayoutManager(context));
-            usersListView.setAdapter(new UserAdapter(context, users));
+            usersListView.setAdapter(new UserAdapter(context, users, new SelectGrowerInterface() {
+                @Override
+                public void onItemClicked(User user) {
+                    if(navListener != null){
+                        utility.writeToFile("selectuser", String.valueOf(user.id));
+//                        Toast.makeText(context, String.valueOf(user.id), Toast.LENGTH_SHORT).show();
+                        navListener.onButtonClicked(R.id.nav_grower);
+                    }
+                }
+            }));
         }
     }
 
