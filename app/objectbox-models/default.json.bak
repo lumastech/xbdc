@@ -5,7 +5,7 @@
   "entities": [
     {
       "id": "1:8121198788843442831",
-      "lastPropertyId": "23:3253983679168951980",
+      "lastPropertyId": "27:4662054840126980193",
       "name": "User",
       "properties": [
         {
@@ -122,6 +122,21 @@
         {
           "id": "23:3253983679168951980",
           "name": "club",
+          "type": 9
+        },
+        {
+          "id": "24:658237758118285019",
+          "name": "FirstName",
+          "type": 9
+        },
+        {
+          "id": "25:8054579294117814375",
+          "name": "MiddleName",
+          "type": 9
+        },
+        {
+          "id": "27:4662054840126980193",
+          "name": "Surname",
           "type": 9
         }
       ],
@@ -295,7 +310,8 @@
   "retiredIndexUids": [],
   "retiredPropertyUids": [
     1541134190562209727,
-    901721369417405007
+    901721369417405007,
+    1568861743363129265
   ],
   "retiredRelationUids": [],
   "version": 1

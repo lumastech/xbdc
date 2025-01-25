@@ -5,7 +5,7 @@
   "entities": [
     {
       "id": "1:8121198788843442831",
-      "lastPropertyId": "23:3253983679168951980",
+      "lastPropertyId": "27:4662054840126980193",
       "name": "User",
       "properties": [
         {
@@ -122,6 +122,21 @@
         {
           "id": "23:3253983679168951980",
           "name": "club",
+          "type": 9
+        },
+        {
+          "id": "24:658237758118285019",
+          "name": "FirstName",
+          "type": 9
+        },
+        {
+          "id": "25:8054579294117814375",
+          "name": "MiddleName",
+          "type": 9
+        },
+        {
+          "id": "27:4662054840126980193",
+          "name": "Surname",
           "type": 9
         }
       ],
@@ -257,7 +272,7 @@
     },
     {
       "id": "4:7340199858143355803",
-      "lastPropertyId": "4:3895028967749747367",
+      "lastPropertyId": "5:4424459098855276738",
       "name": "Club",
       "properties": [
         {
@@ -280,12 +295,61 @@
           "id": "4:3895028967749747367",
           "name": "RegionID",
           "type": 9
+        },
+        {
+          "id": "5:4424459098855276738",
+          "name": "sync_status",
+          "type": 9
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "5:8762991794924174612",
+      "lastPropertyId": "7:8408229324106109421",
+      "name": "Bank",
+      "properties": [
+        {
+          "id": "1:568216101257050572",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:4960968904243826616",
+          "name": "GrowerID",
+          "type": 9
+        },
+        {
+          "id": "3:5545980452787137733",
+          "name": "BankName",
+          "type": 9
+        },
+        {
+          "id": "4:6840232478096025327",
+          "name": "BranchCode",
+          "type": 9
+        },
+        {
+          "id": "5:5749566261152367369",
+          "name": "AccountNo",
+          "type": 9
+        },
+        {
+          "id": "6:3707248847830193825",
+          "name": "AccountBeneficiary",
+          "type": 9
+        },
+        {
+          "id": "7:8408229324106109421",
+          "name": "sync_status",
+          "type": 9
         }
       ],
       "relations": []
     }
   ],
-  "lastEntityId": "4:7340199858143355803",
+  "lastEntityId": "5:8762991794924174612",
   "lastIndexId": "0:0",
   "lastRelationId": "0:0",
   "lastSequenceId": "0:0",
@@ -295,7 +359,8 @@
   "retiredIndexUids": [],
   "retiredPropertyUids": [
     1541134190562209727,
-    901721369417405007
+    901721369417405007,
+    1568861743363129265
   ],
   "retiredRelationUids": [],
   "version": 1
