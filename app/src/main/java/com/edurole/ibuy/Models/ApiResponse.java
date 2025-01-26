@@ -8,11 +8,57 @@ public class ApiResponse {
     boolean success = false;
 
     User user;
+    Bank bank;
+    Crop crop;
+    Contract contract;
     ArrayList<Grower> growers;
+    ArrayList<Crop> crops;
+    ArrayList<Contract> contracts;
 
     Array errors;
     ArrayList<Club> clubs;
     ArrayList<Bank> banks;
+
+
+    public Bank getBank() {
+        return bank;
+    }
+
+    public void setBank(Bank bank) {
+        this.bank = bank;
+    }
+
+    public Crop getCrop() {
+        return crop;
+    }
+
+    public void setCrop(Crop crop) {
+        this.crop = crop;
+    }
+
+    public Contract getContract() {
+        return contract;
+    }
+
+    public void setContract(Contract contract) {
+        this.contract = contract;
+    }
+
+    public ArrayList<Crop> getCrops() {
+        return crops;
+    }
+
+    public void setCrops(ArrayList<Crop> crops) {
+        this.crops = crops;
+    }
+
+    public ArrayList<Contract> getContracts() {
+        return contracts;
+    }
+
+    public void setContracts(ArrayList<Contract> contracts) {
+        this.contracts = contracts;
+    }
 
     public ArrayList<Bank> getBanks() {
         return banks;
