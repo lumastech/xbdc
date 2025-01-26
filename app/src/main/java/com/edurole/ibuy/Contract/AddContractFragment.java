@@ -106,7 +106,7 @@ public class AddContractFragment extends Fragment {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int pos, long id) {
                 String[] cropTypeList = context.getResources().getStringArray(R.array.tobaccoTypes);
-                contract.crop = cropTypeList[pos];
+                contract.Crop = cropTypeList[pos];
             }
 
             @Override
@@ -118,7 +118,7 @@ public class AddContractFragment extends Fragment {
         yearSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int pos, long id) {
-                contract.year = seasonsList.get(pos);
+                contract.Season = seasonsList.get(pos);
             }
 
             @Override
@@ -133,7 +133,7 @@ public class AddContractFragment extends Fragment {
                 if (validateForm()){
                     contract = new Contract();
                     contract.nrc = growerId.getText().toString().trim();
-                    contract.hectares = hectaresEdit.getText().toString().trim();
+                    contract.Hectarage = hectaresEdit.getText().toString().trim();
                     contract.tbznumber = tbzidEdit.getText().toString().trim();
                     contract.tpin = tpinEdit.getText().toString().trim();
                     dataSync.putData(contract);
