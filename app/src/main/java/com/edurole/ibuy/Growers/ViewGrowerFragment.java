@@ -16,6 +16,9 @@ import android.widget.Toast;
 
 import com.bumptech.glide.Glide;
 import com.edurole.ibuy.DataSync;
+import com.edurole.ibuy.Models.Bank;
+import com.edurole.ibuy.Models.Contract;
+import com.edurole.ibuy.Models.Crop;
 import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
@@ -27,6 +30,9 @@ public class ViewGrowerFragment extends Fragment {
             tvNrc, tvSyncStatus, tvCreatedBy, tvDob, tvClub;
     ImageView tvProfileImage;
     private User user;
+    public Bank bank;
+    public Crop crop;
+    public Contract contract;
     private Utility utility;
     private DataSync dataSync;
     Context context;
@@ -35,7 +41,6 @@ public class ViewGrowerFragment extends Fragment {
     public ViewGrowerFragment() {
         // Required empty public constructor
     }
-
 
     public static ViewGrowerFragment newInstance() {
         return new ViewGrowerFragment();
@@ -61,7 +66,28 @@ public class ViewGrowerFragment extends Fragment {
         utility = new Utility(context);
         dataSync = new DataSync(context);
         userid = utility.readFile("selectuser");
+
         user = dataSync.getuser(userid);
+        if (user != null){
+            bank = dataSync.getBank(userid);
+            crop = dataSync.getCrop(userid);
+            contract = dataSync.getContract(userid);
+
+            // if we did not find item by grower id, we attempt to find it by nrc. in this case, it is most likely that is a local data.
+            if (bank == null){
+                bank = dataSync.getBank(user.nrc);
+            }
+
+            // if we did not find item by grower id, we attempt to find it by nrc. in this case, it is most likely that is a local data.
+            if (crop == null){
+                crop = dataSync.getCrop(user.nrc);
+            }
+
+            // if we did not find item by grower id, we attempt to find it by nrc. in this case, it is most likely that is a local data.
+            if (contract == null){
+                contract = dataSync.getContract(user.nrc);
+            }
+        }
 
         tvFirstName = view.findViewById(R.id.tvFirstName);
         tvMiddleName = view.findViewById(R.id.tvMiddleName);
