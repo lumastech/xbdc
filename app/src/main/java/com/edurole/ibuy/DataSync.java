@@ -316,21 +316,34 @@ public class DataSync {
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
                     if (response.isSuccessful()){
                         if (response.body() != null && !response.body().getGrowers().isEmpty()) {
-                            userBox.removeAll();
-                            contractBox.removeAll();
-                            cropBox.removeAll();
+                            userBox.removeAll(); // remove all growers local data so that we don't have duplicates
                             for (Grower grower: response.body().getGrowers()){
-//                                for (Crop crop: grower.crops){
-//                                    putData(crop);
-//                                }
-//
-//                                for (Contract contract: grower.contracts){
-//                                    putData(contract);
-//                                }
-//                                grower.crops = null;
-//                                grower.contracts = null;
                                 User user = new User(grower);
                                 putData(user);
+                            }
+                        }
+
+                        // update local crops
+                        if (response.body() != null && !response.body().getCrops().isEmpty()){
+                            cropBox.removeAll(); // remove all Crop local data so that we don't have duplicates
+                            for (Crop crop: response.body().getCrops()){
+                                putData(crop);
+                            }
+                        }
+
+                        //update local Contracts
+                        if (response.body() != null && !response.body().getContracts().isEmpty()){
+                            contractBox.removeAll(); // remove all Contracts local data so that we don't have duplicates
+                            for (Contract contract: response.body().getContracts()){
+                                putData(contract);
+                            }
+                        }
+
+                        //update local banks
+                        if (response.body() != null && !response.body().getBanks().isEmpty()){
+                            bankBox.removeAll(); // remove all Banks local data so that we don't have duplicates
+                            for (Bank bank: response.body().getBanks()){
+                                putData(bank);
                             }
                         }
                     }
@@ -346,11 +359,12 @@ public class DataSync {
     public User getuser(String userid) {
         User user = null;
         try {
+            userid = userid.replace("/", "-");
             // Convert userId to long
             long userIdLong = Long.parseLong(userid);
 
             // Query for the user with the specified ID
-            Query<User> query = userBox.query(User_.id.equal(userIdLong)).build();
+            Query<User> query = userBox.query(User_.id.equal(userIdLong).or(User_.nrc.equal(userid)).or(User_.uid.equal(userid))).build();
             List<User> results = query.find();
             query.close();
 
@@ -367,6 +381,78 @@ public class DataSync {
         }
 
         return user;
+    }
+
+    public Crop getCrop(String item) {
+        Crop res = null;
+        try {
+            item = item.replace("/", "-");
+            // Query for the Crop with the specified ID
+            Query<Crop> query = cropBox.query(Crop_.UID.equal(item).or(Crop_.nrc.equal(item))).build();
+            List<Crop> results = query.find();
+            query.close();
+
+            if (!results.isEmpty()) {
+                res = results.get(0);  // Get the first result
+                Log.d("DB", "Crop found: ");
+            } else {
+                Log.d("DB", "No Crop found with ID: ");
+            }
+        } catch (NumberFormatException e) {
+            Log.e("DB", "Invalid Crop ID: " + item, e);
+        } catch (Exception e) {
+            Log.e("DB", "Error querying user", e);
+        }
+
+        return res;
+    }
+
+    public Contract getContract(String item) {
+        Contract res = null;
+        try {
+            item = item.replace("/", "-");
+            // Query for the Contract with the specified ID
+            Query<Contract> query = contractBox.query(Contract_.GrowerID.equal(item).or(Contract_.nrc.equal(item))).build();
+            List<Contract> results = query.find();
+            query.close();
+
+            if (!results.isEmpty()) {
+                res = results.get(0);  // Get the first result
+                Log.d("DB", "Crop found: ");
+            } else {
+                Log.d("DB", "No Crop found with ID: ");
+            }
+        } catch (NumberFormatException e) {
+            Log.e("DB", "Invalid Crop ID: " + item, e);
+        } catch (Exception e) {
+            Log.e("DB", "Error querying user", e);
+        }
+
+        return res;
+    }
+
+    public Bank getBank(String item) {
+        Bank res = null;
+        try {
+            item = item.replace("/", "-");
+            // Query for the bank with the specified ID
+            Query<Bank> query = bankBox.query(Bank_.GrowerID.equal(item).or(Bank_.nrc.equal(item))).build();
+            List<Bank> results = query.find();
+            query.close();
+
+            if (!results.isEmpty()) {
+                res = results.get(0);  // Get the first result
+                Log.d("DB", "Crop found: ");
+            } else {
+                Log.d("DB", "No Crop found with ID: ");
+            }
+        } catch (NumberFormatException e) {
+            Log.e("DB", "Invalid Crop ID: " + item, e);
+        } catch (Exception e) {
+            Log.e("DB", "Error querying user", e);
+        }
+
+        return res;
     }
 
 }
