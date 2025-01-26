@@ -2,6 +2,7 @@ package com.edurole.ibuy.Crops;
 
 import android.content.Context;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -29,6 +30,10 @@ import com.edurole.ibuy.ObjectBox;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
 
+import java.time.Year;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Objects;
 
 import io.objectbox.Box;
@@ -42,32 +47,17 @@ public class CropUpdateFragment extends Fragment {
     String[] cropTypeList;
     ArrayAdapter<String> listAdapter;
 
-    Button BSelectImage;
-    Button cropSearchBtn;
-    ImageView IVPreviewImage;
-    int SELECT_PICTURE = 200;
-    private Uri photoURI;
-    private String currentPhotoPath;
-
-    private View cont_0, cont_1, cont_2;
-    TextView tbxNumber, growerName, nrcView;
-
     private EditText nrcEdit;
-    private EditText barnsEdit;
-    private EditText barnsizeEdit;
-    private EditText shedEdit;
     private EditText yieldsEdit;
+    private Spinner seasonSpinner;
     private EditText editHectarageEdit;
     private EditText editVarietyEdit;
 
     private Spinner cropTypeEdit;
 
-    private String cropType = "";
-
-    private Button submitCropBtn;
-
     NavListener navListener;
     DataSync dataSync;
+    List<String> seasonsList;
     
     Crop crop;
     public CropUpdateFragment() {
@@ -100,9 +90,6 @@ public class CropUpdateFragment extends Fragment {
         crop = new Crop();
 
         nrcEdit = view.findViewById(R.id.editUID);
-        barnsEdit = view.findViewById(R.id.barns);
-        barnsizeEdit = view.findViewById(R.id.barnsize);
-        shedEdit = view.findViewById(R.id.shed);
         yieldsEdit = view.findViewById(R.id.editYield1);
         editHectarageEdit = view.findViewById(R.id.editHectarage1);
         editVarietyEdit = view.findViewById(R.id.editVariety1);
@@ -117,11 +104,35 @@ public class CropUpdateFragment extends Fragment {
         utility.writeToFile("updateid", "");
         confirmBtn = view.findViewById(R.id.buttonSubmit);
 
+        String curreYear = "select year";
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            curreYear  = String.valueOf(Year.now().getValue());
+        }
+
+        seasonsList = new ArrayList<>(Arrays.asList(curreYear, "2024", "2025", "2026", "2027", "2028", "2029", "2030", "2031"));
+        seasonSpinner = view.findViewById(R.id.yearSpinner);
+        listAdapter = new ArrayAdapter<String>(requireContext(), android.R.layout.simple_spinner_item, seasonsList);
+        listAdapter.setDropDownViewResource(android.R.layout.simple_dropdown_item_1line);
+        seasonSpinner.setAdapter(listAdapter);
+
+        seasonSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> adapterView, View view, int pos, long id) {
+                crop.Season = seasonsList.get(pos);
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> adapterView) {
+
+            }
+        });
+
+
         cropTypeEdit.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int pos, long id) {
                 String[] cropTypeList = context.getResources().getStringArray(R.array.tobaccoTypes);
-                crop.setCroptype(cropTypeList[pos]);
+                crop.Seed = cropTypeList[pos];
             }
 
             @Override
@@ -135,12 +146,9 @@ public class CropUpdateFragment extends Fragment {
             public void onClick(View v) {
                 if (validateForm()){
                     crop.nrc = nrcEdit.getText().toString().trim();
-                    crop.barn = barnsEdit.getText().toString().trim();
-                    crop.barnSize = barnsizeEdit.getText().toString().trim();
-                    crop.sheds = shedEdit.getText().toString().trim();
-                    crop.yield = yieldsEdit.getText().toString().trim();
-                    crop.hectarage = editHectarageEdit.getText().toString().trim();
-                    crop.variety = editVarietyEdit.getText().toString().trim();
+                    crop.Yield = yieldsEdit.getText().toString().trim();
+                    crop.Hectarage = editHectarageEdit.getText().toString().trim();
+                    crop.Variety = editVarietyEdit.getText().toString().trim();
 
                     dataSync.putData(crop);
                     Toast.makeText(context, "Crop updated added.", Toast.LENGTH_SHORT).show();
@@ -159,30 +167,6 @@ public class CropUpdateFragment extends Fragment {
             valid = false;
         } else {
             nrcEdit.setError(null);
-        }
-
-        // Check if barnsEdit is empty
-        if (barnsEdit.getText().toString().trim().isEmpty()) {
-            barnsEdit.setError("Number of barns is required");
-            valid = false;
-        } else {
-            barnsEdit.setError(null);
-        }
-
-        // Check if barnsizeEdit is empty
-        if (barnsizeEdit.getText().toString().trim().isEmpty()) {
-            barnsizeEdit.setError("Barn size is required");
-            valid = false;
-        } else {
-            barnsizeEdit.setError(null);
-        }
-
-        // Check if shedEdit is empty
-        if (shedEdit.getText().toString().trim().isEmpty()) {
-            shedEdit.setError("Shed size is required");
-            valid = false;
-        } else {
-            shedEdit.setError(null);
         }
 
         // Check if yieldsEdit is empty
