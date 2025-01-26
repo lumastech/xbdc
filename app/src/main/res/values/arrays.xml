@@ -29,6 +29,7 @@
 
     <string-array name="tobaccoTypes">
         <item>Tobacco Type</item>
+        <item>FCV CC35</item>
         <item>Virginia</item>
         <item>Burly</item>
         <item>Flue Cured</item>
