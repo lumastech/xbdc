@@ -315,7 +315,9 @@ public class DataSync {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
                     if (response.isSuccessful()){
+                        Log.d("Api", "Ress success");
                         if (response.body() != null && !response.body().getGrowers().isEmpty()) {
+                            Log.d("Api", "growers found");
                             userBox.removeAll(); // remove all growers local data so that we don't have duplicates
                             for (Grower grower: response.body().getGrowers()){
                                 User user = new User(grower);
@@ -352,7 +354,9 @@ public class DataSync {
                 @Override
                 public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {}
             });
-        } catch (Exception ignored) {}
+        } catch (Exception ed) {
+            throw new RuntimeException(ed);
+        }
     }
 
 

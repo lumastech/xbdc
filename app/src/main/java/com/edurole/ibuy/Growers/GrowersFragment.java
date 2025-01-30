@@ -9,6 +9,7 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -96,6 +97,7 @@ public class GrowersFragment extends Fragment {
         users = dataSync.getAllUsers();
 
         if (!users.isEmpty()){
+            Log.d("gf", "growers found");
             noData.setVisibility(View.GONE);
             usersListView.setLayoutManager(new LinearLayoutManager(context));
             usersListView.setAdapter(new UserAdapter(context, users, new SelectGrowerInterface() {
@@ -103,7 +105,6 @@ public class GrowersFragment extends Fragment {
                 public void onItemClicked(User user) {
                     if(navListener != null){
                         utility.writeToFile("selectuser", String.valueOf(user.id));
-//                        Toast.makeText(context, String.valueOf(user.id), Toast.LENGTH_SHORT).show();
                         navListener.onButtonClicked(R.id.nav_grower);
                     }
                 }
