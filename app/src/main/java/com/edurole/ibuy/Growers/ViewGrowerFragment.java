@@ -7,6 +7,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -25,9 +26,33 @@ import com.edurole.ibuy.Utility;
 
 public class ViewGrowerFragment extends Fragment {
 
-    private TextView phone2, email2, addressView, tvFirstName, tvMiddleName, tvSurname, tvRole, tvStatus, tvName, tvTown, tvType, tvPhone,
-            tvLocation, tvEmail, tvGender, tvAddress, tvDistrict, tvProvince, tvCountry, tvUsername, tvUid,
-            tvNrc, tvSyncStatus, tvCreatedBy, tvDob, tvClub;
+    private TextView tvUid, phone2, email2, tvStatus, tvName, tvTown, tvType,
+            tvLocation, tvGender, tvAddress, tvDistrict, tvProvince, tvCountry,
+            tvNrc, tvSyncStatus, tvDob, tvClub;
+
+    // Declare TextView variables
+    private TextView cropYear;
+    private TextView tvHectarage;
+    private TextView tvYield;
+    private TextView tvCrop;
+    private TextView tvVariety;
+
+    // Declare TextView variables
+    private TextView contractYear;
+    private TextView tvContHectarage;
+    private TextView tvContCrop;
+    private TextView tvContTbznumber;
+    private TextView tvContTpin;
+    private TextView tvContStatus;
+    private TextView tvContSyncStatus;
+
+    // Declare TextView variables
+    private TextView tvBankName;
+    private TextView tvBranchCode;
+    private TextView tvAccountNo;
+    private TextView tvBtvsyncStatus;
+
+
     ImageView tvProfileImage;
     private User user;
     public Bank bank;
@@ -69,9 +94,10 @@ public class ViewGrowerFragment extends Fragment {
 
         user = dataSync.getuser(userid);
         if (user != null){
-            bank = dataSync.getBank(userid);
-            crop = dataSync.getCrop(userid);
-            contract = dataSync.getContract(userid);
+            String sid = user.getUsername();
+            bank = dataSync.getBank(sid);
+            crop = dataSync.getCrop(sid);
+            contract = dataSync.getContract(sid);
 
             // if we did not find item by grower id, we attempt to find it by nrc. in this case, it is most likely that is a local data.
             if (bank == null){
@@ -85,68 +111,76 @@ public class ViewGrowerFragment extends Fragment {
 
             // if we did not find item by grower id, we attempt to find it by nrc. in this case, it is most likely that is a local data.
             if (contract == null){
+                Log.d("cont", "contract not found... attempt nrc");
                 contract = dataSync.getContract(user.nrc);
             }
         }
 
-        tvFirstName = view.findViewById(R.id.tvFirstName);
-        tvMiddleName = view.findViewById(R.id.tvMiddleName);
-        tvSurname = view.findViewById(R.id.tvSurname);
-        tvRole = view.findViewById(R.id.tvRole);
+        tvUid = view.findViewById(R.id.tvUid);
         tvStatus = view.findViewById(R.id.tvStatus);
         tvName = view.findViewById(R.id.tvName);
         tvTown = view.findViewById(R.id.tvTown);
         tvType = view.findViewById(R.id.tvType);
-        tvPhone = view.findViewById(R.id.tvPhone);
         tvLocation = view.findViewById(R.id.tvLocation);
-        tvEmail = view.findViewById(R.id.tvEmail);
         tvGender = view.findViewById(R.id.tvGender);
         tvAddress = view.findViewById(R.id.tvAddress);
         tvDistrict = view.findViewById(R.id.tvDistrict);
         tvProvince = view.findViewById(R.id.tvProvince);
         tvCountry = view.findViewById(R.id.tvCountry);
-        tvUsername = view.findViewById(R.id.tvUsername);
-        tvUid = view.findViewById(R.id.tvUid);
         tvNrc = view.findViewById(R.id.tvNrc);
         tvSyncStatus = view.findViewById(R.id.tvSyncStatus);
         tvProfileImage = view.findViewById(R.id.pImage);
-        tvCreatedBy = view.findViewById(R.id.tvCreatedBy);
         tvDob = view.findViewById(R.id.tvDob);
         tvClub = view.findViewById(R.id.tvClub);
-        addressView = view.findViewById(R.id.addressView);
         phone2 = view.findViewById(R.id.tvPhones);
         email2 = view.findViewById(R.id.tvEmails);
 
+        // Initialize TextView variables
+        cropYear = view.findViewById(R.id.cropyear);
+        tvHectarage = view.findViewById(R.id.tvHectarage);
+        tvYield = view.findViewById(R.id.tvYield);
+        tvCrop = view.findViewById(R.id.tvCrop);
+        tvVariety = view.findViewById(R.id.tvVariety);
+
+        // Initialize TextView variables
+        contractYear = view.findViewById(R.id.contract_year);
+        tvContHectarage = view.findViewById(R.id.tvContHectarage);
+        tvContCrop = view.findViewById(R.id.tvContCrop);
+        tvContTbznumber = view.findViewById(R.id.tvContTbznumber);
+        tvContTpin = view.findViewById(R.id.tvContTpin);
+        tvContStatus = view.findViewById(R.id.tvContStatus);
+        tvContSyncStatus = view.findViewById(R.id.tvContSyncStatus);
+
+        // Initialize TextView variables
+        tvBankName = view.findViewById(R.id.tvBankName);
+        tvBranchCode = view.findViewById(R.id.tvBranchCode);
+        tvAccountNo = view.findViewById(R.id.tvAccountNo);
+        tvBtvsyncStatus = view.findViewById(R.id.tvBtvsync_status);
 
         setViews(user);
+
+        setCropView();
+        setContractView();
+        setBankView();
     }
 
     public void setViews(User user){
         if (user != null) {
-            tvFirstName.setText((user.FirstName != null ? user.FirstName : "N/A"));
-            tvMiddleName.setText((user.MiddleName != null ? user.MiddleName : "N/A"));
-            tvSurname.setText((user.Surname != null ? user.Surname : "N/A"));
-            tvRole.setText((user.getRole() != null ? user.getRole() : "N/A"));
             tvStatus.setText((user.getStatus() != null ? user.getStatus() : "N/A"));
             tvName.setText((user.getName() != null ? user.getName() : "N/A"));
             tvTown.setText((user.getTown() != null ? user.getTown() : "N/A"));
             tvType.setText((user.getType() != null ? user.getType() : "N/A"));
-            tvPhone.setText((user.getPhone() != null ? user.getPhone() : "N/A"));
             tvLocation.setText((user.getLocation() != null ? user.getLocation() : "N/A"));
-            tvEmail.setText((user.getEmail() != null ? user.getEmail() : "N/A"));
             tvGender.setText((user.getGender() != null ? user.getGender() : "N/A"));
             tvAddress.setText((user.getAddress() != null ? user.getAddress() : "N/A"));
             tvDistrict.setText((user.getDistrict() != null ? user.getDistrict() : "N/A"));
             tvProvince.setText((user.getProvince() != null ? user.getProvince() : "N/A"));
             tvCountry.setText((user.getCountry() != null ? user.getCountry() : "N/A"));
-            tvUsername.setText((user.getUsername() != null ? user.getUsername() : "N/A"));
-            tvUid.setText((user.getUid() != null ? user.getUid() : "N/A"));
-            tvNrc.setText((user.getNrc() != null ? user.getNrc() : "N/A"));
+            tvNrc.setText((user.getNrc() != null ? user.getNrc().replace("-", "/") : "N/A"));
             tvSyncStatus.setText((user.sync_status != null ? user.sync_status : "N/A"));
-            tvCreatedBy.setText((user.created_by != null ? user.created_by : "N/A"));
             tvDob.setText((user.dob != null ? user.dob : "N/A"));
             tvClub.setText((user.club != null ? user.club : "N/A"));
-            addressView.setText((user.getAddress() != null ? user.getAddress() : "N/A"));
+            tvUid.setText((user.getUsername() != null ? user.getUsername() : "N/A"));
 
             phone2.setText((user.getPhone() != null ? user.getPhone() : "No phone"));
             email2.setText((user.getEmail() != null ? user.getEmail() : "No email"));
@@ -157,6 +191,41 @@ public class ViewGrowerFragment extends Fragment {
 
         }else {
             Toast.makeText(context, "no user found!", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+
+    // set crop view
+    public void setCropView(){
+        if (crop != null) {
+            cropYear.setText(crop.Season);
+            tvHectarage.setText(crop.Hectarage);
+            tvYield.setText(crop.Yield);
+            tvCrop.setText(crop.Crop);
+            tvVariety.setText(crop.Variety);
+        }
+    }
+
+    // setContract view
+    public void setContractView(){
+        if (contract != null) {
+            contractYear.setText(contract.Season);
+            tvContHectarage.setText(contract.Hectarage + "H");
+            tvContCrop.setText(contract.Crop);
+            tvContTbznumber.setText(contract.tbznumber);
+            tvContTpin.setText(contract.tpin);
+            tvContStatus.setText(contract.Status);
+            tvContSyncStatus.setText(contract.sync_status);
+        }
+    }
+
+    // set bank view
+    public void setBankView(){
+        if (bank != null) {
+            tvBankName.setText("ABC Bank");
+            tvBranchCode.setText("12345");
+            tvAccountNo.setText("9876543210");
+            tvBtvsyncStatus.setText("Synced");
         }
     }
 }
