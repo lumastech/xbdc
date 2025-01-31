@@ -24,7 +24,7 @@
                 android:paddingVertical="12dp"
                 android:hint="Search Names, nrc"
                 android:drawableRight="@drawable/baseline_search_24"
-                android:background="@drawable/bg_oultline"
+                android:background="@drawable/bg_outline"
                 android:drawableTint="@color/gold"
                 android:layout_weight="1" />
 
