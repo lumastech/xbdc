@@ -1,4 +1,4 @@
-package com.edurole.ibuy.Growers;
+package com.edurole.ibuy.Bank;
 
 import android.content.Context;
 import android.os.Bundle;
@@ -6,8 +6,6 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -17,15 +15,11 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
-import android.widget.TextView;
 import android.widget.Toast;
 
-import com.edurole.ibuy.Contract.ContractAdapter;
 import com.edurole.ibuy.DataSync;
 import com.edurole.ibuy.Models.Bank;
-import com.edurole.ibuy.Models.Contract;
 import com.edurole.ibuy.NavListener;
-import com.edurole.ibuy.ObjectBox;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
 
