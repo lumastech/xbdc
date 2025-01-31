@@ -1,60 +1,51 @@
 package com.edurole.ibuy.Growers;
 
+import android.content.Context;
 import android.os.Bundle;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.NavController;
+import androidx.navigation.Navigation;
 
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.EditText;
 
+import com.edurole.ibuy.DataSync;
+import com.edurole.ibuy.Models.Grower;
+import com.edurole.ibuy.Models.User;
+import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.R;
+import com.edurole.ibuy.Utility;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link EditGrowerFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
+
 public class EditGrowerFragment extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
+    private EditText firstNameField, middleNameField, surnameField, roleField, statusField,
+            townField, typeField, phoneField, locationField, emailField, genderField, addressField,
+            districtField, provinceField, countryField, usernameField, uidField, nrcField, dobField, clubField;
 
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
+    private User user;
+    DataSync dataSync;
+    Utility utility;
+    Context context;
 
     public EditGrowerFragment() {
         // Required empty public constructor
     }
 
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment EditGrowerFragment.
-     */
-    // TODO: Rename and change types and number of parameters
+
     public static EditGrowerFragment newInstance(String param1, String param2) {
-        EditGrowerFragment fragment = new EditGrowerFragment();
-        Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
-        fragment.setArguments(args);
-        return fragment;
+        return new EditGrowerFragment();
     }
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
-        }
     }
 
     @Override
@@ -62,5 +53,106 @@ public class EditGrowerFragment extends Fragment {
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_edit_grower, container, false);
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
+        context = getContext();
+        utility = new Utility(context);
+        dataSync = new DataSync(context);
+
+        // Initialize fields
+        firstNameField = view.findViewById(R.id.firstNameField);
+        middleNameField = view.findViewById(R.id.middleNameField);
+        surnameField = view.findViewById(R.id.surnameField);
+        roleField = view.findViewById(R.id.roleField);
+        statusField = view.findViewById(R.id.statusField);
+        townField = view.findViewById(R.id.townField);
+        typeField = view.findViewById(R.id.typeField);
+        phoneField = view.findViewById(R.id.phoneField);
+        locationField = view.findViewById(R.id.locationField);
+        emailField = view.findViewById(R.id.emailField);
+        genderField = view.findViewById(R.id.genderField);
+        addressField = view.findViewById(R.id.addressField);
+        districtField = view.findViewById(R.id.districtField);
+        provinceField = view.findViewById(R.id.provinceField);
+        countryField = view.findViewById(R.id.countryField);
+        usernameField = view.findViewById(R.id.usernameField);
+        uidField = view.findViewById(R.id.uidField);
+        nrcField = view.findViewById(R.id.nrcField);
+        dobField = view.findViewById(R.id.dobField);
+        clubField = view.findViewById(R.id.clubField);
+
+        // Handle submit button click
+        Button submitButton = view.findViewById(R.id.submitButton);
+        submitButton.setOnClickListener(v -> {
+            updateUserObject();
+            Utility.selectedGrower = user;
+            popBack(R.id.nav_grower_edit);
+        });
+
+        preFillInfo();
+    }
+
+    private void popBack(int id) {
+        NavController navController = Navigation.findNavController(requireView());
+        navController.popBackStack(id, true);
+    }
+
+
+    public void preFillInfo(){
+        user = Utility.selectedGrower;
+        // Pre-fill the EditText fields with the User object data
+        if (user != null) {
+            firstNameField.setText(user.getFirstName());
+            middleNameField.setText(user.getMiddleName());
+            surnameField.setText(user.getSurname());
+//            roleField.setText(user.getRole());
+            statusField.setText(user.getStatus());
+            townField.setText(user.getTown());
+            typeField.setText(user.getType());
+            phoneField.setText(user.getPhone());
+            locationField.setText(user.getLocation());
+            emailField.setText(user.getEmail());
+            genderField.setText(user.getGender());
+            addressField.setText(user.getAddress());
+            districtField.setText(user.getDistrict());
+            provinceField.setText(user.getProvince());
+            countryField.setText(user.getCountry());
+//            usernameField.setText(user.getUsername());
+//            uidField.setText(user.getUid());
+            nrcField.setText(user.getNrc());
+            dobField.setText(user.getDob());
+            clubField.setText(user.getClub());
+        }
+    }
+
+    // Method to update the User object with the data from the fields
+    private void updateUserObject() {
+        user.setFirstName(firstNameField.getText().toString());
+        user.setMiddleName(middleNameField.getText().toString());
+        user.setSurname(surnameField.getText().toString());
+        user.setRole(roleField.getText().toString());
+        user.setStatus(statusField.getText().toString());
+        user.setTown(townField.getText().toString());
+        user.setType(typeField.getText().toString());
+        user.setPhone(phoneField.getText().toString());
+        user.setLocation(locationField.getText().toString());
+        user.setEmail(emailField.getText().toString());
+        user.setGender(genderField.getText().toString());
+        user.setAddress(addressField.getText().toString());
+        user.setDistrict(districtField.getText().toString());
+        user.setProvince(provinceField.getText().toString());
+        user.setCountry(countryField.getText().toString());
+        user.setUsername(usernameField.getText().toString());
+        user.setUid(uidField.getText().toString());
+        user.setNrc(nrcField.getText().toString());
+        user.setDob(dobField.getText().toString());
+        user.setClub(clubField.getText().toString());
+        user.setSync_status("Local");
+
+        dataSync.putData(user);
     }
 }
