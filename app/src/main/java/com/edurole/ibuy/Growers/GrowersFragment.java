@@ -104,7 +104,7 @@ public class GrowersFragment extends Fragment {
                 @Override
                 public void onItemClicked(User user) {
                     if(navListener != null){
-                        utility.writeToFile("selectuser", String.valueOf(user.id));
+                        Utility.selectedGrower = user;
                         navListener.onButtonClicked(R.id.nav_grower);
                     }
                 }
