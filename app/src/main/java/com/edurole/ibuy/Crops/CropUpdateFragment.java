@@ -110,7 +110,7 @@ public class CropUpdateFragment extends Fragment {
         }
 
         seasonsList = new ArrayList<>(Arrays.asList(curreYear, "2024", "2025", "2026", "2027", "2028", "2029", "2030", "2031"));
-        seasonSpinner = view.findViewById(R.id.yearSpinner);
+        seasonSpinner = view.findViewById(R.id.seasonSpinner);
         listAdapter = new ArrayAdapter<String>(requireContext(), android.R.layout.simple_spinner_item, seasonsList);
         listAdapter.setDropDownViewResource(android.R.layout.simple_dropdown_item_1line);
         seasonSpinner.setAdapter(listAdapter);
