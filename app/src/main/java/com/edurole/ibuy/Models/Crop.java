@@ -26,6 +26,4 @@ public class Crop {
     public Crop() {
         this.sync_status = "Local";
     }
-
-
 }
