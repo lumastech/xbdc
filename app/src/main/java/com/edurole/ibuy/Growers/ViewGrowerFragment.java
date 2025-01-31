@@ -21,6 +21,7 @@ import com.edurole.ibuy.Models.Bank;
 import com.edurole.ibuy.Models.Contract;
 import com.edurole.ibuy.Models.Crop;
 import com.edurole.ibuy.Models.User;
+import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
 
@@ -28,7 +29,10 @@ public class ViewGrowerFragment extends Fragment {
 
     private TextView tvUid, phone2, email2, tvStatus, tvName, tvTown, tvType,
             tvLocation, tvGender, tvAddress, tvDistrict, tvProvince, tvCountry,
-            tvNrc, tvSyncStatus, tvDob, tvClub;
+            tvNrc, tvSyncStatus, tvDob, tvClub, accountBeneficiary ;
+
+    private View uGrower, uCrop, uContract, uBank, cropCont, bankCont, contractCont, aCrop, aContract,
+            aBank, cropNodata, bankNodata, contactNodata;
 
     // Declare TextView variables
     private TextView cropYear;
@@ -63,6 +67,8 @@ public class ViewGrowerFragment extends Fragment {
     Context context;
     String userid;
 
+    NavListener navListener;
+
     public ViewGrowerFragment() {
         // Required empty public constructor
     }
@@ -90,9 +96,20 @@ public class ViewGrowerFragment extends Fragment {
         context = getContext();
         utility = new Utility(context);
         dataSync = new DataSync(context);
-        userid = utility.readFile("selectuser");
 
-        user = dataSync.getuser(userid);
+        contractCont = view.findViewById(R.id.contract_content);
+        cropCont = view.findViewById(R.id.crop_content);
+        bankCont = view.findViewById(R.id.bank_content);
+        cropNodata  = view.findViewById(R.id.crop_no_data);
+        bankNodata = view.findViewById(R.id.bank_no_data);
+        contactNodata = view.findViewById(R.id.contact_no_data);;
+
+        contractCont.setVisibility(View.GONE);
+        cropCont.setVisibility(View.GONE);
+        bankCont.setVisibility(View.GONE);
+
+        user = Utility.selectedGrower;
+
         if (user != null){
             String sid = user.getUsername();
             bank = dataSync.getBank(sid);
@@ -115,6 +132,8 @@ public class ViewGrowerFragment extends Fragment {
                 contract = dataSync.getContract(user.nrc);
             }
         }
+
+
 
         tvUid = view.findViewById(R.id.tvUid);
         tvStatus = view.findViewById(R.id.tvStatus);
@@ -151,17 +170,124 @@ public class ViewGrowerFragment extends Fragment {
         tvContStatus = view.findViewById(R.id.tvContStatus);
         tvContSyncStatus = view.findViewById(R.id.tvContSyncStatus);
 
-        // Initialize TextView variables
+        // Initialize BANK TextView variables
         tvBankName = view.findViewById(R.id.tvBankName);
         tvBranchCode = view.findViewById(R.id.tvBranchCode);
         tvAccountNo = view.findViewById(R.id.tvAccountNo);
         tvBtvsyncStatus = view.findViewById(R.id.tvBtvsync_status);
+        accountBeneficiary = view.findViewById(R.id.tvAccountBeneficiary);
 
         setViews(user);
 
         setCropView();
         setContractView();
         setBankView();
+
+        uGrower = view.findViewById(R.id.ugrower);
+        uCrop = view.findViewById(R.id.ucrop);
+        uContract = view.findViewById(R.id.ucontract);
+        uBank = view.findViewById(R.id.ubank);
+
+        // textview buttons to add new record
+        aCrop = view.findViewById(R.id.acrop);
+        aContract = view.findViewById(R.id.acontract);
+        aBank = view.findViewById(R.id.abank);
+
+        uCrop.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (navListener != null){
+                    Utility.selectedCrop = crop;
+                    Utility.selectedGrower = user;
+
+                    if (crop == null){
+                        navListener.onButtonClicked(R.id.nav_crop_update);
+                    }else {
+                        navListener.onButtonClicked(R.id.nav_crop_edit);
+                    }
+                }
+            }
+        });
+
+        uContract.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (navListener != null){
+                    Utility.selectedGrower = user;
+                    Utility.selectedContract = contract;
+                    if (contract == null){
+                        navListener.onButtonClicked(R.id.nav_add_contract);
+                    }else {
+                        navListener.onButtonClicked(R.id.nav_contract_edit);
+                    }
+                }
+            }
+        });
+
+        uBank.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (navListener != null){
+                    Utility.selectedGrower = user;
+                    Utility.selectedBank = bank;
+                    navListener.onButtonClicked(R.id.nav_bank_edit);
+                }
+            }
+        });
+
+        // add
+        aCrop.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (navListener != null){
+                    Utility.selectedCrop = crop;
+                    Utility.selectedGrower = user;
+
+                    if (crop == null){
+                        navListener.onButtonClicked(R.id.nav_crop_update);
+                    }else {
+                        navListener.onButtonClicked(R.id.nav_crop_edit);
+                    }
+                }
+            }
+        });
+
+        aContract.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (navListener != null){
+                    Utility.selectedGrower = user;
+                    Utility.selectedContract = contract;
+
+                    if (contract == null){
+                        navListener.onButtonClicked(R.id.nav_add_contract);
+                    }else {
+                        navListener.onButtonClicked(R.id.nav_contract_edit);
+                    }
+                }
+            }
+        });
+
+        aBank.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (navListener != null){
+                    Utility.selectedGrower = user;
+                    Utility.selectedBank = bank;
+                    navListener.onButtonClicked(R.id.nav_bank_edit);
+                }
+            }
+        });
+
+        uGrower.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (navListener != null){
+                    Utility.selectedGrower = user;
+                    navListener.onButtonClicked(R.id.nav_grower_edit);
+                }
+            }
+        });
     }
 
     public void setViews(User user){
@@ -203,6 +329,8 @@ public class ViewGrowerFragment extends Fragment {
             tvYield.setText(crop.Yield);
             tvCrop.setText(crop.Crop);
             tvVariety.setText(crop.Variety);
+            cropNodata.setVisibility(View.GONE);
+            cropCont.setVisibility(View.VISIBLE);
         }
     }
 
@@ -216,16 +344,33 @@ public class ViewGrowerFragment extends Fragment {
             tvContTpin.setText(contract.tpin);
             tvContStatus.setText(contract.Status);
             tvContSyncStatus.setText(contract.sync_status);
+            contactNodata.setVisibility(View.GONE);
+            contractCont.setVisibility(View.VISIBLE);
         }
     }
 
     // set bank view
     public void setBankView(){
         if (bank != null) {
-            tvBankName.setText("ABC Bank");
-            tvBranchCode.setText("12345");
-            tvAccountNo.setText("9876543210");
-            tvBtvsyncStatus.setText("Synced");
+            tvBankName.setText(bank.BankName);
+            tvBranchCode.setText(bank.BranchCode);
+            tvAccountNo.setText(bank.AccountNo);
+            accountBeneficiary.setText(bank.AccountBeneficiary);
+            tvBtvsyncStatus.setText(bank.sync_status);
+            bankNodata.setVisibility(View.GONE);
+            bankCont.setVisibility(View.VISIBLE);
+        }
+    }
+
+    @Override
+    public void onAttach(@NonNull Context context) {
+        super.onAttach(context);
+        this.context = context;
+        if (context instanceof NavListener) {
+            navListener = (NavListener) context;
+        } else {
+            utility.generalDialog(context.toString()
+                    + " must implement OnFragmentInteractionListener");
         }
     }
 }
