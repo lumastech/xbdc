@@ -1,13 +1,14 @@
 package com.edurole.ibuy.Crops;
 
 import android.content.Context;
-import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.NavController;
+import androidx.navigation.Navigation;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -16,15 +17,12 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.ImageView;
 import android.widget.Spinner;
-import android.widget.TextView;
 import android.widget.Toast;
 
-import com.edurole.ibuy.Contract.AddContractFragment;
 import com.edurole.ibuy.DataSync;
-import com.edurole.ibuy.Models.Contract;
 import com.edurole.ibuy.Models.Crop;
+import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.ObjectBox;
 import com.edurole.ibuy.R;
@@ -34,10 +32,6 @@ import java.time.Year;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Objects;
-
-import io.objectbox.Box;
-import io.objectbox.BoxStore;
 
 public class CropUpdateFragment extends Fragment {
 
@@ -60,6 +54,7 @@ public class CropUpdateFragment extends Fragment {
     List<String> seasonsList;
     
     Crop crop;
+    User user;
     public CropUpdateFragment() {
         // Required empty public constructor
     }
@@ -88,6 +83,7 @@ public class CropUpdateFragment extends Fragment {
         ObjectBox.init(context);
         dataSync = new DataSync(context);
         crop = new Crop();
+        user = Utility.selectedGrower;
 
         nrcEdit = view.findViewById(R.id.editUID);
         yieldsEdit = view.findViewById(R.id.editYield1);
@@ -100,8 +96,9 @@ public class CropUpdateFragment extends Fragment {
         listAdapter.setDropDownViewResource(android.R.layout.simple_dropdown_item_1line);
         cropTypeEdit.setAdapter(listAdapter);
 
-        nrcEdit.setText(utility.readFile("updateid"));
-        utility.writeToFile("updateid", "");
+        if (user != null){
+            nrcEdit.setText(user.nrc);
+        }
         confirmBtn = view.findViewById(R.id.buttonSubmit);
 
         String curreYear = "select year";
@@ -133,6 +130,7 @@ public class CropUpdateFragment extends Fragment {
             public void onItemSelected(AdapterView<?> adapterView, View view, int pos, long id) {
                 String[] cropTypeList = context.getResources().getStringArray(R.array.tobaccoTypes);
                 crop.Seed = cropTypeList[pos];
+                crop.Crop = cropTypeList[pos];
             }
 
             @Override
@@ -152,7 +150,7 @@ public class CropUpdateFragment extends Fragment {
 
                     dataSync.putData(crop);
                     Toast.makeText(context, "Crop updated added.", Toast.LENGTH_SHORT).show();
-                    requireActivity().onBackPressed();
+                    popBack(R.id.nav_crop_update);
                 }
             }
         });
@@ -206,5 +204,10 @@ public class CropUpdateFragment extends Fragment {
             throw new RuntimeException(context.toString()
                     + " must implement OnFragmentInteractionListener");
         }
+    }
+
+    private void popBack(int id) {
+        NavController navController = Navigation.findNavController(requireView());
+        navController.popBackStack(id, true);
     }
 }
