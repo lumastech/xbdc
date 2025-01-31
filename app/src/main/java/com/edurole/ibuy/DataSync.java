@@ -1,7 +1,12 @@
 package com.edurole.ibuy;
 
+import static androidx.core.content.ContentProviderCompat.requireContext;
+import static androidx.core.content.ContextCompat.getSystemService;
+
 import android.content.Context;
+import android.net.ConnectivityManager;
 import android.util.Log;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 
@@ -45,15 +50,19 @@ public class DataSync {
     Box<Bank> bankBox;
 
     public void syncData() {
-        syncGrowers();
-        syncCrops();
-        syncContracts();
-        if (clubBox.isEmpty()){
-            syncClubs();
-        }
+        ConnectivityManager cm = (ConnectivityManager) getSystemService(context, ConnectivityManager.class);
+        assert cm != null;
+        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()) {
+            syncGrowers();
+            syncCrops();
+            syncContracts();
+            if (clubBox.isEmpty()) {
+                syncClubs();
+            }
 
-        if (userBox.isEmpty()){
-            getData();
+            if (userBox.isEmpty()) {
+                getData();
+            }
         }
     }
 
@@ -73,13 +82,17 @@ public class DataSync {
 
     public void syncGrowers() {
         try {
-            Query<User> query = userBox.query(User_.sync_status.equal("Local")).build();
-            growers = query.find();
-            query.close();
+            ConnectivityManager cm = (ConnectivityManager) getSystemService(context, ConnectivityManager.class);
+            assert cm != null;
+            if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()) {
+                Query<User> query = userBox.query(User_.sync_status.equal("Local")).build();
+                growers = query.find();
+                query.close();
 
-            if (!growers.isEmpty()) {
-                for (User usr : growers) {
-                    registerUser(usr);
+                if (!growers.isEmpty()) {
+                    for (User usr : growers) {
+                        registerUser(usr);
+                    }
                 }
             }
         } catch (Exception ignored) {}
@@ -87,13 +100,17 @@ public class DataSync {
 
     public void syncCrops() {
         try {
-            Query<Crop> query = cropBox.query(Crop_.sync_status.equal("Local")).build();
-            crops = query.find();
-            query.close();
+            ConnectivityManager cm = (ConnectivityManager) getSystemService(context, ConnectivityManager.class);
+            assert cm != null;
+            if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()) {
+                Query<Crop> query = cropBox.query(Crop_.sync_status.equal("Local")).build();
+                crops = query.find();
+                query.close();
 
-            if (!crops.isEmpty()) {
-                for (Crop cp : crops) {
-                    postCrop(cp);
+                if (!crops.isEmpty()) {
+                    for (Crop cp : crops) {
+                        postCrop(cp);
+                    }
                 }
             }
         } catch (Exception ignored) { }
@@ -101,13 +118,17 @@ public class DataSync {
 
     public void syncContracts() {
         try {
-            Query<Contract> query = contractBox.query(Contract_.sync_status.equal("Local")).build();
-            contracts = query.find();
-            query.close();
+            ConnectivityManager cm = (ConnectivityManager) getSystemService(context, ConnectivityManager.class);
+            assert cm != null;
+            if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()) {
+                Query<Contract> query = contractBox.query(Contract_.sync_status.equal("Local")).build();
+                contracts = query.find();
+                query.close();
 
-            if (!contracts.isEmpty()) {
-                for (Contract cp : contracts) {
-                    postContract(cp);
+                if (!contracts.isEmpty()) {
+                    for (Contract cp : contracts) {
+                        postContract(cp);
+                    }
                 }
             }
         } catch (Exception ignored) {}
@@ -115,13 +136,17 @@ public class DataSync {
 
     public void syncBanks() {
         try {
-            Query<Bank> query = bankBox.query(Bank_.sync_status.equal("Local")).build();
-            banks = query.find();
-            query.close();
+            ConnectivityManager cm = (ConnectivityManager) getSystemService(context, ConnectivityManager.class);
+            assert cm != null;
+            if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()) {
+                Query<Bank> query = bankBox.query(Bank_.sync_status.equal("Local")).build();
+                banks = query.find();
+                query.close();
 
-            if (!banks.isEmpty()) {
-                for (Bank bk : banks) {
-                    postBank(bk);
+                if (!banks.isEmpty()) {
+                    for (Bank bk : banks) {
+                        postBank(bk);
+                    }
                 }
             }
         } catch (Exception ignored) {}
