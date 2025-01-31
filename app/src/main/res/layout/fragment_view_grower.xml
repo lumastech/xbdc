@@ -53,7 +53,7 @@
                     android:layout_gravity="center"
                     android:paddingHorizontal="16dp"
                     android:paddingVertical="4dp"
-                    android:background="@drawable/bg_oultline"
+                    android:background="@drawable/bg_outline"
                     android:gravity="center"
                     android:text="Status" />
 
@@ -66,70 +66,94 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:paddingHorizontal="16dp"
-                        android:paddingVertical="24dp">
+                        android:orientation="vertical">
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:orientation="horizontal">
-
-                            <ImageView
-                                android:layout_width="30dp"
-                                android:layout_height="30dp"
-                                android:layout_gravity="center"
-                                android:layout_marginRight="8dp"
-                                android:src="@drawable/baseline_local_phone_24"
-                                app:tint="@color/gold" />
+                            android:orientation="horizontal"
+                            android:paddingHorizontal="16dp"
+                            android:paddingVertical="24dp">
 
                             <LinearLayout
-                                android:layout_width="wrap_content"
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_gravity="center"
-                                android:layout_weight="1"
-                                android:orientation="vertical">
+                                android:orientation="horizontal">
 
-                                <TextView
+                                <ImageView
+                                    android:layout_width="30dp"
+                                    android:layout_height="30dp"
+                                    android:layout_gravity="center"
+                                    android:layout_marginRight="8dp"
+                                    android:src="@drawable/baseline_local_phone_24"
+                                    app:tint="@color/gold" />
+
+                                <LinearLayout
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Phone" />
+                                    android:layout_gravity="center"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
 
-                                <TextView
-                                    android:id="@+id/tvPhones"
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="Phone" />
+
+                                    <TextView
+                                        android:id="@+id/tvPhones"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="No contact" />
+                                </LinearLayout>
+
+                                <ImageView
+                                    android:layout_width="30dp"
+                                    android:layout_height="30dp"
+                                    android:layout_gravity="center"
+                                    android:layout_marginHorizontal="8dp"
+                                    android:src="@drawable/baseline_email_24"
+                                    app:tint="@color/gold" />
+
+                                <LinearLayout
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="No contact" />
-                            </LinearLayout>
+                                    android:layout_gravity="center"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
 
-                            <ImageView
-                                android:layout_width="30dp"
-                                android:layout_height="30dp"
-                                android:layout_gravity="center"
-                                android:layout_marginHorizontal="8dp"
-                                android:src="@drawable/baseline_email_24"
-                                app:tint="@color/gold" />
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="Email" />
 
-                            <LinearLayout
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_gravity="center"
-                                android:layout_weight="1"
-                                android:orientation="vertical">
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="Email" />
-
-                                <TextView
-                                    android:id="@+id/tvEmails"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="No email" />
+                                    <TextView
+                                        android:id="@+id/tvEmails"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="No email" />
+                                </LinearLayout>
                             </LinearLayout>
                         </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/colorPrimary" />
+
+                        <TextView
+                            android:id="@+id/ugrower"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="UPDATE GROWER INFO"
+                            android:textColor="@color/gold"
+                            android:gravity="center"
+                            android:padding="16dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:foreground="?android:attr/selectableItemBackground"/>
                     </LinearLayout>
+
                 </androidx.cardview.widget.CardView>
 
                 <LinearLayout
@@ -142,7 +166,7 @@
                         android:id="@+id/ucrop"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/bg_oultline"
+                        android:background="@drawable/bg_outline"
                         android:clickable="true"
                         android:focusable="true"
                         android:foreground="?android:attr/selectableItemBackground"
@@ -165,7 +189,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginHorizontal="8dp"
-                        android:background="@drawable/bg_oultline"
+                        android:background="@drawable/bg_outline"
                         android:clickable="true"
                         android:focusable="true"
                         android:foreground="?android:attr/selectableItemBackground"
@@ -187,7 +211,7 @@
                         android:id="@+id/ubank"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/bg_oultline"
+                        android:background="@drawable/bg_outline"
                         android:clickable="true"
                         android:focusable="true"
                         android:foreground="?android:attr/selectableItemBackground"
@@ -594,6 +618,33 @@
                         android:textStyle="bold"/>
 
                     <LinearLayout
+                        android:id="@+id/crop_no_data"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="No Information"
+                            android:layout_gravity="center"
+                            android:padding="16dp"/>
+
+                        <TextView
+                            android:id="@+id/acrop"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:drawableLeft="@drawable/baseline_add_24"
+                            android:text="Add New"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:foreground="?android:attr/selectableItemBackground"
+                            android:padding="16dp"/>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/crop_content"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:padding="16dp"
@@ -603,7 +654,7 @@
                             android:id="@+id/cropyear"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="2025"
+                            android:text=""
                             android:gravity="end"/>
 
                         <LinearLayout
@@ -707,7 +758,35 @@
                         android:padding="16dp"
                         android:textSize="8pt"
                         android:textStyle="bold"/>
+
                     <LinearLayout
+                        android:id="@+id/contact_no_data"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="No Information"
+                            android:layout_gravity="center"
+                            android:padding="16dp"/>
+
+                        <TextView
+                            android:id="@+id/acontract"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:drawableLeft="@drawable/baseline_add_24"
+                            android:text="Add New"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:foreground="?android:attr/selectableItemBackground"
+                            android:padding="16dp"/>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/contract_content"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:padding="16dp"
@@ -717,7 +796,7 @@
                             android:id="@+id/contract_year"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="2025"
+                            android:text=""
                             android:gravity="end"/>
 
                         <LinearLayout
@@ -814,7 +893,7 @@
                                 android:layout_gravity="center"
                                 android:paddingHorizontal="16dp"
                                 android:paddingVertical="4dp"
-                                android:background="@drawable/bg_oultline"
+                                android:background="@drawable/bg_outline"
                                 android:gravity="center"
                                 android:textSize="16sp" />
 
@@ -826,7 +905,7 @@
                                 android:layout_gravity="center"
                                 android:paddingHorizontal="16dp"
                                 android:paddingVertical="4dp"
-                                android:background="@drawable/bg_oultline"
+                                android:background="@drawable/bg_outline"
                                 android:gravity="center"
                                 android:textSize="16sp" />
                         </LinearLayout>
@@ -854,7 +933,34 @@
                         android:textSize="8pt"
                         android:textStyle="bold"/>
 
+                   <LinearLayout
+                       android:id="@+id/bank_no_data"
+                       android:layout_width="match_parent"
+                       android:layout_height="wrap_content"
+                       android:orientation="vertical">
+
+                       <TextView
+                           android:layout_width="wrap_content"
+                           android:layout_height="wrap_content"
+                           android:text="No Information"
+                           android:layout_gravity="center"
+                           android:padding="16dp"/>
+
+                       <TextView
+                           android:id="@+id/abank"
+                           android:layout_width="wrap_content"
+                           android:layout_height="wrap_content"
+                           android:layout_gravity="center"
+                           android:drawableLeft="@drawable/baseline_add_24"
+                           android:text="Add New"
+                           android:clickable="true"
+                           android:focusable="true"
+                           android:foreground="?android:attr/selectableItemBackground"
+                           android:padding="16dp"/>
+                   </LinearLayout>
+
                     <LinearLayout
+                        android:id="@+id/bank_content"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:padding="16dp"
@@ -876,7 +982,7 @@
                                 android:id="@+id/tvBankName"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textSize="8sp" />
+                                android:textSize="16sp" />
                         </LinearLayout>
 
                         <LinearLayout
@@ -925,6 +1031,25 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
+                                android:text="Account Beneficiary: "
+                                android:layout_weight="1"
+                                android:textSize="16sp" />
+
+                            <TextView
+                                android:id="@+id/tvAccountBeneficiary"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textSize="16sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:padding="8dp">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
                                 android:text="Sync Status: "
                                 android:layout_weight="1"
                                 android:textSize="16sp" />
@@ -937,9 +1062,6 @@
                         </LinearLayout>
 
                     </LinearLayout>
-
-
-
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
