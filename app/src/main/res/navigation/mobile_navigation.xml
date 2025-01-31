@@ -28,9 +28,13 @@
         android:name="com.edurole.ibuy.Growers.GrowersFragment"
         android:label="Growers"
         tools:layout="@layout/fragment_growers" >
-        <action
-            android:id="@+id/action_nav_growers_to_nav_grower"
-            app:destination="@id/nav_grower" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_grower"
+        android:name="com.edurole.ibuy.Growers.ViewGrowerFragment"
+        android:label="Growers"
+        tools:layout="@layout/fragment_view_grower" >
     </fragment>
 
     <fragment
@@ -52,10 +56,28 @@
         tools:layout="@layout/fragment_crop_update" />
 
     <fragment
-        android:id="@+id/nav_grower"
-        android:name="com.edurole.ibuy.Growers.ViewGrowerFragment"
-        android:label="Grower Profile"
-        tools:layout="@layout/fragment_view_grower" />
+        android:id="@+id/nav_crop_edit"
+        android:name="com.edurole.ibuy.Crops.EditCropFragment"
+        android:label="Update Crop"
+        tools:layout="@layout/fragment_edit_crop" />
+
+    <fragment
+        android:id="@+id/nav_contract_edit"
+        android:name="com.edurole.ibuy.Contract.EditContractFragment"
+        android:label="Update Contract"
+        tools:layout="@layout/fragment_edit_contract" />
+
+    <fragment
+        android:id="@+id/nav_bank_edit"
+        android:name="com.edurole.ibuy.Bank.BankEditFragment"
+        android:label="Update Bank Info"
+        tools:layout="@layout/fragment_bank_edit" />
+
+    <fragment
+        android:id="@+id/nav_grower_edit"
+        android:name="com.edurole.ibuy.Growers.EditGrowerFragment"
+        android:label="Update Grower Info"
+        tools:layout="@layout/fragment_edit_grower" />
 
 
 </navigation>
