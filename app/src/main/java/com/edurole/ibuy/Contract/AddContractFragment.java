@@ -7,6 +7,8 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.NavController;
+import androidx.navigation.Navigation;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -91,6 +93,8 @@ public class AddContractFragment extends Fragment {
         listAdapter.setDropDownViewResource(android.R.layout.simple_dropdown_item_1line);
         cropTypeEdit.setAdapter(listAdapter);
 
+        growerId.setText(Utility.selectedGrower.nrc);
+
         String curreYear = "select year";
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             curreYear  = String.valueOf(Year.now().getValue());
@@ -101,6 +105,7 @@ public class AddContractFragment extends Fragment {
         listAdapter = new ArrayAdapter<String>(requireContext(), android.R.layout.simple_spinner_item, seasonsList);
         listAdapter.setDropDownViewResource(android.R.layout.simple_dropdown_item_1line);
         yearSpinner.setAdapter(listAdapter);
+        contract.Crop = cropTypeList[0];
 
         cropTypeEdit.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
@@ -140,9 +145,7 @@ public class AddContractFragment extends Fragment {
                     growerId.setText("");
                     hectaresEdit.setText("");
                     Toast.makeText(context, "Contract added.", Toast.LENGTH_SHORT).show();
-                    if(navListener != null){
-                        navListener.onButtonClicked(R.id.nav_contract);
-                    }
+                    popBack(R.id.nav_add_contract);
                 }
             }
         });
@@ -186,14 +189,8 @@ public class AddContractFragment extends Fragment {
         return valid;
     }
 
-    @Override
-    public void onAttach(@NonNull Context context) {
-        super.onAttach(context);
-        if (context instanceof NavListener) {
-            navListener = (NavListener) context;
-        } else {
-            throw new RuntimeException(context.toString()
-                    + " must implement OnFragmentInteractionListener");
-        }
+    private void popBack(int id) {
+        NavController navController = Navigation.findNavController(requireView());
+        navController.popBackStack(id, true);
     }
 }
