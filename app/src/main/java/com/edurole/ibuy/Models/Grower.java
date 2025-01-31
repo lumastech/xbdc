@@ -35,7 +35,7 @@ public class Grower {
     private String role = "0";
     public String club = "";
     public Grower() {
-        this.sync_status = "online";
+        this.sync_status = "Synced";
     }
 
     public String getCountry() {
