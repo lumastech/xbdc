@@ -1,23 +1,18 @@
 package com.edurole.ibuy;
 
 
-import static android.content.Intent.FLAG_ACTIVITY_NEW_TASK;
-import static androidx.core.content.ContextCompat.getSystemService;
-import static androidx.core.content.ContextCompat.startActivity;
-
-import android.app.Activity;
 import android.app.AlertDialog;
-import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.DialogInterface;
-import android.content.Intent;
 import android.content.SharedPreferences;
-import android.net.ConnectivityManager;
 import android.view.View;
 
-import androidx.annotation.NonNull;
+import androidx.navigation.NavController;
+import androidx.navigation.Navigation;
 
-import com.edurole.ibuy.Models.ApiResponse;
+import com.edurole.ibuy.Models.Bank;
+import com.edurole.ibuy.Models.Contract;
+import com.edurole.ibuy.Models.Crop;
 import com.edurole.ibuy.Models.User;
 
 import org.json.JSONObject;
@@ -26,6 +21,11 @@ import java.util.Objects;
 
 public class Utility {
     private final Context context;
+
+    public static User selectedGrower = null;
+    public static Crop selectedCrop = null;
+    public static Contract selectedContract = null;
+    public static Bank selectedBank = null;
 
     public Utility(Context context) {
         this.context = context;
@@ -77,7 +77,7 @@ public class Utility {
     }
 
     public void removeError(View view){
-        view.setBackgroundResource(R.drawable.bg_oultline);
+        view.setBackgroundResource(R.drawable.bg_outline);
     }
 
     public void putFromJson(){
