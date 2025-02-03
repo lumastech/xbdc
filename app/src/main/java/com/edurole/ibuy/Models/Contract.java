@@ -8,6 +8,7 @@ public class Contract {
 
     @Id long id;
     public String nrc;
+    public String ContractID;
     public String GrowerID;
     public String Season;
     public String Hectarage;
