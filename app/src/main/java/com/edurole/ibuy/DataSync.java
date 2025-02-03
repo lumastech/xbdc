@@ -19,6 +19,8 @@ import com.edurole.ibuy.Models.Contract_;
 import com.edurole.ibuy.Models.Crop;
 import com.edurole.ibuy.Models.Crop_;
 import com.edurole.ibuy.Models.Grower;
+import com.edurole.ibuy.Models.Input;
+import com.edurole.ibuy.Models.Input_;
 import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.Models.User_;
 
@@ -42,12 +44,14 @@ public class DataSync {
     List<Crop> crops;
     List<Contract> contracts;
     List<Bank> banks;
+    List<Input> inputs;
     private static BoxStore boxStore;
     Box<User> userBox;
     Box<Crop> cropBox;
     Box<Contract> contractBox;
     Box<Club> clubBox;
     Box<Bank> bankBox;
+    Box<Input> inputBox;
 
     public void syncData() {
         ConnectivityManager cm = (ConnectivityManager) getSystemService(context, ConnectivityManager.class);
@@ -78,6 +82,7 @@ public class DataSync {
         contractBox = boxStore.boxFor(Contract.class);
         clubBox = boxStore.boxFor(Club.class);
         bankBox = boxStore.boxFor(Bank.class);
+        inputBox = boxStore.boxFor(Input.class);
     }
 
     public void syncGrowers() {
@@ -146,6 +151,24 @@ public class DataSync {
                 if (!banks.isEmpty()) {
                     for (Bank bk : banks) {
                         postBank(bk);
+                    }
+                }
+            }
+        } catch (Exception ignored) {}
+    }
+
+    public void syncInput() {
+        try {
+            ConnectivityManager cm = (ConnectivityManager) getSystemService(context, ConnectivityManager.class);
+            assert cm != null;
+            if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()) {
+                Query<Input> query = inputBox.query(Input_.sync_status.equal("Local")).build();
+                inputs = query.find();
+                query.close();
+
+                if (!inputs.isEmpty()) {
+                    for (Input item : inputs) {
+                        postInput(item);
                     }
                 }
             }
@@ -253,6 +276,31 @@ public class DataSync {
         } catch (Exception ignored) {}
     }
 
+    public void postInput(Input request){
+        try {
+            Call<ApiResponse> ticketResponseCall = Api.apiCall().postInput(request, utility.token());
+            ticketResponseCall.enqueue(new Callback<ApiResponse>() {
+                @Override
+                public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
+                    if (response.isSuccessful()){
+                        if (response.body() != null) {
+                            String s = "Synced";
+                            if (response.body().getStatus() != null){
+                                s = response.body().getStatus();
+                            }
+                            // on success, update local data status to online
+                            request.sync_status = s;  // Update sync status
+                            inputBox.put(request);
+                        }
+                    }
+                }
+
+                @Override
+                public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {}
+            });
+        } catch (Exception ignored) {}
+    }
+
     // POST FILES
     public void fileUpload(){
 
@@ -306,9 +354,14 @@ public class DataSync {
         this.syncCrops();
     }
 
-    public void putData(Bank bank) {
-        bankBox.put(bank);
+    public void putData(Bank item) {
+        bankBox.put(item);
         this.syncBanks();
+    }
+
+    public void putData(Input item) {
+        inputBox.put(item);
+        this.syncInput();
     }
 
 
@@ -481,6 +534,30 @@ public class DataSync {
             Log.e("DB", "Invalid Bank ID: " + item, e);
         } catch (Exception e) {
             Log.e("DB", "Error querying Bank", e);
+        }
+
+        return res;
+    }
+
+    public List<Input> getInput(String item) {
+        List<Input> res = null;
+        try {
+            item = item.replace("/", "-");
+            // Query for the bank with the specified ID
+            Query<Input> query = inputBox.query(Input_.GrowerID.equal(item).or(Input_.nrc.equal(item))).build();
+            List<Input> results = query.find();
+            query.close();
+
+            if (!results.isEmpty()) {
+                res = results;
+                Log.d("DB", "Input found: "+item);
+            } else {
+                Log.d("DB", "No Input found with ID: "+item);
+            }
+        } catch (NumberFormatException e) {
+            Log.e("DB", "Invalid Input ID: " + item, e);
+        } catch (Exception e) {
+            Log.e("DB", "Error querying Input", e);
         }
 
         return res;
