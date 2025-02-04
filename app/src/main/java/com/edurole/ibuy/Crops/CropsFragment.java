@@ -101,7 +101,16 @@ public class CropsFragment extends Fragment {
         if (!list.isEmpty()){
             noData.setVisibility(View.GONE);
             usersListView.setLayoutManager(new LinearLayoutManager(context));
-            usersListView.setAdapter(new CropAdapter(context, list));
+            usersListView.setAdapter(new CropAdapter(context, list, new SelectCropListener() {
+                @Override
+                public void onItemClicked(Crop item) {
+                    Utility.selectedCrop = item;
+                    if (navListener != null){
+                        Utility.selectedGrower = null;
+                        navListener.onButtonClicked(R.id.nav_crop_edit);
+                    }
+                }
+            }));
         }
     }
     @Override
