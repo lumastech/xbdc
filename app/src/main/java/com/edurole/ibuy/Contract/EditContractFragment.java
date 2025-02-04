@@ -33,13 +33,12 @@ import java.util.Arrays;
 
 public class EditContractFragment extends Fragment {
 
-    private EditText nrcField, hectarageField, tbzNumberField, tpinField;
+    private EditText nrcField, hectarageField, tbzNumberField, tpinField, EditReason;
     public EditContractFragment() {
         // Required empty public constructor
     }
 
     Contract contract;
-    private User user;
     DataSync dataSync;
     Utility utility;
     Context context;
@@ -72,13 +71,16 @@ public class EditContractFragment extends Fragment {
         context = getContext();
         utility = new Utility(context);
         dataSync = new DataSync(context);
-        user = Utility.selectedGrower;
         contract = Utility.selectedContract;
 
         if (contract == null){
             contract = new Contract();
         }
-        contract.nrc = user.nrc;
+
+        // when we navigate directly from contracts list, the user wont be available. therefore we should get the nrc from contract object
+        if (contract.nrc == null){
+            contract.nrc = (Utility.selectedGrower != null ? Utility.selectedGrower.nrc : "");
+        }
 
         // Initialize fields
         nrcField = view.findViewById(R.id.nrcField);
