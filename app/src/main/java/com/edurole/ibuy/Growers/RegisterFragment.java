@@ -7,6 +7,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.location.Location;
 import android.net.Uri;
 import android.os.Bundle;
@@ -16,6 +17,7 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 import androidx.fragment.app.Fragment;
 
@@ -188,13 +190,13 @@ public class RegisterFragment extends Fragment {
                 }
 
                 // DISTRICT SPINNER
-                Spinner disSpinner = (Spinner) view.findViewById(R.id.districtSpinner);
+                districtSpinner = (Spinner) view.findViewById(R.id.districtSpinner);
 
                 if (!province.equals("Province")) {
                     ArrayAdapter<CharSequence> dadapter = ArrayAdapter.createFromResource(context,
                             getResId(province, R.array.class), android.R.layout.simple_spinner_item);
                     dadapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-                    disSpinner.setAdapter(dadapter);
+                    districtSpinner.setAdapter(dadapter);
                     user.setProvince(province);
                 }
             }
@@ -210,6 +212,7 @@ public class RegisterFragment extends Fragment {
             public void onItemSelected(AdapterView<?> adapterView, View view, int pos, long l) {
                 if (!Objects.equals(getResources().getStringArray(R.array.provinceArray)[pos], "District")) {
                     user.setDistrict(getResources().getStringArray(R.array.provinceArray)[pos]);
+                    Log.e("DIS", "DISTRICT" + user.getDistrict());
                 }
             }
 
@@ -370,13 +373,18 @@ public class RegisterFragment extends Fragment {
     }
 
     private void imageChooser() {
-
         if (nrcEdit.getText().toString().isEmpty()) {
             nrcEdit.setError("Enter (NRC or Passport Number or PACRA Number) first!");
             utility.generalDialog("Enter (NRC or Passport Number or PACRA Number) first!");
             return;
         }
         Intent takePictureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+        if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.CAMERA)
+                != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(requireActivity(),
+                    new String[]{Manifest.permission.CAMERA}, 100);
+        }
+
         if (takePictureIntent.resolveActivity(requireContext().getPackageManager()) != null) {
             // Create the File where the photo should go
             Log.e("Debug", "debug");
