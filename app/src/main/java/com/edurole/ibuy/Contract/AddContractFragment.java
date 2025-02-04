@@ -93,8 +93,9 @@ public class AddContractFragment extends Fragment {
         listAdapter.setDropDownViewResource(android.R.layout.simple_dropdown_item_1line);
         cropTypeEdit.setAdapter(listAdapter);
 
-        growerId.setText(Utility.selectedGrower.nrc);
-
+        if(Utility.selectedGrower != null && Utility.selectedGrower.nrc != null) {
+            growerId.setText(Utility.selectedGrower.nrc);
+        }
         String curreYear = "select year";
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             curreYear  = String.valueOf(Year.now().getValue());
