@@ -12,6 +12,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -20,10 +21,14 @@ import com.edurole.ibuy.DataSync;
 import com.edurole.ibuy.Models.Bank;
 import com.edurole.ibuy.Models.Contract;
 import com.edurole.ibuy.Models.Crop;
+import com.edurole.ibuy.Models.Input;
 import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class ViewGrowerFragment extends Fragment {
 
@@ -56,12 +61,19 @@ public class ViewGrowerFragment extends Fragment {
     private TextView tvAccountNo;
     private TextView tvBtvsyncStatus;
 
+    // Declare views
+    private LinearLayout inputNoData, inputContent;
+    private TextView tvSeason, tvInputName, tvQuantity, tvUnit, tvAssignedBy, tvDateAssigned, add_input;
+    View vInput;
+
 
     ImageView tvProfileImage;
     private User user;
     public Bank bank;
     public Crop crop;
     public Contract contract;
+    private List<Input> inputList;
+    private Input input;
     private Utility utility;
     private DataSync dataSync;
     Context context;
@@ -96,6 +108,7 @@ public class ViewGrowerFragment extends Fragment {
         context = getContext();
         utility = new Utility(context);
         dataSync = new DataSync(context);
+        user = Utility.selectedGrower;
 
         contractCont = view.findViewById(R.id.contract_content);
         cropCont = view.findViewById(R.id.crop_content);
@@ -108,13 +121,17 @@ public class ViewGrowerFragment extends Fragment {
         cropCont.setVisibility(View.GONE);
         bankCont.setVisibility(View.GONE);
 
-        user = Utility.selectedGrower;
-
         if (user != null){
             String sid = user.getUsername();
+
             bank = dataSync.getBank(sid);
             crop = dataSync.getCrop(sid);
             contract = dataSync.getContract(sid);
+            inputList = dataSync.getInput(sid);
+
+            if (inputList != null && !inputList.isEmpty()){
+                input = inputList.get(0);
+            }
 
             // if we did not find item by grower id, we attempt to find it by nrc. in this case, it is most likely that is a local data.
             if (bank == null){
@@ -128,8 +145,12 @@ public class ViewGrowerFragment extends Fragment {
 
             // if we did not find item by grower id, we attempt to find it by nrc. in this case, it is most likely that is a local data.
             if (contract == null){
-                Log.d("cont", "contract not found... attempt nrc");
                 contract = dataSync.getContract(user.nrc);
+            }
+
+            // if we did not find item by grower id, we attempt to find it by nrc. in this case, it is most likely that is a local data.
+            if (inputList == null){
+                inputList = dataSync.getInput(user.nrc);
             }
         }
 
@@ -177,11 +198,22 @@ public class ViewGrowerFragment extends Fragment {
         tvBtvsyncStatus = view.findViewById(R.id.tvBtvsync_status);
         accountBeneficiary = view.findViewById(R.id.tvAccountBeneficiary);
 
+        // Initialize views
+        inputNoData = view.findViewById(R.id.input_no_data);
+        inputContent = view.findViewById(R.id.input_content);
+        tvSeason = view.findViewById(R.id.tvSeason);
+        tvInputName = view.findViewById(R.id.tvInputName);
+        tvQuantity = view.findViewById(R.id.tvQuantity);
+        tvUnit = view.findViewById(R.id.tvUnit);
+        tvAssignedBy = view.findViewById(R.id.tvAssignedBy);
+        tvDateAssigned = view.findViewById(R.id.tvDateAssigned);
+
         setViews(user);
 
         setCropView();
         setContractView();
         setBankView();
+        setInputView();
 
         uGrower = view.findViewById(R.id.ugrower);
         uCrop = view.findViewById(R.id.ucrop);
@@ -192,6 +224,8 @@ public class ViewGrowerFragment extends Fragment {
         aCrop = view.findViewById(R.id.acrop);
         aContract = view.findViewById(R.id.acontract);
         aBank = view.findViewById(R.id.abank);
+        add_input = view.findViewById(R.id.add_input);
+        vInput = view.findViewById(R.id.vinput);
 
         uCrop.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -279,6 +313,27 @@ public class ViewGrowerFragment extends Fragment {
             }
         });
 
+        add_input.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (navListener != null){
+                    Utility.selectedGrower = user;
+                    Utility.selectedInput = input;
+                    navListener.onButtonClicked(R.id.nav_input_edit);
+                }
+            }
+        });
+
+        vInput.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (navListener != null){
+                    Utility.selectedGrower = user;
+                    navListener.onButtonClicked(R.id.nav_input_view);
+                }
+            }
+        });
+
         uGrower.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -359,6 +414,28 @@ public class ViewGrowerFragment extends Fragment {
             tvBtvsyncStatus.setText(bank.sync_status);
             bankNodata.setVisibility(View.GONE);
             bankCont.setVisibility(View.VISIBLE);
+        }
+    }
+
+    // set Input view
+    public void setInputView(){
+        // Populate the Input section
+        if (input != null) {
+            // Hide "No Data" section and show content
+            inputNoData.setVisibility(View.GONE);
+            inputContent.setVisibility(View.VISIBLE);
+
+            // Set data to TextViews
+            tvSeason.setText(input.Season);
+            tvInputName.setText(input.InputName);
+            tvQuantity.setText(String.valueOf(input.Quantity));
+            tvUnit.setText(input.Unit);
+            tvAssignedBy.setText(input.AssignedBy);
+            tvDateAssigned.setText(input.DateAssigned);
+        } else {
+            // Show "No Data" section
+            inputNoData.setVisibility(View.VISIBLE);
+            inputContent.setVisibility(View.GONE);
         }
     }
 

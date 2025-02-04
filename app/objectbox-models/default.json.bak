@@ -382,9 +382,73 @@
         }
       ],
       "relations": []
+    },
+    {
+      "id": "6:7343982599025868873",
+      "lastPropertyId": "11:3937486983123544764",
+      "name": "Input",
+      "properties": [
+        {
+          "id": "1:4607897214625274625",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:1822421792607968487",
+          "name": "nrc",
+          "type": 9
+        },
+        {
+          "id": "3:2288064950514039719",
+          "name": "GrowerID",
+          "type": 9
+        },
+        {
+          "id": "4:8224221088342274362",
+          "name": "Season",
+          "type": 9
+        },
+        {
+          "id": "5:2680623951730068022",
+          "name": "InputName",
+          "type": 9
+        },
+        {
+          "id": "6:8370990783864178257",
+          "name": "Quantity",
+          "type": 8
+        },
+        {
+          "id": "7:1622651485688788233",
+          "name": "Unit",
+          "type": 9
+        },
+        {
+          "id": "8:7125522705417572881",
+          "name": "AssignedBy",
+          "type": 9
+        },
+        {
+          "id": "9:7315750187166413802",
+          "name": "DateAssigned",
+          "type": 9
+        },
+        {
+          "id": "10:8449767953952292728",
+          "name": "Status",
+          "type": 9
+        },
+        {
+          "id": "11:3937486983123544764",
+          "name": "sync_status",
+          "type": 9
+        }
+      ],
+      "relations": []
     }
   ],
-  "lastEntityId": "5:8762991794924174612",
+  "lastEntityId": "6:7343982599025868873",
   "lastIndexId": "0:0",
   "lastRelationId": "0:0",
   "lastSequenceId": "0:0",
