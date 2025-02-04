@@ -97,7 +97,16 @@ public class ContractFragment extends Fragment {
         if (!list.isEmpty()){
             noData.setVisibility(View.GONE);
             usersListView.setLayoutManager(new LinearLayoutManager(context));
-            usersListView.setAdapter(new ContractAdapter(context, list));
+            usersListView.setAdapter(new ContractAdapter(context, list, new SelectContractListener() {
+                @Override
+                public void onItemClicked(Contract item) {
+                    Utility.selectedGrower = null;
+                    Utility.selectedContract = item;
+                    if (navListener != null){
+                        navListener.onButtonClicked(R.id.nav_contract_edit);
+                    }
+                }
+            }));
         }
     }
     @Override
