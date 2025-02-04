@@ -86,6 +86,8 @@ public class CropsFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 if(navListener != null){
+                    Utility.selectedGrower = null;
+                    Utility.selectedCrop = null;
                     navListener.onButtonClicked(R.id.nav_crop_update);
                 }
             }
