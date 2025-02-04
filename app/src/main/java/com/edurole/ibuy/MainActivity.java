@@ -35,7 +35,6 @@ public class MainActivity extends AppCompatActivity implements NavListener {
 
     private static final ExecutorService executorService = Executors.newSingleThreadExecutor();
 
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -91,6 +90,11 @@ public class MainActivity extends AppCompatActivity implements NavListener {
             utility.logout();
             startActivity(new Intent(context, LoginActivity.class));
             finish();
+            return true;
+        }
+
+        if (item.getItemId() == R.id.action_sync) {
+            dataSync.refresh();
             return true;
         }
         return super.onOptionsItemSelected(item);
