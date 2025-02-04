@@ -3,12 +3,16 @@ package com.edurole.ibuy;
 import static androidx.core.content.ContentProviderCompat.requireContext;
 import static androidx.core.content.ContextCompat.getSystemService;
 
+import android.app.Activity;
+import android.app.ProgressDialog;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.net.ConnectivityManager;
 import android.util.Log;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 
 import com.edurole.ibuy.Models.ApiResponse;
 import com.edurole.ibuy.Models.Bank;
@@ -53,6 +57,35 @@ public class DataSync {
     Box<Bank> bankBox;
     Box<Input> inputBox;
 
+    public void refresh() {
+        ConnectivityManager cm = (ConnectivityManager) getSystemService(context, ConnectivityManager.class);
+        assert cm != null;
+        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()) {
+//            AlertDialog.Builder builder = new AlertDialog.Builder(context);
+//            builder.setPositiveButton(R.string.ok, new DialogInterface.OnClickListener() {
+//                @Override
+//                public void onClick(DialogInterface dialog, int which) {
+//                    //
+//                }
+//            });
+//            AlertDialog alertDialog;
+//
+//            alertDialog = builder.create();
+//            ProgressDialog dialog = ProgressDialog.show(context, "",
+//                    "Please wait...", true);
+            syncGrowers();
+            syncCrops();
+            syncContracts();
+            syncBanks();
+            syncClubs();
+            getData();
+
+//            dialog.dismiss();
+        }else {
+            utility.generalDialog("You have no internet connection!");
+        }
+    }
+
     public void syncData() {
         ConnectivityManager cm = (ConnectivityManager) getSystemService(context, ConnectivityManager.class);
         assert cm != null;
@@ -60,6 +93,7 @@ public class DataSync {
             syncGrowers();
             syncCrops();
             syncContracts();
+            syncBanks();
             if (clubBox.isEmpty()) {
                 syncClubs();
             }
@@ -398,6 +432,7 @@ public class DataSync {
                             userBox.removeAll(); // remove all growers local data so that we don't have duplicates
                             for (Grower grower: response.body().getGrowers()){
                                 User user = new User(grower);
+                                user.sync_status = "Synced";
                                 putData(user);
                             }
                         }
@@ -426,6 +461,15 @@ public class DataSync {
                             for (Bank bank: response.body().getBanks()){
                                 bank.sync_status = "Synced";
                                 putData(bank);
+                            }
+                        }
+
+                        //update local inputs
+                        if (response.body() != null && response.body().getInputs() !=null && !response.body().getInputs().isEmpty()){
+                            inputBox.removeAll(); // remove all Banks local data so that we don't have duplicates
+                            for (Input input: response.body().getInputs()){
+                                input.sync_status = "Synced";
+                                putData(input);
                             }
                         }
                     }
