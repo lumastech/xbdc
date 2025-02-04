@@ -132,14 +132,27 @@
             android:layout_marginTop="16dp"
             android:layout_marginBottom="4dp"/>
 
-        <EditText
-            android:id="@+id/gpsField"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Enter GPS Coordinates"
-            android:inputType="text"
-            android:background="@drawable/bg_outline"
-            android:padding="8dp"/>
+            android:orientation="horizontal">
+            <EditText
+                android:id="@+id/gpsField"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Enter GPS Coordinates"
+                android:inputType="text"
+                android:layout_weight="1"
+                android:background="@drawable/bg_outline"
+                android:padding="8dp"/>
+            <TextView
+                android:id="@+id/update_location"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="UPDATE"
+                android:padding="16dp"
+                android:textSize="8pt"/>
+        </LinearLayout>
 
         <!-- Submit Button -->
         <Button
