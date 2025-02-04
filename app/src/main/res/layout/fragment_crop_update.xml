@@ -86,7 +86,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="VAVIETY" />
+                        android:text="VARIETY" />
 
                     <EditText
                         android:layout_width="fill_parent"
@@ -132,6 +132,38 @@
                         android:ems="10"
                         style="@style/AppTheme"
                         android:layout_marginBottom="10dp"/>
+
+
+                    <!-- GPS -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="GPS"
+                        android:textSize="16sp"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginBottom="4dp"/>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <EditText
+                            android:id="@+id/gpsField"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Enter GPS Coordinates"
+                            android:inputType="text"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_outline"
+                            android:padding="8dp"/>
+                        <TextView
+                            android:id="@+id/update_location"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="UPDATE"
+                            android:padding="16dp"
+                            android:textSize="8pt"/>
+                    </LinearLayout>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
