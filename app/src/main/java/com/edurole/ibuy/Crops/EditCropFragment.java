@@ -1,10 +1,17 @@
 package com.edurole.ibuy.Crops;
 
+import android.Manifest;
+import android.app.Activity;
 import android.content.Context;
+import android.content.pm.PackageManager;
+import android.location.Location;
 import android.os.Bundle;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.app.ActivityCompat;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
@@ -17,13 +24,18 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import com.edurole.ibuy.DataSync;
+import com.edurole.ibuy.Models.Contract;
 import com.edurole.ibuy.Models.Crop;
 import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
+import com.google.android.gms.location.FusedLocationProviderClient;
+import com.google.android.gms.location.LocationServices;
+import com.google.android.gms.tasks.OnSuccessListener;
 
 
 public class EditCropFragment extends Fragment {
@@ -31,13 +43,15 @@ public class EditCropFragment extends Fragment {
     private EditText hectarageField, varietyField, yieldField,
             seasonField, gpsField, nrcField;
     Crop crop;
-    private User user;
     DataSync dataSync;
     Utility utility;
     Context context;
     private Spinner cropTypeEdit;
     String[] cropTypeList;
     ArrayAdapter<String> listAdapter;
+    TextView updateLocation;
+    private FusedLocationProviderClient fusedLocationClient;
+    private EditText locationEdit;
 
 
     public EditCropFragment() {
@@ -47,7 +61,6 @@ public class EditCropFragment extends Fragment {
 
     public static EditCropFragment newInstance() {
         return new EditCropFragment();
-
     }
 
     @Override
@@ -69,8 +82,16 @@ public class EditCropFragment extends Fragment {
         context = getContext();
         utility = new Utility(context);
         dataSync = new DataSync(context);
-        user = Utility.selectedGrower;
         crop = Utility.selectedCrop;
+
+        if (crop == null){
+            crop = new Crop();
+        }
+
+        // when we navigate directly from crop list, the user wont be available. therefore we should get the nrc from crop object
+        if (crop.nrc == null){
+            crop.nrc = (Utility.selectedGrower != null ? Utility.selectedGrower.nrc : "");
+        }
 
         // Initialize fields
         hectarageField = view.findViewById(R.id.hectarageField);
@@ -79,6 +100,8 @@ public class EditCropFragment extends Fragment {
         seasonField = view.findViewById(R.id.seasonField);
         gpsField = view.findViewById(R.id.gpsField);
         nrcField = view.findViewById(R.id.nrcField);
+        locationEdit = view.findViewById(R.id.gpsField);
+        updateLocation = view.findViewById(R.id.update_location);
 
         cropTypeList = context.getResources().getStringArray(R.array.tobaccoTypes);
         cropTypeEdit = view.findViewById(R.id.cropField);
@@ -113,8 +136,16 @@ public class EditCropFragment extends Fragment {
             yieldField.setText(crop.Yield);
             seasonField.setText(crop.Season);
             gpsField.setText(crop.GPS);
-            nrcField.setText(user.nrc);
+            nrcField.setText(crop.nrc != null ? crop.nrc : (Utility.selectedGrower != null ? Utility.selectedGrower.nrc : ""));
         }
+
+        if (locationEdit.getText().toString().isEmpty()){
+            getCoordinates();
+        }
+
+        updateLocation.setOnClickListener(v -> {
+            getCoordinates();
+        });
     }
 
     private void updateCropObject() {
@@ -124,6 +155,7 @@ public class EditCropFragment extends Fragment {
         crop.Season = seasonField.getText().toString();
         crop.GPS = gpsField.getText().toString();
         crop.nrc = nrcField.getText().toString();
+        crop.GPS = locationEdit.getText().toString();
         crop.sync_status = "Local";
 
         dataSync.putData(crop);
@@ -134,5 +166,60 @@ public class EditCropFragment extends Fragment {
         NavController navController = Navigation.findNavController(requireView());
         navController.popBackStack(id, true);
     }
+
+
+    private void getCoordinates() {
+        fusedLocationClient = LocationServices.getFusedLocationProviderClient(context);
+        if (ActivityCompat.checkSelfPermission(context,
+                Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
+                && ActivityCompat.checkSelfPermission(context,
+                Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            ActivityResultLauncher<String[]> locationPermissionRequest = registerForActivityResult(
+                    new ActivityResultContracts.RequestMultiplePermissions(), result -> {
+                        Boolean fineLocationGranted = result.getOrDefault(
+                                Manifest.permission.ACCESS_FINE_LOCATION, false);
+                        Boolean coarseLocationGranted = result.getOrDefault(
+                                Manifest.permission.ACCESS_COARSE_LOCATION, false);
+                        if (fineLocationGranted != null && fineLocationGranted) {
+                            // Precise location access granted.
+                            fusedLocationClient.getLastLocation()
+                                    .addOnSuccessListener((Activity) context, new OnSuccessListener<Location>() {
+                                        @Override
+                                        public void onSuccess(Location location) {
+                                            // Got last known location. In some rare situations this can be null.
+                                            if (location != null) {
+                                                String coord = location.getLongitude() + "," + location.getLatitude();
+                                                locationEdit.setText(coord);
+                                            }
+                                        }
+                                    });
+                        } else if (coarseLocationGranted != null && coarseLocationGranted) {
+                            // Only approximate location access granted.
+                        } else {
+                            utility.generalDialog("please give the app location permission and enable location");
+                        }
+                    });
+
+            locationPermissionRequest.launch(new String[] {
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION
+            });
+
+            return;
+        }
+
+        fusedLocationClient.getLastLocation()
+                .addOnSuccessListener((Activity) context, new OnSuccessListener<Location>() {
+                    @Override
+                    public void onSuccess(Location location) {
+                        // Got last known location. In some rare situations this can be null.
+                        if (location != null) {
+                            String coord = location.getLatitude() + "," + location.getLongitude();
+                            locationEdit.setText(coord);
+                        }
+                    }
+                });
+    }
+
 
 }
