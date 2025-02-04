@@ -13,6 +13,7 @@ import androidx.navigation.Navigation;
 import com.edurole.ibuy.Models.Bank;
 import com.edurole.ibuy.Models.Contract;
 import com.edurole.ibuy.Models.Crop;
+import com.edurole.ibuy.Models.Input;
 import com.edurole.ibuy.Models.User;
 
 import org.json.JSONObject;
@@ -26,6 +27,7 @@ public class Utility {
     public static Crop selectedCrop = null;
     public static Contract selectedContract = null;
     public static Bank selectedBank = null;
+    public static Input selectedInput = null;
 
     public Utility(Context context) {
         this.context = context;
