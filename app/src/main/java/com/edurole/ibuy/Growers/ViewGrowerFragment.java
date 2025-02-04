@@ -122,7 +122,7 @@ public class ViewGrowerFragment extends Fragment {
         bankCont.setVisibility(View.GONE);
 
         if (user != null){
-            String sid = user.getUsername();
+            String sid = user.uid == null ? user.nrc : user.uid;
 
             bank = dataSync.getBank(sid);
             crop = dataSync.getCrop(sid);
