@@ -265,8 +265,6 @@ public class RegisterFragment extends Fragment {
                     user.setLocation(locationEdit.getText().toString());
                     user.setCountry(countryEdit.getText().toString());
                     user.setGender(gender);
-                    user.setProvince(province);
-                    user.setDistrict(district);
                     user.setType(acounttype);
                     user.dob = dobEdit.getText().toString();
 
@@ -274,7 +272,8 @@ public class RegisterFragment extends Fragment {
                     utility.writeToFile("updateid", user.nrc);
                     dataSync.syncGrowers();
                     if(listener != null){
-                        listener.onButtonClicked(R.id.nav_crop_update);
+                        Utility.selectedGrower = user;
+                        listener.onButtonClicked(R.id.nav_grower);
                     }
                 }
             }
