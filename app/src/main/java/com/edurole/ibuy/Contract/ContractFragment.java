@@ -82,6 +82,8 @@ public class ContractFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 if(navListener != null){
+                    Utility.selectedGrower = null;
+                    Utility.selectedContract = null;
                     navListener.onButtonClicked(R.id.nav_add_contract);
                 }
             }
