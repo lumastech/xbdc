@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    android:id="@+id/input_cont"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?android:attr/selectableItemBackground"
+    android:layout_margin="8dp"
+    android:elevation="4dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Grower ID -->
+        <TextView
+            android:id="@+id/tvGrowerId"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Grower ID: 12345"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- Season -->
+        <TextView
+            android:id="@+id/tvSeason"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Season: 2023/2024"
+            android:textSize="14sp"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- Input Name -->
+        <TextView
+            android:id="@+id/tvInputName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Input Name: Fertilizer"
+            android:textSize="14sp"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- Quantity -->
+        <TextView
+            android:id="@+id/tvQuantity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Quantity: 50.5 kg"
+            android:textSize="14sp"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- Assigned By -->
+        <TextView
+            android:id="@+id/tvAssignedBy"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Assigned By: Admin"
+            android:textSize="14sp"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- Date Assigned -->
+        <TextView
+            android:id="@+id/tvDateAssigned"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Date Assigned: 2023-10-01"
+            android:textSize="14sp"/>
+    </LinearLayout>
+</androidx.cardview.widget.CardView>
