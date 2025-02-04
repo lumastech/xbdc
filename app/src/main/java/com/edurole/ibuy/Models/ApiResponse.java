@@ -11,9 +11,11 @@ public class ApiResponse {
     Bank bank;
     Crop crop;
     Contract contract;
+    Input input;
     ArrayList<Grower> growers;
     ArrayList<Crop> crops;
     ArrayList<Contract> contracts;
+    ArrayList<Input> inputs;
 
     Array errors;
     ArrayList<Club> clubs;
@@ -100,6 +102,21 @@ public class ApiResponse {
         this.errors = errors;
     }
 
+    public Input getInput() {
+        return input;
+    }
+
+    public void setInput(Input input) {
+        this.input = input;
+    }
+
+    public ArrayList<Input> getInputs() {
+        return inputs;
+    }
+
+    public void setInputs(ArrayList<Input> inputs) {
+        this.inputs = inputs;
+    }
 
     public String getMessage() {
         return message;
