@@ -85,7 +85,6 @@
             android:hint="Crop"
             android:gravity="center"
             android:ems="10"
-            android:textAlignment="center"
             android:layout_marginBottom="10dp"/>
 
         <!-- TBZ Number -->
@@ -120,6 +119,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Enter TPIN"
+            android:enabled="false"
             android:inputType="text"
             android:background="@drawable/bg_outline"
             android:padding="8dp"/>
