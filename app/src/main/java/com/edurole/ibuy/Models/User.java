@@ -56,7 +56,7 @@ public class User {
         this.Username = grower.getID();
         this.uid = grower.getID();
         this.nrc = grower.getGovernmentID();
-        this.sync_status = "Online";
+        this.sync_status = "Synced";
         this.dob = grower.getDateOfBirth();
         this.club = grower.club;
     }
