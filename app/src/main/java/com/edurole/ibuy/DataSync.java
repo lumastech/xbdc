@@ -35,6 +35,7 @@ import java.util.Objects;
 import io.objectbox.Box;
 import io.objectbox.BoxStore;
 import io.objectbox.query.Query;
+import io.objectbox.query.QueryBuilder;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -61,26 +62,11 @@ public class DataSync {
         ConnectivityManager cm = (ConnectivityManager) getSystemService(context, ConnectivityManager.class);
         assert cm != null;
         if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()) {
-//            AlertDialog.Builder builder = new AlertDialog.Builder(context);
-//            builder.setPositiveButton(R.string.ok, new DialogInterface.OnClickListener() {
-//                @Override
-//                public void onClick(DialogInterface dialog, int which) {
-//                    //
-//                }
-//            });
-//            AlertDialog alertDialog;
-//
-//            alertDialog = builder.create();
-//            ProgressDialog dialog = ProgressDialog.show(context, "",
-//                    "Please wait...", true);
             syncGrowers();
             syncCrops();
             syncContracts();
             syncBanks();
-            syncClubs();
             getData();
-
-//            dialog.dismiss();
         }else {
             utility.generalDialog("You have no internet connection!");
         }
@@ -104,6 +90,7 @@ public class DataSync {
         }
     }
 
+    // CONSTRUCTOR
     public DataSync(Context context) {
         this.context = context;
         this.utility = new Utility(context);
@@ -346,23 +333,134 @@ public class DataSync {
         list = userBox.getAll();
         return list;
     }
+    public List<User> getLocalUsers(){
+        List<User> list = new ArrayList<>();
+        Query<User> query = userBox.query(User_.sync_status.equal("Local")).build();
+        list = query.find();
+        query.close();
+        return list;
+    }
 
-    public List<Crop> getAllCrops(){
+    public List<User> growerFilter(String filter) {
+        List<User> list = new ArrayList<>();
+        try {
+            String nrc = filter.replace("/", "-");
+
+            Query<User> query = userBox.query(
+                    User_.nrc.equal(nrc)
+                            .or(User_.uid.equal(filter))
+                            .or(User_.Name.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                            .or(User_.FirstName.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                            .or(User_.Surname.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                            .or(User_.MiddleName.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                            .or(User_.Phone.contains(filter))
+            ).build();
+            list = query.find();
+            query.close();
+        } catch (Exception e) {
+            Log.e("DB", "Error querying user", e);
+        }
+        return list;
+    }
+
+    // get all crops
+    public List<Crop> getAllCrops(String filter){
         List<Crop> list = new ArrayList<>();
-        list = cropBox.getAll();
+        Query<Crop> query = null;
+        try {
+            if (filter != null && !filter.isEmpty()) {
+                String nrc = filter.replace("/", "-");
+                query = cropBox.query(
+                        Crop_.nrc.equal(nrc)
+                                .or(Crop_.UID.equal(filter))
+                                .or(Crop_.Crop.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                                .or(Crop_.Hectarage.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                                .or(Crop_.Variety.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                                .or(Crop_.Season.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                                .or(Crop_.RegistrationDate.contains(filter))
+                ).build();
+
+            } else {
+                query = cropBox.query(Crop_.sync_status.equal("Local")).build();
+            }
+            assert query != null;
+            list = query.find();
+            query.close();
+        } catch (Exception e) {
+            Log.e("DB", "Error querying user", e);
+        }
         return list;
     }
 
-    public List<Contract> getAllContracts(){
+    public List<Contract> getAllContracts(String filter){
         List<Contract> list = new ArrayList<>();
-        list = contractBox.getAll();
+        Query<Contract> query = null;
+        try {
+            if (filter != null && !filter.isEmpty()) {
+                String nrc = filter.replace("/", "-");
+                query = contractBox.query(
+                        Contract_.nrc.equal(nrc)
+                                .or(Contract_.GrowerID.equal(filter))
+                                .or(Contract_.Crop.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                                .or(Contract_.Hectarage.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                                .or(Contract_.tbznumber.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                                .or(Contract_.Season.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                                .or(Contract_.tpin.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                                .or(Contract_.Status.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                                .or(Contract_.CreatedAt.contains(filter))
+                ).build();
+
+            } else {
+                query = contractBox.query(Contract_.sync_status.equal("Local")).build();
+            }
+            assert query != null;
+            list = query.find();
+            query.close();
+        } catch (Exception e) {
+            Log.e("DB", "Error querying user", e);
+        }
         return list;
     }
 
-    public List<Club> getAllClubs(){
-        List<Club> list = new ArrayList<>();
-        list = clubBox.getAll();
+    public List<Input> getInput(String filter) {
+        List<Input> list = null;
+        Query<Input> query = null;
+        try {
+            if (filter != null && !filter.isEmpty()) {
+                String nrc = filter.replace("/", "-");
+                query = inputBox.query(
+                        Input_.nrc.equal(nrc)
+                                .or(Input_.GrowerID.equal(filter))
+                                .or(Input_.InputName.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                                .or(Input_.Quantity.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                                .or(Input_.Season.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                                .or(Input_.Unit.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                                .or(Input_.Status.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                                .or(Input_.DateAssigned.contains(filter))
+                ).build();
+
+            } else {
+                query = inputBox.query(Input_.sync_status.equal("Local")).build();
+            }
+            assert query != null;
+            list = query.find();
+            query.close();
+        } catch (Exception e) {
+            Log.e("DB", "Error querying user", e);
+        }
         return list;
+    }
+
+    public ArrayList<CharSequence> getAllClubs(){
+        List<Club> list = new ArrayList<>();
+        ArrayList<CharSequence> s = new ArrayList<>();
+        list = clubBox.getAll();
+        if (!list.isEmpty()){
+            for (Club c: list){
+                s.add(c.Name);
+            }
+        }
+        return s;
     }
 
     // store user
@@ -472,6 +570,13 @@ public class DataSync {
                                 putData(input);
                             }
                         }
+
+                        if (response.body() != null && response.body().getClubs() !=null && !response.body().getClubs().isEmpty()) {
+                            clubBox.removeAll();
+                            for (Club club: response.body().getClubs()){
+                                putData(club);
+                            }
+                        }
                     }
                 }
 
@@ -482,7 +587,6 @@ public class DataSync {
             throw new RuntimeException(ed);
         }
     }
-
 
     public User getuser(String userid) {
         User user = null;
@@ -570,38 +674,9 @@ public class DataSync {
 
             if (!results.isEmpty()) {
                 res = results.get(0);  // Get the first result
-                Log.d("DB", "Bank found: "+item);
-            } else {
-                Log.d("DB", "No Bank found with ID: "+item);
             }
-        } catch (NumberFormatException e) {
-            Log.e("DB", "Invalid Bank ID: " + item, e);
         } catch (Exception e) {
             Log.e("DB", "Error querying Bank", e);
-        }
-
-        return res;
-    }
-
-    public List<Input> getInput(String item) {
-        List<Input> res = null;
-        try {
-            item = item.replace("/", "-");
-            // Query for the bank with the specified ID
-            Query<Input> query = inputBox.query(Input_.GrowerID.equal(item).or(Input_.nrc.equal(item))).build();
-            List<Input> results = query.find();
-            query.close();
-
-            if (!results.isEmpty()) {
-                res = results;
-                Log.d("DB", "Input found: "+item);
-            } else {
-                Log.d("DB", "No Input found with ID: "+item);
-            }
-        } catch (NumberFormatException e) {
-            Log.e("DB", "Invalid Input ID: " + item, e);
-        } catch (Exception e) {
-            Log.e("DB", "Error querying Input", e);
         }
 
         return res;
