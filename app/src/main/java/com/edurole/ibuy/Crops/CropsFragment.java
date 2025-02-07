@@ -96,7 +96,7 @@ public class CropsFragment extends Fragment {
     }
 
     public void getCrops(){
-        list = dataSync.getAllCrops();
+        list = dataSync.getAllCrops(null);
 
         if (!list.isEmpty()){
             noData.setVisibility(View.GONE);
