@@ -92,7 +92,7 @@ public class ContractFragment extends Fragment {
     }
 
     public void getContracts(){
-        list = dataSync.getAllContracts();
+        list = dataSync.getAllContracts(null);
 
         if (!list.isEmpty()){
             noData.setVisibility(View.GONE);
