@@ -114,8 +114,7 @@ xmlns:tools="http://schemas.android.com/tools"
                     android:background="@drawable/bg_outline"
                     android:padding="8dp"
                     android:ems="10"
-                    android:hint="Club Name"
-                    android:textAlignment="center" />
+                    android:hint="Club Name"/>
 
                 <EditText android:id="@+id/editAddress" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/bg_outline" android:padding="8dp" android:ems="10"  android:hint="Address/Farm/Plot Number" android:inputType="text"/>
 

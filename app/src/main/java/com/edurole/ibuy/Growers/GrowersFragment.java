@@ -9,6 +9,8 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -27,6 +29,7 @@ import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
 import com.edurole.ibuy.ObjectBox;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import io.objectbox.Box;
@@ -80,7 +83,7 @@ public class GrowersFragment extends Fragment {
         addGrowertBtn = view.findViewById(R.id.add_contract_btn);
 
         dataSync = new DataSync(context);
-        getGrowers();
+        updateGrowerList(dataSync.getLocalUsers());
         dataSync.syncGrowers();
 
         addGrowertBtn.setOnClickListener(new View.OnClickListener() {
@@ -91,25 +94,50 @@ public class GrowersFragment extends Fragment {
                 }
             }
         });
+
+        searchEdit.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                String filter = s.toString().trim();
+                if (!filter.isEmpty()){
+                    users = dataSync.growerFilter(filter);
+                }else {
+                    users = new ArrayList<>();
+                }
+                noData.setText("No grower matches your search term!");
+                noData.setTextSize(16);
+                updateGrowerList(users);
+            }
+        });
     }
 
-    public void getGrowers(){
-        users = dataSync.getAllUsers();
-
+    public void updateGrowerList(List<User> users){
         if (!users.isEmpty()){
-            Log.d("gf", "growers found");
             noData.setVisibility(View.GONE);
-            usersListView.setLayoutManager(new LinearLayoutManager(context));
-            usersListView.setAdapter(new UserAdapter(context, users, new SelectGrowerInterface() {
-                @Override
-                public void onItemClicked(User user) {
-                    if(navListener != null){
-                        Utility.selectedGrower = user;
-                        navListener.onButtonClicked(R.id.nav_grower);
-                    }
-                }
-            }));
+        }else {
+            noData.setVisibility(View.VISIBLE);
+            users = new ArrayList<>();
         }
+
+        usersListView.setLayoutManager(new LinearLayoutManager(context));
+        usersListView.setAdapter(new UserAdapter(context, users, new SelectGrowerInterface() {
+            @Override
+            public void onItemClicked(User user) {
+                if(navListener != null){
+                    Utility.selectedGrower = user;
+                    navListener.onButtonClicked(R.id.nav_grower);
+                }
+            }
+        }));
     }
 
     @Override
