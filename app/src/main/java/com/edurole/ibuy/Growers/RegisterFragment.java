@@ -8,6 +8,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
+import android.content.res.Resources;
 import android.location.Location;
 import android.net.Uri;
 import android.os.Bundle;
@@ -52,6 +53,7 @@ import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
@@ -95,7 +97,7 @@ public class RegisterFragment extends Fragment {
     private RadioButton male;
     private RadioButton female;
     User user = null;
-    List<Club> clubs;
+    ArrayList<CharSequence> clubs;
     String gender = "", province = "", district = "", acounttype = "";
 
     private Button buttonCapture;
@@ -109,6 +111,7 @@ public class RegisterFragment extends Fragment {
     private NavListener listener;
     private DataSync dataSync;
     ArrayAdapter<CharSequence> adapter;
+    List<String> districtList;
 
     public RegisterFragment() {
         // Required empty public constructor
@@ -174,7 +177,7 @@ public class RegisterFragment extends Fragment {
 
         // clubs SPINNER
         clubs = dataSync.getAllClubs();
-        adapter = new ArrayAdapter<>(context,  android.R.layout.simple_spinner_item, getClubName(clubs));
+        adapter = new ArrayAdapter<>(context,  android.R.layout.simple_spinner_item, clubs);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         clubSpinner.setAdapter(adapter);
 
@@ -187,10 +190,12 @@ public class RegisterFragment extends Fragment {
 
                 if (!province.equals("Province")) {
                     getResId(province, R.array.class);
+                    Resources res = context.getResources();
+                    districtList = new ArrayList<>(Arrays.asList(res.getStringArray(getResId(province, R.array.class))));
                 }
 
                 // DISTRICT SPINNER
-                districtSpinner = (Spinner) view.findViewById(R.id.districtSpinner);
+                districtSpinner = view.findViewById(R.id.districtSpinner);
 
                 if (!province.equals("Province")) {
                     ArrayAdapter<CharSequence> dadapter = ArrayAdapter.createFromResource(context,
@@ -210,8 +215,8 @@ public class RegisterFragment extends Fragment {
         districtSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int pos, long l) {
-                if (!Objects.equals(getResources().getStringArray(R.array.provinceArray)[pos], "District")) {
-                    user.setDistrict(getResources().getStringArray(R.array.provinceArray)[pos]);
+                if (districtList != null && !districtList.isEmpty() && !Objects.equals(districtList.get(pos), "District")) {
+                    user.setDistrict(districtList.get(pos));
                     Log.e("DIS", "DISTRICT" + user.getDistrict());
                 }
             }
@@ -226,7 +231,7 @@ public class RegisterFragment extends Fragment {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int pos, long l) {
                 if (!clubs.isEmpty()){
-                    user.club = clubs.get(pos).Name;
+                    user.club = clubs.get(pos).toString();
                 }
             }
 
@@ -278,16 +283,6 @@ public class RegisterFragment extends Fragment {
                 }
             }
         });
-    }
-
-    private List<CharSequence> getClubName(List<Club> clubs) {
-        ArrayList<CharSequence> s = new ArrayList<>();
-        for (Club c: clubs){
-            s.add(c.Name);
-        }
-
-//        s = new ArrayList<>(s);
-        return s;
     }
 
     public static int getResId(String resName, Class<?> c) {
