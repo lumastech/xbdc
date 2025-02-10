@@ -12,22 +12,32 @@ import androidx.navigation.Navigation;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Spinner;
 
 import com.edurole.ibuy.DataSync;
+import com.edurole.ibuy.Models.Club;
 import com.edurole.ibuy.Models.Grower;
 import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
 
+import java.util.ArrayList;
+import java.util.List;
+
 
 public class EditGrowerFragment extends Fragment {
 
     private EditText firstNameField, middleNameField, surnameField, roleField, statusField,
             townField, typeField, phoneField, locationField, emailField, genderField, addressField,
-            districtField, provinceField, countryField, usernameField, uidField, nrcField, dobField, clubField;
+            districtField, provinceField, countryField, usernameField, uidField, nrcField, dobField;
+    private Spinner clubField;
+    ArrayList<CharSequence> clubs;
+    ArrayAdapter<CharSequence> adapter;
 
     private User user;
     DataSync dataSync;
@@ -94,6 +104,26 @@ public class EditGrowerFragment extends Fragment {
         });
 
         preFillInfo();
+
+        // clubs SPINNER
+        clubs = dataSync.getAllClubs();
+        adapter = new ArrayAdapter<>(context,  android.R.layout.simple_spinner_item, clubs);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        clubField.setAdapter(adapter);
+
+        clubField.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> adapterView, View view, int pos, long l) {
+                if (!clubs.isEmpty()){
+                    user.club = clubs.get(pos).toString();
+                }
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> adapterView) {
+
+            }
+        });
     }
 
     private void popBack(int id) {
@@ -125,7 +155,7 @@ public class EditGrowerFragment extends Fragment {
 //            uidField.setText(user.getUid());
             nrcField.setText(user.getNrc());
             dobField.setText(user.getDob());
-            clubField.setText(user.getClub());
+            clubField.setSelection(clubs.indexOf(user.getClub()));
         }
     }
 
@@ -150,7 +180,6 @@ public class EditGrowerFragment extends Fragment {
         user.setUid(uidField.getText().toString());
         user.setNrc(nrcField.getText().toString());
         user.setDob(dobField.getText().toString());
-        user.setClub(clubField.getText().toString());
         user.setSync_status("Local");
 
         dataSync.putData(user);
