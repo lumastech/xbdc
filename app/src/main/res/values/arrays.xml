@@ -49,7 +49,6 @@
         <item>Western</item>
     </string-array>
 
-
     <string-array name="Central">
         <item>District</item>
         <item>Chibombo District</item>
@@ -66,8 +65,6 @@
         <item>Shibuyunji District</item>
     </string-array>
 
-
-
     <string-array name="Copperbelt">
         <item>District</item>
         <item>Chililabombwe District</item>
@@ -82,7 +79,6 @@
         <item>Ndola District</item>
     </string-array>
 
-
     <string-array name="Eastern">
         <item>District</item>
         <item>Chadiza District</item>
@@ -95,7 +91,6 @@
         <item>Sinda District</item>
         <item>Vubwi District</item>
     </string-array>
-
 
     <string-array name="Luapula">
         <item>District</item>
@@ -112,7 +107,6 @@
         <item>Samfya District</item>
     </string-array>
 
-
     <string-array name="Lusaka">
         <item>District</item>
         <item>Chilanga District</item>
@@ -123,7 +117,6 @@
         <item>Lusaka District</item>
         <item>Rufunsa District</item>
     </string-array>
-
 
     <string-array name="Muchinga">
         <item>District</item>
@@ -138,7 +131,6 @@
         <item>Nakonde District</item>
         <item>Shiwangandu District</item>
     </string-array>
-
 
     <string-array name="Northwestern">
         <item>District</item>
@@ -155,7 +147,6 @@
         <item>Zambezi District</item>
     </string-array>
 
-
     <string-array name="Northern">
         <item>District</item>
         <item>Chilubi District</item>
@@ -170,7 +161,6 @@
         <item>Nsama District</item>
         <item>Senga District</item>
     </string-array>
-
 
     <string-array name="Southern">
         <item>District</item>
