@@ -7,7 +7,6 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
 import android.content.res.Resources;
 import android.location.Location;
 import android.net.Uri;
@@ -38,13 +37,11 @@ import android.widget.Spinner;
 import android.widget.Toast;
 
 import com.edurole.ibuy.DataSync;
-import com.edurole.ibuy.Models.Club;
 import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.ObjectBox;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
-import com.edurole.ibuy.NavListener;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.tasks.OnSuccessListener;
@@ -54,12 +51,8 @@ import java.io.IOException;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
-
-import io.objectbox.Box;
-import io.objectbox.BoxStore;
 
 
 public class RegisterFragment extends Fragment {
@@ -176,7 +169,7 @@ public class RegisterFragment extends Fragment {
 
 
         // clubs SPINNER
-        clubs = dataSync.getAllClubs();
+        clubs = dataSync.getClubs();
         adapter = new ArrayAdapter<>(context,  android.R.layout.simple_spinner_item, clubs);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         clubSpinner.setAdapter(adapter);
