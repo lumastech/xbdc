@@ -11,19 +11,15 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.ImageButton;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.edurole.ibuy.DataSync;
 import com.edurole.ibuy.Models.User;
-import com.edurole.ibuy.Models.User_;
 import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
@@ -31,10 +27,6 @@ import com.edurole.ibuy.ObjectBox;
 
 import java.util.ArrayList;
 import java.util.List;
-
-import io.objectbox.Box;
-import io.objectbox.BoxStore;
-import io.objectbox.query.Query;
 
 public class GrowersFragment extends Fragment {
 
@@ -83,7 +75,7 @@ public class GrowersFragment extends Fragment {
         addGrowertBtn = view.findViewById(R.id.add_contract_btn);
 
         dataSync = new DataSync(context);
-        updateGrowerList(dataSync.getLocalUsers());
+        updateGrowerList(dataSync.getGrowers(null));
         dataSync.syncGrowers();
 
         addGrowertBtn.setOnClickListener(new View.OnClickListener() {
@@ -109,7 +101,7 @@ public class GrowersFragment extends Fragment {
             public void afterTextChanged(Editable s) {
                 String filter = s.toString().trim();
                 if (!filter.isEmpty()){
-                    users = dataSync.growerFilter(filter);
+                    users = dataSync.getGrowers(filter);
                 }else {
                     users = new ArrayList<>();
                 }
