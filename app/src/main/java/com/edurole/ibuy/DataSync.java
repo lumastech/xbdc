@@ -1,18 +1,12 @@
 package com.edurole.ibuy;
 
-import static androidx.core.content.ContentProviderCompat.requireContext;
 import static androidx.core.content.ContextCompat.getSystemService;
 
-import android.app.Activity;
-import android.app.ProgressDialog;
 import android.content.Context;
-import android.content.DialogInterface;
 import android.net.ConnectivityManager;
 import android.util.Log;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AlertDialog;
 
 import com.edurole.ibuy.Models.ApiResponse;
 import com.edurole.ibuy.Models.Bank;
@@ -30,7 +24,6 @@ import com.edurole.ibuy.Models.User_;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 import io.objectbox.Box;
 import io.objectbox.BoxStore;
@@ -327,34 +320,26 @@ public class DataSync {
 
     }
 
-
-    public List<User> getAllUsers(){
+    public List<User> getGrowers(String filter) {
         List<User> list = new ArrayList<>();
-        list = userBox.getAll();
-        return list;
-    }
-    public List<User> getLocalUsers(){
-        List<User> list = new ArrayList<>();
-        Query<User> query = userBox.query(User_.sync_status.equal("Local")).build();
-        list = query.find();
-        query.close();
-        return list;
-    }
-
-    public List<User> growerFilter(String filter) {
-        List<User> list = new ArrayList<>();
+        Query<User> query = null;
         try {
-            String nrc = filter.replace("/", "-");
+            if (filter != null && !filter.isEmpty()) {
+                String nrc = filter.replace("/", "-");
 
-            Query<User> query = userBox.query(
-                    User_.nrc.equal(nrc)
-                            .or(User_.uid.equal(filter))
-                            .or(User_.Name.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
-                            .or(User_.FirstName.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
-                            .or(User_.Surname.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
-                            .or(User_.MiddleName.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
-                            .or(User_.Phone.contains(filter))
-            ).build();
+                query = userBox.query(
+                        User_.nrc.equal(nrc)
+                                .or(User_.uid.equal(filter))
+                                .or(User_.Name.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                                .or(User_.FirstName.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                                .or(User_.Surname.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                                .or(User_.MiddleName.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                                .or(User_.sync_status.equal(filter))
+                                .or(User_.Phone.contains(filter))
+                ).build();
+            }else {
+                query = userBox.query(User_.sync_status.equal("Local")).build();
+            }
             list = query.find();
             query.close();
         } catch (Exception e) {
@@ -392,7 +377,7 @@ public class DataSync {
         return list;
     }
 
-    public List<Contract> getAllContracts(String filter){
+    public List<Contract> getContracts(String filter){
         List<Contract> list = new ArrayList<>();
         Query<Contract> query = null;
         try {
@@ -451,7 +436,7 @@ public class DataSync {
         return list;
     }
 
-    public ArrayList<CharSequence> getAllClubs(){
+    public ArrayList<CharSequence> getClubs(){
         List<Club> list = new ArrayList<>();
         ArrayList<CharSequence> s = new ArrayList<>();
         list = clubBox.getAll();
@@ -680,6 +665,75 @@ public class DataSync {
         }
 
         return res;
+    }
+
+    // DB UTILITIES
+    public long countGrowers(String filter) {
+        long count = 0;
+        Query<User> query = null;
+        try {
+            if (filter != null && !filter.isEmpty()) {
+                query = userBox.query(User_.sync_status.equal(filter)).build();
+                count = query.count();
+                query.close();
+            }else {
+                count = userBox.count();
+            }
+        } catch (Exception e) {
+            Log.e("DB", "Error querying user", e);
+        }
+        return count;
+    }
+
+    public long countCrops(String filter) {
+        long count = 0;
+        Query<Crop> query = null;
+        try {
+            if (filter != null && !filter.isEmpty()) {
+                query = cropBox.query(Crop_.sync_status.equal(filter)).build();
+                count = query.count();
+                query.close();
+            }else {
+                count = cropBox.count();
+            }
+        } catch (Exception e) {
+            Log.e("DB", "Error querying Crop", e);
+        }
+        return count;
+    }
+
+    public long countContracts(String filter) {
+        long count = 0;
+        Query<Contract> query = null;
+        try {
+            if (filter != null && !filter.isEmpty()) {
+                query = contractBox.query(Contract_.sync_status.equal(filter)).build();
+                count = query.count();
+                query.close();
+            }else {
+                count = contractBox.count();
+            }
+        } catch (Exception e) {
+            Log.e("DB", "Error querying contract", e);
+        }
+        return count;
+    }
+
+    public long countBanks(String filter) {
+        long count = 0;
+        Query<Bank> query = null;
+        try {
+            if (filter != null && !filter.isEmpty()) {
+                query = bankBox.query(Bank_.sync_status.equal(filter)).build();
+                count = query.count();
+                query.close();
+            }else {
+                count = bankBox.count();
+            }
+        } catch (Exception e) {
+            Log.e("DB", "Error querying bank", e);
+        }
+        return count;
     }
 
 }
