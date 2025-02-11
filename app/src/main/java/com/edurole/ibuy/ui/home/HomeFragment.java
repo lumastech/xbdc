@@ -15,6 +15,7 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.bumptech.glide.Glide;
+import com.edurole.ibuy.DataSync;
 import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
@@ -28,6 +29,7 @@ public class HomeFragment extends Fragment {
     TextView growerSyncCount, cropSyncCount, contractSyncCount, bankSyncCount;
     Utility utility;
     Context context;
+    DataSync dataSync;
     private NavListener listener;
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
@@ -45,6 +47,7 @@ public class HomeFragment extends Fragment {
 
         context = getContext();
         utility = new Utility(context);
+        dataSync = new DataSync(context);
 
         addGrowersBtn = view.findViewById(R.id.add_grower);
         addCropsBtn = view.findViewById(R.id.add_crop);
@@ -74,13 +77,7 @@ public class HomeFragment extends Fragment {
         contractSyncCount = view.findViewById(R.id.contract_count_sync);
         bankSyncCount = view.findViewById(R.id.bank_count_sync);
 
-
-
-//        registerBtn = view.findViewById(R.id.register_farmer_bottom);
-//        updateBtn = view.findViewById(R.id.update_button);
-//        contractBtn = view.findViewById(R.id.contract_button);
-//        growersBtn = view.findViewById(R.id.growers_button);
-
+        setViews();
 
         TextView role = view.findViewById(R.id.user_role);
         TextView uname = view.findViewById(R.id.username);
@@ -181,5 +178,17 @@ public class HomeFragment extends Fragment {
             throw new RuntimeException(context.toString()
                     + " must implement OnFragmentInteractionListener");
         }
+    }
+
+    private void setViews(){
+        growerCount.setText(String.valueOf(dataSync.countGrowers("Local")));
+        cropCount.setText(String.valueOf(dataSync.countCrops("Local")));
+        contractCount.setText(String.valueOf(dataSync.countContracts("Local")));
+        bankCount.setText(String.valueOf(dataSync.countBanks("Local")));
+
+        growerSyncCount.setText(String.valueOf(dataSync.countGrowers("Synced")));
+        cropSyncCount.setText(String.valueOf(dataSync.countCrops("Synced")));
+        contractSyncCount.setText(String.valueOf(dataSync.countContracts("Synced")));
+        bankSyncCount.setText(String.valueOf(dataSync.countBanks("Synced")));
     }
 }
