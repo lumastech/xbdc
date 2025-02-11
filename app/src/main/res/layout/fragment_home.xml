@@ -281,6 +281,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Do more with iBuy App"
+                    android:paddingBottom="8dp"
                     android:textSize="14sp" />
 
                 <LinearLayout
