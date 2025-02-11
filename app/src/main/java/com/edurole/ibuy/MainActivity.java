@@ -52,7 +52,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         // Passing each menu ID as a set of Ids because each
         // menu should be considered as top level destinations.
         mAppBarConfiguration = new AppBarConfiguration.Builder(
-                R.id.nav_home, R.id.nav_register, R.id.nav_contract, R.id.nav_growers)
+                R.id.nav_home)
                 .setOpenableLayout(drawer)
                 .build();
         navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_main);
