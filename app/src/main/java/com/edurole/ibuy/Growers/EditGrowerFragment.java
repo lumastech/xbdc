@@ -19,15 +19,11 @@ import android.widget.EditText;
 import android.widget.Spinner;
 
 import com.edurole.ibuy.DataSync;
-import com.edurole.ibuy.Models.Club;
-import com.edurole.ibuy.Models.Grower;
 import com.edurole.ibuy.Models.User;
-import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
 
 import java.util.ArrayList;
-import java.util.List;
 
 
 public class EditGrowerFragment extends Fragment {
@@ -106,7 +102,7 @@ public class EditGrowerFragment extends Fragment {
         preFillInfo();
 
         // clubs SPINNER
-        clubs = dataSync.getAllClubs();
+        clubs = dataSync.getClubs();
         adapter = new ArrayAdapter<>(context,  android.R.layout.simple_spinner_item, clubs);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         clubField.setAdapter(adapter);
