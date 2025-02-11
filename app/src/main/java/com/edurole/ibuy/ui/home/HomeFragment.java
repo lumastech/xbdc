@@ -5,21 +5,29 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.bumptech.glide.Glide;
 import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
 import com.edurole.ibuy.databinding.FragmentHomeBinding;
 
 public class HomeFragment extends Fragment {
-    View updateBtn, registerBtn, contractBtn, growersBtn;
+    View growersBtn, cropsBtn, contractBtn, banksBtn;
+    View growersSyncBtn, cropsSyncBtn, contractSyncBtn, banksSyncBtn;
+    View addGrowersBtn, addCropsBtn, addContractBtn, addBanksBtn;
+    TextView growerCount, cropCount, contractCount, bankCount;
+    TextView growerSyncCount, cropSyncCount, contractSyncCount, bankSyncCount;
     Utility utility;
+    Context context;
     private NavListener listener;
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
@@ -34,15 +42,56 @@ public class HomeFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        registerBtn = view.findViewById(R.id.register_farmer_bottom);
-        updateBtn = view.findViewById(R.id.update_button);
-        contractBtn = view.findViewById(R.id.contract_button);
-        growersBtn = view.findViewById(R.id.growers_button);
-        TextView uname = view.findViewById(R.id.username);
-        utility = new Utility(getContext());
-        uname.setText(utility.readFile("username"));
 
-        registerBtn.setOnClickListener(new View.OnClickListener() {
+        context = getContext();
+        utility = new Utility(context);
+
+        addGrowersBtn = view.findViewById(R.id.add_grower);
+        addCropsBtn = view.findViewById(R.id.add_crop);
+        addContractBtn = view.findViewById(R.id.add_contract_btn);
+        addBanksBtn = view.findViewById(R.id.add_bank_btn);
+
+        growersBtn = view.findViewById(R.id.growers);
+        cropsBtn = view.findViewById(R.id.crops);
+        contractBtn = view.findViewById(R.id.contracts);
+        banksBtn = view.findViewById(R.id.banks);
+
+        growersSyncBtn = view.findViewById(R.id.growers_sync);
+        cropsSyncBtn = view.findViewById(R.id.crops_sync);
+        contractSyncBtn = view.findViewById(R.id.contracts_sync);
+        banksSyncBtn = view.findViewById(R.id.banks_sync);
+
+        /*
+         *  statistics tet views
+         */
+        growerCount = view.findViewById(R.id.grower_count);
+        cropCount = view.findViewById(R.id.crop_count);
+        contractCount = view.findViewById(R.id.contract_count);
+        bankCount = view.findViewById(R.id.bank_count);
+
+        growerSyncCount = view.findViewById(R.id.grower_count_sync);
+        cropSyncCount = view.findViewById(R.id.crop_count_sync);
+        contractSyncCount = view.findViewById(R.id.contract_count_sync);
+        bankSyncCount = view.findViewById(R.id.bank_count_sync);
+
+
+
+//        registerBtn = view.findViewById(R.id.register_farmer_bottom);
+//        updateBtn = view.findViewById(R.id.update_button);
+//        contractBtn = view.findViewById(R.id.contract_button);
+//        growersBtn = view.findViewById(R.id.growers_button);
+
+
+        TextView role = view.findViewById(R.id.user_role);
+        TextView uname = view.findViewById(R.id.username);
+        ImageView dpImage = view.findViewById(R.id.dp_image);
+
+        uname.setText(utility.readFile("username"));
+        String initial =  (utility.readFile("username") != null && !utility.readFile("username").isEmpty())? utility.readFile("username").replace(" ", "+") : "User Name".replace(" ", "+");
+        initial = initial.replace("++", "+");
+        Glide.with(context).load("https://ui-avatars.com/api/?name="+initial+"&background=random&length=2&rounded=true&font-size=0.33").into(dpImage);
+
+        addGrowersBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 if(listener != null){
@@ -51,7 +100,48 @@ public class HomeFragment extends Fragment {
             }
         });
 
-        updateBtn.setOnClickListener(new View.OnClickListener() {
+        addCropsBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if(listener != null){
+                    listener.onButtonClicked(R.id.nav_crop_update);
+                }
+            }
+        });
+
+        addContractBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if(listener != null){
+                    listener.onButtonClicked(R.id.nav_add_contract);
+                }
+            }
+        });
+
+        addBanksBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if(listener != null){
+//                    listener.onButtonClicked(R.id.nav_add_contract);
+                    Toast.makeText(getContext(), "Choose grower from growers list then add bank details", Toast.LENGTH_LONG).show();
+                }
+            }
+        });
+
+        /*
+        local data btn
+         */
+
+        growersBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if(listener != null){
+                    listener.onButtonClicked(R.id.nav_growers);
+                }
+            }
+        });
+
+        cropsBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 if(listener != null){
@@ -69,14 +159,16 @@ public class HomeFragment extends Fragment {
             }
         });
 
-        growersBtn.setOnClickListener(new View.OnClickListener() {
+        banksBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 if(listener != null){
-                    listener.onButtonClicked(R.id.nav_growers);
+                    Toast.makeText(getContext(), "Choose grower from growers list then add bank details", Toast.LENGTH_LONG).show();
+//                    listener.onButtonClicked(R.id.nav_bank_edit);
                 }
             }
         });
+
 
     }
 
