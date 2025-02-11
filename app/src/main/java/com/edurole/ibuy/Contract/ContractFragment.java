@@ -14,11 +14,9 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.ImageButton;
 import android.widget.TextView;
 
 import com.edurole.ibuy.DataSync;
-import com.edurole.ibuy.Growers.UserAdapter;
 import com.edurole.ibuy.Models.Contract;
 import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.ObjectBox;
@@ -26,9 +24,6 @@ import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
 
 import java.util.List;
-
-import io.objectbox.Box;
-import io.objectbox.BoxStore;
 
 public class ContractFragment extends Fragment {
     List<Contract> list;
@@ -92,7 +87,7 @@ public class ContractFragment extends Fragment {
     }
 
     public void getContracts(){
-        list = dataSync.getAllContracts(null);
+        list = dataSync.getContracts(null);
 
         if (!list.isEmpty()){
             noData.setVisibility(View.GONE);
