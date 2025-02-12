@@ -513,6 +513,12 @@ public class DataSync {
                     if (response.isSuccessful()){
                         if (response.body() != null && response.body().getGrowers() !=null && !response.body().getGrowers().isEmpty()) {
                             userBox.removeAll(); // remove all growers local data so that we don't have duplicates
+                            try {
+                                Query<User> query = userBox.query(User_.sync_status.equal("Synced")).build();
+                                query.remove();
+                                query.close();
+                            } catch (Exception ignored){}
+
                             for (Grower grower: response.body().getGrowers()){
                                 User user = new User(grower);
                                 user.sync_status = "Synced";
@@ -522,7 +528,12 @@ public class DataSync {
 
                         // update local crops
                         if (response.body() != null && response.body().getCrops() !=null && !response.body().getCrops().isEmpty()){
-                            cropBox.removeAll(); // remove all Crop local data so that we don't have duplicates
+                            // cropBox.removeAll(); // remove all Crop local data so that we don't have duplicates
+                            try {
+                                Query<User> query = userBox.query(User_.sync_status.equal("Synced")).build();
+                                query.remove();
+                                query.close();
+                            } catch (Exception ignored){}
                             for (Crop crop: response.body().getCrops()){
                                 crop.sync_status = "Synced";
                                 putData(crop);
@@ -531,7 +542,13 @@ public class DataSync {
 
                         //update local Contracts
                         if (response.body() != null && response.body().getContracts() !=null && !response.body().getContracts().isEmpty()){
-                            contractBox.removeAll(); // remove all Contracts local data so that we don't have duplicates
+                            // contractBox.removeAll(); // remove all Contracts local data so that we don't have duplicates
+                            try {
+                                Query<User> query = userBox.query(User_.sync_status.equal("Synced")).build();
+                                query.remove();
+                                query.close();
+                            } catch (Exception ignored){}
+
                             for (Contract contract: response.body().getContracts()){
                                 contract.sync_status = "Synced";
                                 putData(contract);
@@ -540,7 +557,13 @@ public class DataSync {
 
                         //update local banks
                         if (response.body() != null && response.body().getBanks() !=null && !response.body().getBanks().isEmpty()){
-                            bankBox.removeAll(); // remove all Banks local data so that we don't have duplicates
+                            // bankBox.removeAll(); // remove all Banks local data so that we don't have duplicates
+                            try {
+                                Query<Bank> query = bankBox.query(Bank_.sync_status.equal("Synced")).build();
+                                query.remove();
+                                query.close();
+                            } catch (Exception ignored){}
+
                             for (Bank bank: response.body().getBanks()){
                                 bank.sync_status = "Synced";
                                 putData(bank);
@@ -549,7 +572,13 @@ public class DataSync {
 
                         //update local inputs
                         if (response.body() != null && response.body().getInputs() !=null && !response.body().getInputs().isEmpty()){
-                            inputBox.removeAll(); // remove all Banks local data so that we don't have duplicates
+                            // inputBox.removeAll(); // remove all Banks local data so that we don't have duplicates
+                            try {
+                                Query<Input> query = inputBox.query(Input_.sync_status.equal("Synced")).build();
+                                query.remove();
+                                query.close();
+                            } catch (Exception ignored){}
+
                             for (Input input: response.body().getInputs()){
                                 input.sync_status = "Synced";
                                 putData(input);
