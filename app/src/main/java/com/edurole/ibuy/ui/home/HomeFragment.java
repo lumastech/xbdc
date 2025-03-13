@@ -22,10 +22,10 @@ import com.edurole.ibuy.Utility;
 import com.edurole.ibuy.databinding.FragmentHomeBinding;
 
 public class HomeFragment extends Fragment {
-    View growersBtn, cropsBtn, contractBtn, banksBtn;
+    View growersBtn, cropsBtn, contractBtn, banksBtn, bookingsBtn, barcodeScannerBtn;
     View growersSyncBtn, cropsSyncBtn, contractSyncBtn, banksSyncBtn;
-    View addGrowersBtn, addCropsBtn, addContractBtn, addBanksBtn;
-    TextView growerCount, cropCount, contractCount, bankCount;
+    View addGrowersBtn, addCropsBtn, addContractBtn, addBanksBtn, addBookingBtn;
+    TextView growerCount, cropCount, contractCount, bankCount, bookingCount;
     TextView growerSyncCount, cropSyncCount, contractSyncCount, bankSyncCount;
     Utility utility;
     Context context;
@@ -53,11 +53,14 @@ public class HomeFragment extends Fragment {
         addCropsBtn = view.findViewById(R.id.add_crop);
         addContractBtn = view.findViewById(R.id.add_contract_btn);
         addBanksBtn = view.findViewById(R.id.add_bank_btn);
+        addBookingBtn = view.findViewById(R.id.add_booking_icon);
 
         growersBtn = view.findViewById(R.id.growers);
         cropsBtn = view.findViewById(R.id.crops);
         contractBtn = view.findViewById(R.id.contracts);
         banksBtn = view.findViewById(R.id.banks);
+        bookingsBtn = view.findViewById(R.id.bookings_icon);
+        barcodeScannerBtn = view.findViewById(R.id.barcode_scanner_btn);
 
         growersSyncBtn = view.findViewById(R.id.growers_sync);
         cropsSyncBtn = view.findViewById(R.id.crops_sync);
@@ -76,6 +79,7 @@ public class HomeFragment extends Fragment {
         cropSyncCount = view.findViewById(R.id.crop_count_sync);
         contractSyncCount = view.findViewById(R.id.contract_count_sync);
         bankSyncCount = view.findViewById(R.id.bank_count_sync);
+        bookingCount = view.findViewById(R.id.floor_booking_count);
 
         setViews();
 
@@ -166,7 +170,32 @@ public class HomeFragment extends Fragment {
             }
         });
 
+        bookingsBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if(listener != null){
+                    listener.onButtonClicked(R.id.nav_bookings);
+                }
+            }
+        });
 
+        barcodeScannerBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if(listener != null){
+                    listener.onButtonClicked(R.id.nav_barcode_scanner);
+                }
+            }
+        });
+
+        addBookingBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if(listener != null){
+                    listener.onButtonClicked(R.id.nav_add_booking);
+                }
+            }
+        });
     }
 
     @Override
