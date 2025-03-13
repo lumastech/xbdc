@@ -4,6 +4,7 @@ import com.edurole.ibuy.Models.ApiResponse;
 import com.edurole.ibuy.Models.Bank;
 import com.edurole.ibuy.Models.Contract;
 import com.edurole.ibuy.Models.Crop;
+import com.edurole.ibuy.Models.FloorBooking;
 import com.edurole.ibuy.Models.Input;
 import com.edurole.ibuy.Models.RegisterRequest;
 import com.edurole.ibuy.Models.RegisterResponse;
@@ -67,6 +68,10 @@ public interface ApiInterface {
     @Headers({"Content-Type: application/json", "accept: application/json"})
     @POST("mobileapi/postinput")
     Call<ApiResponse> postInput(@Body Input data, @Header("Authorization") String token);
+
+    @Headers({"Content-Type: application/json", "accept: application/json"})
+    @POST("mobileapi/postbooking")
+    Call<ApiResponse> postBooking(@Body FloorBooking data, @Header("Authorization") String token);
 
     // GET PROFILE -- use search route instead
     @Headers({"Content-Type: application/json", "accept: application/json"})
