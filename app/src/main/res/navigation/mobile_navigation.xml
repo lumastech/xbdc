@@ -91,5 +91,36 @@
         android:label="Input Allocation"
         tools:layout="@layout/fragment_input_view" />
 
+<fragment
+        android:id="@+id/nav_bookings"
+        android:name="com.edurole.ibuy.Booking.BookingsFragment"
+        android:label="Floor Booking"
+        tools:layout="@layout/fragment_bookings" />
+
+<fragment
+        android:id="@+id/nav_booking_details"
+        android:name="com.edurole.ibuy.Booking.BookingDetailsFragment"
+        android:label="Booking Details"
+        tools:layout="@layout/fragment_booking_details" />
+
+<fragment
+        android:id="@+id/nav_add_booking"
+        android:name="com.edurole.ibuy.Booking.AddBookingFragment"
+        android:label="Floor Booking"
+        tools:layout="@layout/fragment_add_booking" />
+
+<fragment
+    android:id="@+id/nav_barcode_scanner"
+    android:name="com.edurole.ibuy.Bales.ScannerFragment"
+    android:label="Scanner"
+    tools:layout="@layout/fragment_scanner" />
+
+
+<fragment
+    android:id="@+id/nav_bale_weight"
+    android:name="com.edurole.ibuy.Bales.BaleWeightFragment"
+    android:label="Bale Weight"
+    tools:layout="@layout/fragment_bale_weight" />
+
 
 </navigation>
