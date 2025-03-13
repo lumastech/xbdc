@@ -2,10 +2,12 @@ package com.edurole.ibuy;
 
 
 import android.app.AlertDialog;
+import android.app.DatePickerDialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.SharedPreferences;
 import android.view.View;
+import android.widget.EditText;
 
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
@@ -13,11 +15,13 @@ import androidx.navigation.Navigation;
 import com.edurole.ibuy.Models.Bank;
 import com.edurole.ibuy.Models.Contract;
 import com.edurole.ibuy.Models.Crop;
+import com.edurole.ibuy.Models.FloorBooking;
 import com.edurole.ibuy.Models.Input;
 import com.edurole.ibuy.Models.User;
 
 import org.json.JSONObject;
 
+import java.util.Calendar;
 import java.util.Objects;
 
 public class Utility {
@@ -28,6 +32,8 @@ public class Utility {
     public static Contract selectedContract = null;
     public static Bank selectedBank = null;
     public static Input selectedInput = null;
+    public static FloorBooking selectedBooking = null;
+    public static String BALE_SCAN = null;
 
     public Utility(Context context) {
         this.context = context;
@@ -113,6 +119,26 @@ public class Utility {
             logout();
         }
         return str;
+    }
+
+    public void showDatePickerDialog(EditText etSaleDate) {
+        // Get current date
+        Calendar calendar = Calendar.getInstance();
+        int year = calendar.get(Calendar.YEAR);
+        int month = calendar.get(Calendar.MONTH);
+        int day = calendar.get(Calendar.DAY_OF_MONTH);
+
+        // Create and show DatePickerDialog
+        DatePickerDialog datePickerDialog = new DatePickerDialog(
+                context,
+                (view, selectedYear, selectedMonth, selectedDay) -> {
+                    // Format the selected date as YYYY-MM-DD
+                    String formattedDate = String.format("%04d-%02d-%02d", selectedYear, selectedMonth + 1, selectedDay);
+                    etSaleDate.setText(formattedDate); // Set the selected date to the EditText
+                },
+                year, month, day
+        );
+        datePickerDialog.show();
     }
 
 }
