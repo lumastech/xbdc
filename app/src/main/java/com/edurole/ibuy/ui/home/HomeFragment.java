@@ -60,7 +60,7 @@ public class HomeFragment extends Fragment {
         contractBtn = view.findViewById(R.id.contracts);
         banksBtn = view.findViewById(R.id.banks);
         bookingsBtn = view.findViewById(R.id.bookings_icon);
-        barcodeScannerBtn = view.findViewById(R.id.barcode_scanner_btn);
+        barcodeScannerBtn = view.findViewById(R.id.bale_scanner_btn);
 
         growersSyncBtn = view.findViewById(R.id.growers_sync);
         cropsSyncBtn = view.findViewById(R.id.crops_sync);
@@ -183,7 +183,7 @@ public class HomeFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 if(listener != null){
-                    listener.onButtonClicked(R.id.nav_barcode_scanner);
+                    listener.onButtonClicked(R.id.nav_bale_scanner);
                 }
             }
         });
