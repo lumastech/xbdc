@@ -12,10 +12,14 @@ public class ApiResponse {
     Crop crop;
     Contract contract;
     Input input;
+    FloorBooking floorBooking;
+    Bale bale;
     ArrayList<Grower> growers;
     ArrayList<Crop> crops;
     ArrayList<Contract> contracts;
     ArrayList<Input> inputs;
+    ArrayList<FloorBooking> bookings;
+    ArrayList<Bale> bales;
 
     Array errors;
     ArrayList<Club> clubs;
@@ -160,4 +164,19 @@ public class ApiResponse {
         this.errors = errors;
     }
 
+    public FloorBooking getFloorBooking() {
+        return floorBooking;
+    }
+
+    public ArrayList<FloorBooking> getBookings() {
+        return bookings;
+    }
+
+    public Bale getBale() {
+        return bale;
+    }
+
+    public ArrayList<Bale> getBales() {
+        return bales;
+    }
 }
