@@ -34,9 +34,11 @@ public class FloorBookingAdapter extends RecyclerView.Adapter<FloorBookingViewHo
     public void onBindViewHolder(@NonNull FloorBookingViewHolder holder, int position) {
         FloorBooking floorBooking = floorBookingList.get(position);
 
+        String sdate = floorBooking.getSaleDate() == null? "Not Allocated" : floorBooking.getSaleDate();
+
         holder.tvGrowerID.setText("Grower ID: " + floorBooking.getGrowerID());
         holder.tvBales.setText("Bales: " + floorBooking.getBales());
-        holder.tvSaleDate.setText("Sale Date: " + floorBooking.getSaleDate());
+        holder.tvSaleDate.setText("Sale Date: " + sdate);
         holder.tvSalesFloor.setText("Sales Floor: " + floorBooking.getSalesFloor());
         holder.cardView.setOnClickListener(new View.OnClickListener() {
             @Override
