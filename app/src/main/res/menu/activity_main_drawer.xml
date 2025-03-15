@@ -25,5 +25,9 @@
             android:id="@+id/nav_register"
             android:icon="@drawable/baseline_app_registration_24"
             android:title="Grower Register" />
+        <item
+            android:id="@+id/nav_about"
+            android:icon="@drawable/baseline_app_registration_24"
+            android:title="About" />
     </group>
 </menu>
