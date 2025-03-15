@@ -1,10 +1,16 @@
 package com.edurole.ibuy.Booking;
 
+import static androidx.core.content.ContextCompat.getSystemService;
+
+import android.app.ProgressDialog;
 import android.content.Context;
+import android.content.DialogInterface;
+import android.net.ConnectivityManager;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -12,7 +18,10 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
+import com.edurole.ibuy.Api;
+import com.edurole.ibuy.Models.ApiResponse;
 import com.edurole.ibuy.Models.FloorBooking;
 import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.R;
@@ -20,6 +29,11 @@ import com.edurole.ibuy.Utility;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 
 public class BookingsFragment extends Fragment {
@@ -60,23 +74,72 @@ public class BookingsFragment extends Fragment {
         // Initialize RecyclerView
         recyclerView = view.findViewById(R.id.recyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(context));
+        getBookings();
+
+    }
 
 
-        floorBookingList = new ArrayList<>();
-        floorBookingList.add(new FloorBooking("Test user", "", "100", "2023-10-01", "Floor 1", "NRC12345", "Pending"));
-        floorBookingList.add(new FloorBooking("Test user", "", "150", "2023-10-02", "Floor 2", "NRC67890", "Pending"));
-
-        // Set up adapter
-        floorBookingAdapter = new FloorBookingAdapter(floorBookingList, new SelectBookingFloor() {
+    private void getBookings(){
+        AlertDialog.Builder builder = new AlertDialog.Builder(context);
+        builder.setPositiveButton(R.string.ok, new DialogInterface.OnClickListener() {
             @Override
-            public void onClicked(FloorBooking item) {
-                Utility.selectedBooking = item;
-                if (navListener != null){
-                    navListener.onButtonClicked(R.id.nav_add_booking);
-                }
+            public void onClick(DialogInterface dialog, int which) {
+                //
             }
         });
-        recyclerView.setAdapter(floorBookingAdapter);
+        AlertDialog alertDialog;
+
+        alertDialog = builder.create();
+        ProgressDialog dialog = ProgressDialog.show(context, "",
+                "Please wait...", true);
+        ConnectivityManager cm = (ConnectivityManager) getSystemService(context, ConnectivityManager.class);
+        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()){
+            Call<ApiResponse> registerResponseCall = Api.apiCall().getBookings(utility.token());
+            registerResponseCall.enqueue(new Callback<ApiResponse>() {
+                @Override
+                public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
+
+                    if (response.isSuccessful()){
+                        assert response.body() != null;
+                        if (response.body().isSuccess()){
+                            floorBookingList = response.body().getBookings();
+                            // Set up adapter
+                            floorBookingAdapter = new FloorBookingAdapter(floorBookingList, new SelectBookingFloor() {
+                                @Override
+                                public void onClicked(FloorBooking item) {
+                                    Utility.selectedBooking = item;
+                                    if (navListener != null){
+                                        navListener.onButtonClicked(R.id.nav_add_booking);
+                                    }
+                                }
+                            });
+                            recyclerView.setAdapter(floorBookingAdapter);
+                        }else{
+                            utility.generalDialog("We received an expected response! Please try again");
+                        }
+                        dialog.dismiss();
+                    }else {
+                        dialog.dismiss();
+                        utility.generalDialog("We received an expected response! Please try again");
+                    }
+                }
+
+                @Override
+                public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {
+                    String message = "Error : "+t.getLocalizedMessage();
+                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")){
+                        message = "We are having trouble connecting to the internet! Please make sure you have a working Internet connection.";
+                    }
+                    utility.generalDialog(message);
+                    dialog.dismiss();
+                    builder.setMessage(message);
+                    alertDialog.show();
+                }
+            });
+        }else{
+            dialog.dismiss();
+            utility.generalDialog("There is no Internet connection!");
+        }
     }
 
     @Override
