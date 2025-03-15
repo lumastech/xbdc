@@ -127,7 +127,7 @@ public class ScannerFragment extends Fragment {
                                         requireActivity().runOnUiThread(() -> tvResult.setText("Scanned: " + rawValue));
                                         Utility.BALE_SCAN = rawValue;
                                         if(listener != null){
-                                            listener.onButtonClicked(R.id.nav_bale_weight);
+                                            listener.onButtonClicked(R.id.nav_bale_scanner);
                                         }
                                     }
                                 }
