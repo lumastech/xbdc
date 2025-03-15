@@ -117,10 +117,16 @@
 
 
 <fragment
-    android:id="@+id/nav_bale_weight"
-    android:name="com.edurole.ibuy.Bales.BaleWeightFragment"
-    android:label="Bale Weight"
-    tools:layout="@layout/fragment_bale_weight" />
+    android:id="@+id/nav_bale_scanner"
+    android:name="com.edurole.ibuy.Bales.BaleCheckFragment"
+    android:label="Bale Check"
+    tools:layout="@layout/fragment_bale_check" />
+
+<fragment
+    android:id="@+id/nav_about"
+    android:name="com.edurole.ibuy.AboutFragment"
+    android:label="About"
+    tools:layout="@layout/fragment_about" />
 
 
 </navigation>
