@@ -34,6 +34,7 @@ public class Utility {
     public static Input selectedInput = null;
     public static FloorBooking selectedBooking = null;
     public static String BALE_SCAN = null;
+    public static String BALE_SCAN_TYPE = null;
 
     public Utility(Context context) {
         this.context = context;
