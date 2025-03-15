@@ -19,7 +19,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="NRC"
+                android:text="NRC/ID"
                 android:textSize="16sp"
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="4dp"/>
@@ -28,7 +28,7 @@
                 android:id="@+id/etNrc"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Enter NRC"
+                android:hint="Enter NRC or ID"
                 android:inputType="text"
                 android:background="@drawable/bg_outline"
                 android:padding="8dp"/>
