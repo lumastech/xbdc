@@ -22,17 +22,19 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
+import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.Toast;
 
 import com.edurole.ibuy.Api;
+import com.edurole.ibuy.DataSync;
 import com.edurole.ibuy.Models.ApiResponse;
 import com.edurole.ibuy.Models.Bale;
-import com.edurole.ibuy.Models.FloorBooking;
 import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
+import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -44,18 +46,22 @@ import retrofit2.Response;
 
 
 public class BaleCheckFragment extends Fragment {
-    private EditText baleMoisture, baleNtrm;
-    Spinner baleClass;
+    private EditText baleMoisture;
+    Spinner baleComment, baleNtrm;
+    MaterialAutoCompleteTextView baleClass;
     CheckBox baleStatus;
     private EditText baleID;
     private Button saveBtn, moistureBtn, classBtn, ntrmBtn;
     NavListener listener;
 
-    View moistureCont, classCont, ntrmCont, mainCont;
+    View moistureCont, classCont, ntrmCont, mainCont, commentCont;
     ArrayAdapter<String> listAdapter;
-    ArrayList<String> baleStatusList, classList;
+    ArrayList<String> baleStatusList; // = new ArrayList<>(Arrays.asList("c100", "c200", "c300"));
+    ArrayList<String> gradesList; // = new ArrayList<>(Arrays.asList("c100", "c200", "c300"));
+    ArrayList<String> baleCommentList = new ArrayList<>(Arrays.asList("Comment1", "Comment2", "Comment3"));
     Bale bale;
     Utility utility;
+    DataSync dataSync;
     Context context;
     String scanType;
 
@@ -84,14 +90,18 @@ public class BaleCheckFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         context = getContext();
         utility = new Utility(context);
+        dataSync = new DataSync(context);
         scanType = Utility.BALE_SCAN_TYPE;
         Utility.BALE_SCAN_TYPE = null;
         bale = new Bale();
 
+        gradesList = dataSync.getGrades();
+
         baleMoisture = view.findViewById(R.id.etBaleMoisture);
         baleStatus = view.findViewById(R.id.etBaleStatus);
-        baleNtrm = view.findViewById(R.id.etBaleNTRM);
+//        baleNtrm = view.findViewById(R.id.etBaleNTRM);
         baleID = view.findViewById(R.id.etBale);
+        baleComment = view.findViewById(R.id.etComment);
 
         saveBtn = view.findViewById(R.id.confirm_btn);
         classBtn = view.findViewById(R.id.btClass);
@@ -102,29 +112,53 @@ public class BaleCheckFragment extends Fragment {
         moistureCont = view.findViewById(R.id.moisture_cont);
         ntrmCont = view.findViewById(R.id.ntrm_cont);
         classCont = view.findViewById(R.id.class_cont);
+        commentCont = view.findViewById(R.id.comment_cont);
 
         mainCont.setVisibility(View.GONE);
         moistureCont.setVisibility(View.GONE);
         ntrmCont.setVisibility(View.GONE);
         classCont.setVisibility(View.GONE);
+        commentCont.setVisibility(View.GONE);
 
         baleID.setText(Utility.BALE_SCAN);
 
-        baleStatusList = new ArrayList<>(Arrays.asList("Class001", "Class002", "Class003"));
         baleClass = view.findViewById(R.id.etClass);
-        listAdapter = new ArrayAdapter<String>(requireContext(), android.R.layout.simple_spinner_item, baleStatusList);
+
+
+        listAdapter = new ArrayAdapter<String>(requireContext(), R.layout.dropdown_item, gradesList);
         listAdapter.setDropDownViewResource(android.R.layout.simple_dropdown_item_1line);
         baleClass.setAdapter(listAdapter);
+        baleClass.setOnClickListener(v -> baleClass.showDropDown());
 
-        baleClass.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+        baleClass.setOnItemClickListener((parent, iView, position, id) -> {
+            String selectedItem = (String) parent.getItemAtPosition(position);
+            bale.setBaleClass(selectedItem);
+        });
+
+        listAdapter = new ArrayAdapter<String>(requireContext(), R.layout.dropdown_item, baleCommentList);
+        listAdapter.setDropDownViewResource(android.R.layout.simple_dropdown_item_1line);
+        baleComment.setAdapter(listAdapter);
+
+        baleComment.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int pos, long id) {
-                bale.setBaleClass(baleStatusList.get(pos));
+                bale.setComment(baleCommentList.get(pos));
             }
 
             @Override
             public void onNothingSelected(AdapterView<?> adapterView) {
 
+            }
+        });
+
+        baleStatus.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                if (baleStatus.isChecked()){
+                    commentCont.setVisibility(View.VISIBLE);
+                }else {
+                    commentCont.setVisibility(View.GONE);
+                }
             }
         });
 
@@ -148,13 +182,19 @@ public class BaleCheckFragment extends Fragment {
             public void onClick(View v) {
                 if (baleStatus.isChecked()){
                     bale.setBaleStatus("Rejected");
+                    if (scanType == "ntrm"){
+                        bale.setNtrm("Rejected");
+                    }
                 }else {
                     bale.setBaleStatus(null);
+                    if (scanType == "ntrm"){
+                        bale.setNtrm("Accepted");
+                    }
                 }
 
-                if (!baleNtrm.getText().toString().trim().isEmpty()){
-                    bale.setNtrm(Float.parseFloat(baleNtrm.getText().toString().trim()));
-                }
+//                if (!baleNtrm.getText().toString().trim().isEmpty()){
+//                    bale.setNtrm(Float.parseFloat(baleNtrm.getText().toString().trim()));
+//                }
 
                 if (!baleMoisture.getText().toString().trim().isEmpty()){
                     bale.setMoisture(Float.parseFloat(baleMoisture.getText().toString().trim()));
@@ -173,18 +213,21 @@ public class BaleCheckFragment extends Fragment {
         classBtn.setOnClickListener(v -> {
             Utility.BALE_SCAN_TYPE = "classify";
             if(listener != null){
+                popBack();
                 listener.onButtonClicked(R.id.nav_barcode_scanner);
             }
         });
         ntrmBtn.setOnClickListener(v -> {
             Utility.BALE_SCAN_TYPE = "ntrm";
             if(listener != null){
+                popBack();
                 listener.onButtonClicked(R.id.nav_barcode_scanner);
             }
         });
         moistureBtn.setOnClickListener(v -> {
             Utility.BALE_SCAN_TYPE = "moisture";
             if(listener != null){
+                popBack();
                 listener.onButtonClicked(R.id.nav_barcode_scanner);
             }
         });
@@ -215,7 +258,6 @@ public class BaleCheckFragment extends Fragment {
                     if (response.isSuccessful()){
                         assert response.body() != null;
                         if (response.body().isSuccess()){
-                            popBack(R.id.nav_add_booking);
                             if (response.body().getMessage() != null){
                                 Toast.makeText(context, response.body().getMessage(), Toast.LENGTH_SHORT).show();
                             } else {
@@ -223,6 +265,7 @@ public class BaleCheckFragment extends Fragment {
                             }
                             Utility.BALE_SCAN_TYPE = scanType;
                             if(listener != null){
+                                popBack();
                                 listener.onButtonClicked(R.id.nav_barcode_scanner);
                             }
                         }else{
@@ -257,9 +300,9 @@ public class BaleCheckFragment extends Fragment {
         }
     }
 
-    private void popBack(int id) {
+    private void popBack() {
         NavController navController = Navigation.findNavController(requireView());
-        navController.popBackStack(id, true);
+        navController.popBackStack(R.id.nav_bale_scanner, true);
     }
 
     @Override
