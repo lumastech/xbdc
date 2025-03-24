@@ -22,7 +22,7 @@ public class Bale {
     private String currency;
     private String comment;
     private float moisture;
-    private float ntrm;
+    private String ntrm;
 
     public int getId() {
         return id;
@@ -192,11 +192,11 @@ public class Bale {
         this.moisture = moisture;
     }
 
-    public float getNtrm() {
+    public String getNtrm() {
         return ntrm;
     }
 
-    public void setNtrm(float ntrm) {
+    public void setNtrm(String ntrm) {
         this.ntrm = ntrm;
     }
 }
