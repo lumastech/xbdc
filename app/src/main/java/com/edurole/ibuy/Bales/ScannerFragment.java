@@ -23,6 +23,8 @@ import androidx.camera.view.PreviewView;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.NavController;
+import androidx.navigation.Navigation;
 
 import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.Utility;
@@ -45,6 +47,7 @@ public class ScannerFragment extends Fragment {
     private static final int CAMERA_PERMISSION_REQUEST_CODE = 100;
     private PreviewView previewView;
     private TextView tvResult;
+    private String scanResult;
     private ExecutorService cameraExecutor;
 
     NavListener listener;
@@ -84,6 +87,10 @@ public class ScannerFragment extends Fragment {
         if (requestCode == CAMERA_PERMISSION_REQUEST_CODE) {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 startCamera();
+
+//                if(listener != null){
+//                    listener.onButtonClicked(R.id.nav_bale_scanner);
+//                }
             } else {
                 Toast.makeText(requireContext(), "Camera permission is required to scan barcodes", Toast.LENGTH_SHORT).show();
             }
@@ -124,11 +131,11 @@ public class ScannerFragment extends Fragment {
                                     String rawValue = barcode.getRawValue();
                                     if (rawValue != null) {
                                         // Update the UI with the scanned barcode
-                                        requireActivity().runOnUiThread(() -> tvResult.setText("Scanned: " + rawValue));
-                                        Utility.BALE_SCAN = rawValue;
-                                        if(listener != null){
-                                            listener.onButtonClicked(R.id.nav_bale_scanner);
-                                        }
+                                        requireActivity().runOnUiThread(() -> {
+                                            tvResult.setText("Scanned: " + rawValue);
+                                            cameraExecutor.shutdown();
+                                            popBack(R.id.nav_barcode_scanner, rawValue);
+                                        });
                                     }
                                 }
                             })
@@ -166,5 +173,15 @@ public class ScannerFragment extends Fragment {
             throw new RuntimeException(context.toString()
                     + " must implement OnFragmentInteractionListener");
         }
+    }
+
+    private void popBack(int id, String rawValue) {
+        NavController navController = Navigation.findNavController(requireView());
+        navController.popBackStack(id, true);
+        if(listener != null){
+            Utility.BALE_SCAN = rawValue;
+            listener.onButtonClicked(R.id.nav_bale_scanner);
+        }
+
     }
 }

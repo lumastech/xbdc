@@ -451,9 +451,53 @@
         }
       ],
       "relations": []
+    },
+    {
+      "id": "7:1032196444736232552",
+      "lastPropertyId": "7:7919498944071269126",
+      "name": "Grade",
+      "properties": [
+        {
+          "id": "1:59658342320216260",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:1996012228298609958",
+          "name": "Code",
+          "type": 9
+        },
+        {
+          "id": "3:437076842106287734",
+          "name": "International",
+          "type": 9
+        },
+        {
+          "id": "4:4558525452595815204",
+          "name": "BuyerID",
+          "type": 9
+        },
+        {
+          "id": "5:6324112954997381448",
+          "name": "Price",
+          "type": 7
+        },
+        {
+          "id": "6:594056889859518691",
+          "name": "Date",
+          "type": 9
+        },
+        {
+          "id": "7:7919498944071269126",
+          "name": "Valid",
+          "type": 5
+        }
+      ],
+      "relations": []
     }
   ],
-  "lastEntityId": "6:7343982599025868873",
+  "lastEntityId": "7:1032196444736232552",
   "lastIndexId": "0:0",
   "lastRelationId": "0:0",
   "lastSequenceId": "0:0",
