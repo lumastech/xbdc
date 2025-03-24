@@ -14,6 +14,7 @@ public class ApiResponse {
     Input input;
     FloorBooking floorBooking;
     Bale bale;
+    Grade grade;
     ArrayList<Grower> growers;
     ArrayList<Crop> crops;
     ArrayList<Contract> contracts;
@@ -24,6 +25,7 @@ public class ApiResponse {
     Array errors;
     ArrayList<Club> clubs;
     ArrayList<Bank> banks;
+    ArrayList<Grade> grades;
 
 
     public Bank getBank() {
@@ -178,5 +180,13 @@ public class ApiResponse {
 
     public ArrayList<Bale> getBales() {
         return bales;
+    }
+
+    public Grade getGrade() {
+        return grade;
+    }
+
+    public ArrayList<Grade> getGrades() {
+        return grades;
     }
 }
