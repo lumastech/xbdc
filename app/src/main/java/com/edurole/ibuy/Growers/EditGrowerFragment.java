@@ -120,6 +120,22 @@ public class EditGrowerFragment extends Fragment {
 
             }
         });
+
+        dobField.setOnFocusChangeListener(new View.OnFocusChangeListener() {
+            @Override
+            public void onFocusChange(View v, boolean hasFocus) {
+                if (hasFocus){
+                    utility.showDatePickerDialog(dobField);
+                }
+            }
+        });
+
+        dobField.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                utility.showDatePickerDialog(dobField);
+            }
+        });
     }
 
     private void popBack(int id) {
@@ -151,7 +167,9 @@ public class EditGrowerFragment extends Fragment {
 //            uidField.setText(user.getUid());
             nrcField.setText(user.getNrc());
             dobField.setText(user.getDob());
-            clubField.setSelection(clubs.indexOf(user.getClub()));
+            if (clubs != null) {
+                clubField.setSelection(clubs.indexOf(user.getClub()));
+            }
         }
     }
 
