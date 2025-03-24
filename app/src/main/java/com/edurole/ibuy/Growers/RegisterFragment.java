@@ -167,6 +167,22 @@ public class RegisterFragment extends Fragment {
         provinceSpinner.setAdapter(adapter);
         getCoordinates();
 
+        dobEdit.setOnFocusChangeListener(new View.OnFocusChangeListener() {
+            @Override
+            public void onFocusChange(View v, boolean hasFocus) {
+                if (hasFocus){
+                    utility.showDatePickerDialog(dobEdit);
+                }
+            }
+        });
+
+        dobEdit.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                utility.showDatePickerDialog(dobEdit);
+            }
+        });
+
 
         // clubs SPINNER
         clubs = dataSync.getClubs();
