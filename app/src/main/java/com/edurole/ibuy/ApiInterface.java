@@ -93,6 +93,10 @@ public interface ApiInterface {
     Call<ApiResponse> getData(@Header("Authorization") String token);
 
     @Headers({"Content-Type: application/json", "accept: application/json"})
+    @GET("mobileapi/grades")
+    Call<ApiResponse> getGrades(@Header("Authorization") String token);
+
+    @Headers({"Content-Type: application/json", "accept: application/json"})
     @GET("mobileapi/bookings")
     Call<ApiResponse> getBookings(@Header("Authorization") String token);
 }
