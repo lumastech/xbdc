@@ -16,6 +16,7 @@ import com.edurole.ibuy.Models.Contract;
 import com.edurole.ibuy.Models.Contract_;
 import com.edurole.ibuy.Models.Crop;
 import com.edurole.ibuy.Models.Crop_;
+import com.edurole.ibuy.Models.Grade;
 import com.edurole.ibuy.Models.Grower;
 import com.edurole.ibuy.Models.Input;
 import com.edurole.ibuy.Models.Input_;
@@ -50,6 +51,7 @@ public class DataSync {
     Box<Club> clubBox;
     Box<Bank> bankBox;
     Box<Input> inputBox;
+    Box<Grade> gradeBox;
 
     public void refresh() {
         ConnectivityManager cm = (ConnectivityManager) getSystemService(context, ConnectivityManager.class);
@@ -77,6 +79,8 @@ public class DataSync {
                 syncClubs();
             }
 
+            syncGrades();
+
             if (userBox.isEmpty()) {
                 getData();
             }
@@ -97,6 +101,7 @@ public class DataSync {
         clubBox = boxStore.boxFor(Club.class);
         bankBox = boxStore.boxFor(Bank.class);
         inputBox = boxStore.boxFor(Input.class);
+        gradeBox = boxStore.boxFor(Grade.class);
     }
 
     public void syncGrowers() {
@@ -345,7 +350,7 @@ public class DataSync {
         } catch (Exception e) {
             Log.e("DB", "Error querying user", e);
         }
-        return list;
+        return userBox.getAll();
     }
 
     // get all crops
@@ -452,6 +457,12 @@ public class DataSync {
     public void putData(User item){
         userBox.put(item);
         this.syncGrowers();
+
+        // debug
+        List<User> users = userBox.getAll();
+        for (User u : users) {
+            System.out.println("User: " + u.getFirstName() + ", ID: " + u.id);
+        }
     }
 
     // store Contract
@@ -481,6 +492,11 @@ public class DataSync {
         this.syncInput();
     }
 
+    public void putData(Grade item) {
+        gradeBox.put(item);
+        this.syncInput();
+    }
+
 
     public void syncClubs(){
         try {
@@ -504,6 +520,28 @@ public class DataSync {
         } catch (Exception ignored) {}
     }
 
+    public void syncGrades(){
+        try {
+            Call<ApiResponse> ticketResponseCall = Api.apiCall().getGrades(utility.token());
+            ticketResponseCall.enqueue(new Callback<ApiResponse>() {
+                @Override
+                public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
+                    if (response.isSuccessful()){
+                        if (response.body() != null && !response.body().getGrades().isEmpty()) {
+                            gradeBox.removeAll();
+                            for (Grade grade: response.body().getGrades()){
+                                putData(grade);
+                            }
+                        }
+                    }
+                }
+
+                @Override
+                public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {}
+            });
+        } catch (Exception ignored) {}
+    }
+
     public void getData(){
         try {
             Call<ApiResponse> ticketResponseCall2 = Api.apiCall().getData(utility.token());
@@ -512,7 +550,7 @@ public class DataSync {
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
                     if (response.isSuccessful()){
                         if (response.body() != null && response.body().getGrowers() !=null && !response.body().getGrowers().isEmpty()) {
-                            userBox.removeAll(); // remove all growers local data so that we don't have duplicates
+                            // userBox.removeAll(); // remove all growers local data so that we don't have duplicates
                             try {
                                 Query<User> query = userBox.query(User_.sync_status.equal("Synced")).build();
                                 query.remove();
@@ -601,6 +639,21 @@ public class DataSync {
             throw new RuntimeException(ed);
         }
     }
+
+    public ArrayList<String> getGrades(){
+        List<Grade> list = new ArrayList<>();
+        ArrayList<String> s = new ArrayList<>();
+        list = gradeBox.getAll();
+        if (!list.isEmpty()){
+            for (Grade c: list){
+                s.add(c.Code);
+            }
+        }
+        return s;
+    }
+
+
+    // ge grade price
 
     public User getuser(String userid) {
         User user = null;
@@ -711,7 +764,7 @@ public class DataSync {
         } catch (Exception e) {
             Log.e("DB", "Error querying user", e);
         }
-        return count;
+        return userBox.count();
     }
 
     public long countCrops(String filter) {
