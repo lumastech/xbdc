@@ -75,6 +75,7 @@
                         android:layout_marginBottom="10dp"
                         android:background="@drawable/bg_outline"
                         android:hint="BaleID"
+                        android:enabled="false"
                         android:inputType="text"
                         android:padding="10dp"
                         android:textColorHint="@color/input_login_hint" />
@@ -101,27 +102,7 @@
                             android:textColorHint="@color/input_login_hint" />
                     </LinearLayout>
 
-                    <LinearLayout
-                        android:id="@+id/ntrm_cont"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical">
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="NTRM" />
 
-                        <EditText
-                            android:id="@+id/etBaleNTRM"
-                            android:layout_width="fill_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginBottom="10dp"
-                            android:background="@drawable/bg_outline"
-                            android:hint="0.0"
-                            android:inputType="number"
-                            android:padding="10dp"
-                            android:textColorHint="@color/input_login_hint" />
-                    </LinearLayout>
 
                     <LinearLayout
                         android:id="@+id/class_cont"
@@ -134,16 +115,73 @@
                             android:text="Classification" />
 
                         <Spinner
-                            android:id="@+id/etClass"
+                            android:id="@+id/etClass_old"
                             android:layout_width="fill_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="10dp"
                             android:background="@drawable/bg_outline"
                             android:padding="10dp"
+                            android:visibility="gone"
                             android:textColorHint="@color/input_login_hint" />
+
+                        <!-- Searchable Dropdown -->
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:endIconMode="clear_text"
+                            app:endIconDrawable="@drawable/baseline_refresh_24"
+                            app:boxStrokeColor="@color/gold">
+
+                        <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                            android:id="@+id/etClass"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Select an item"
+                            android:padding="10dp"
+                            android:inputType="textAutoComplete"
+                            android:focusable="true"
+                            android:clickable="true"/>
+                    </com.google.android.material.textfield.TextInputLayout>
+
+
                     </LinearLayout>
 
+                    <LinearLayout
+                        android:id="@+id/ntrm_cont"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="NTRM" />
 
+                        <RadioGroup
+                            android:id="@+id/rdNTRMGroup"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:background="@drawable/bg_outline"
+                            android:paddingHorizontal="4dp"
+                            android:visibility="gone"
+                            android:orientation="horizontal">
+
+                            <RadioButton
+                                android:id="@+id/accepted"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginRight="16dp"
+                                android:checked="true"
+                                android:text="Accepted" />
+
+                            <RadioButton
+                                android:id="@+id/rejected"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Rejected" />
+
+                        </RadioGroup>
+                    </LinearLayout>
 
                     <CheckBox
                         android:id="@+id/etBaleStatus"
@@ -151,6 +189,26 @@
                         android:layout_height="wrap_content"
                         android:backgroundTint="@color/gold"
                         android:text="Rejected"/>
+
+                    <LinearLayout
+                        android:id="@+id/comment_cont"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Rejection Reason" />
+
+                        <Spinner
+                            android:id="@+id/etComment"
+                            android:layout_width="fill_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="10dp"
+                            android:background="@drawable/bg_outline"
+                            android:padding="10dp"
+                            android:textColorHint="@color/input_login_hint" />
+                    </LinearLayout>
 
                     <Button
                         android:id="@+id/confirm_btn"
