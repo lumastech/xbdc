@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".Dispatch.EditDispatchFragment">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:paddingBottom="32dp">
+
+            <!-- Transporter -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Transporter"
+                android:textSize="16sp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="4dp" />
+
+            <EditText
+                android:id="@+id/etTransporter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Enter transporter name"
+                android:background="@drawable/bg_outline"
+                android:padding="8dp"/>
+
+            <!-- Driver Full Name -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Driver Full Name"
+                android:textSize="16sp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="4dp" />
+
+            <EditText
+                android:id="@+id/etDriverName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Driver Full Name"
+                android:background="@drawable/bg_outline"
+                android:padding="8dp"/>
+
+            <!-- driverNRC -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Driver NRC"
+                android:textSize="16sp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="4dp" />
+
+            <EditText
+                android:id="@+id/etDriverNRC"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="000000/00/0"
+                android:background="@drawable/bg_outline"
+                android:padding="8dp"/>
+
+            <!-- horsePlateNum -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Horse Plate Number"
+                android:textSize="16sp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="4dp" />
+
+            <EditText
+                android:id="@+id/etHorsePlateNum"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="ABC 123"
+                android:background="@drawable/bg_outline"
+                android:padding="8dp"/>
+
+            <!-- trailerPlateNum -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Trailer Plate Number"
+                android:textSize="16sp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="4dp" />
+
+            <EditText
+                android:id="@+id/etTrailerPlateNum"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="ABC 123"
+                android:background="@drawable/bg_outline"
+                android:padding="8dp"/>
+
+            <!-- TruckWeight -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Truck Weight (Tons) optional"
+                android:textSize="16sp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="4dp" />
+
+            <EditText
+                android:id="@+id/etTruckWeight"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="30"
+                android:background="@drawable/bg_outline"
+                android:padding="8dp"/>
+
+            <!-- Dispatch Type -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Dispatch Type"
+                android:textSize="16sp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="4dp"/>
+
+            <Spinner
+                android:id="@+id/etDispatchType"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Enter dispatch type"
+                android:background="@drawable/bg_outline"/>
+
+            <!-- Material Type -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Material Type"
+                android:textSize="16sp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="4dp"/>
+
+            <Spinner
+                android:id="@+id/etMaterialType"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Enter material type"
+                android:background="@drawable/bg_outline"/>
+
+            <!-- From Location -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="From Location"
+                android:textSize="16sp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="4dp"/>
+
+            <EditText
+                android:id="@+id/etFrom"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Enter origin location"
+                android:background="@drawable/bg_outline"
+                android:padding="8dp"/>
+
+            <!-- To Location -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="To Location"
+                android:textSize="16sp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="4dp"/>
+
+            <EditText
+                android:id="@+id/etTo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Enter destination location"
+                android:text="BLTC-TPL-Warehouse"
+                android:background="@drawable/bg_outline"
+                android:padding="8dp"/>
+
+            <!-- Status (Dropdown) -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Status"
+                android:textSize="16sp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="4dp"/>
+
+            <Spinner
+                android:id="@+id/actvStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Select status"
+                android:inputType="none"
+                android:background="@drawable/bg_outline" />
+
+
+
+            <!-- Submit Button -->
+            <Button
+                android:id="@+id/btnSubmit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="SUBMIT DISPATCH"
+                android:layout_marginTop="24dp"
+                android:textColor="@android:color/white"/>
+
+        </LinearLayout>
+</ScrollView>
