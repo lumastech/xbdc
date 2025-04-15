@@ -5,7 +5,9 @@ import static androidx.core.content.ContextCompat.getSystemService;
 import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.DialogInterface;
+import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
+import android.os.Build;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -28,6 +30,7 @@ import android.widget.Spinner;
 import android.widget.Toast;
 
 import com.edurole.ibuy.Api;
+import com.edurole.ibuy.BluetoothHelper;
 import com.edurole.ibuy.DataSync;
 import com.edurole.ibuy.Models.ApiResponse;
 import com.edurole.ibuy.Models.Bale;
@@ -58,12 +61,16 @@ public class BaleCheckFragment extends Fragment {
     ArrayAdapter<String> listAdapter;
     ArrayList<String> baleStatusList; // = new ArrayList<>(Arrays.asList("c100", "c200", "c300"));
     ArrayList<String> gradesList; // = new ArrayList<>(Arrays.asList("c100", "c200", "c300"));
-    ArrayList<String> baleCommentList = new ArrayList<>(Arrays.asList("Comment1", "Comment2", "Comment3"));
+    ArrayList<String> baleCommentList = new ArrayList<>(
+            Arrays.asList("Moldy", "Mixed TFA", "Dry", "Wet", "Underweight", "Overweight", "NTRM", "Price dispute")
+    );
     Bale bale;
     Utility utility;
     DataSync dataSync;
     Context context;
     String scanType;
+    BluetoothHelper bluetoothHelper;
+    private static final int REQUEST_BLUETOOTH_PERMISSIONS = 100;
 
     public BaleCheckFragment() {
         // Required empty public constructor
@@ -94,6 +101,7 @@ public class BaleCheckFragment extends Fragment {
         scanType = Utility.BALE_SCAN_TYPE;
         Utility.BALE_SCAN_TYPE = null;
         bale = new Bale();
+        bluetoothHelper = new BluetoothHelper(context);
 
         gradesList = dataSync.getGrades();
 
@@ -172,6 +180,9 @@ public class BaleCheckFragment extends Fragment {
                     break;
                 case "moisture":
                     moistureCont.setVisibility(View.VISIBLE);
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                        bluetoothHelper.startDiscovery();
+                    }
                     break;
             }
             mainCont.setVisibility(View.VISIBLE);
@@ -230,6 +241,10 @@ public class BaleCheckFragment extends Fragment {
                 popBack();
                 listener.onButtonClicked(R.id.nav_barcode_scanner);
             }
+//            moistureCont.setVisibility(View.VISIBLE);
+//            mainCont.setVisibility(View.VISIBLE);
+//            bluetoothHelper.startDiscovery();
+//            BThelper.connectToDevice("617032240004");
         });
 
 
@@ -314,6 +329,25 @@ public class BaleCheckFragment extends Fragment {
             throw new RuntimeException(context.toString()
                     + " must implement OnFragmentInteractionListener");
         }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+
+        if (requestCode == REQUEST_BLUETOOTH_PERMISSIONS) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                Toast.makeText(context, "Bluetooth permissions granted!", Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(context, "Bluetooth permissions denied!", Toast.LENGTH_SHORT).show();
+            }
+        }
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+        bluetoothHelper.cleanup();
     }
 
 }
