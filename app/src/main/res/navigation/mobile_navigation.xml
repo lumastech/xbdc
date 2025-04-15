@@ -128,5 +128,21 @@
     android:label="About"
     tools:layout="@layout/fragment_about" />
 
+<fragment
+    android:id="@+id/nav_dispatch"
+    android:name="com.edurole.ibuy.Dispatch.DispatchFragment"
+    android:label="Dispatch"
+    tools:layout="@layout/fragment_dispatch" />
 
+<fragment
+    android:id="@+id/nav_dispatch_edit"
+    android:name="com.edurole.ibuy.Dispatch.EditDispatchFragment"
+    android:label="Dispatch"
+    tools:layout="@layout/fragment_edit_dispatch" />
+
+<fragment
+    android:id="@+id/nav_bale_dispatch"
+    android:name="com.edurole.ibuy.Bales.BaleDispatchFragment"
+    android:label="Bale Dispatch"
+    tools:layout="@layout/fragment_bale_dispatch" />
 </navigation>
