@@ -14,12 +14,16 @@ public class ApiResponse {
     Input input;
     FloorBooking floorBooking;
     Bale bale;
+    BaleDispatch baleDispatch;
     Grade grade;
+    Dispatch dispatch;
     ArrayList<Grower> growers;
     ArrayList<Crop> crops;
     ArrayList<Contract> contracts;
     ArrayList<Input> inputs;
     ArrayList<FloorBooking> bookings;
+    ArrayList<Dispatch> dispatches;
+    ArrayList<BaleDispatch> baleDispatches;
     ArrayList<Bale> bales;
 
     Array errors;
@@ -188,5 +192,21 @@ public class ApiResponse {
 
     public ArrayList<Grade> getGrades() {
         return grades;
+    }
+
+    public Dispatch getDispatch() {
+        return dispatch;
+    }
+
+    public ArrayList<Dispatch> getDispatches() {
+        return dispatches;
+    }
+
+    public BaleDispatch getBaleDispatch() {
+        return baleDispatch;
+    }
+
+    public ArrayList<BaleDispatch> getBaleDispatches() {
+        return baleDispatches;
     }
 }
