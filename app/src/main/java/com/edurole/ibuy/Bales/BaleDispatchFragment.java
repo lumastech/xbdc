@@ -263,7 +263,11 @@ public class BaleDispatchFragment extends Fragment {
                     if (response.isSuccessful()){
                         assert response.body() != null;
                         if (response.body().isSuccess()){
-                            Toast.makeText(context, "Bale Dispatched!", Toast.LENGTH_SHORT).show();
+                            if (Utility.DISPATCH_MODE != null && Utility.DISPATCH_MODE.equals("receiving")){
+                                Toast.makeText(context, "Bale Received!", Toast.LENGTH_SHORT).show();
+                            }else {
+                                Toast.makeText(context, "Bale Dispatched!", Toast.LENGTH_SHORT).show();
+                            }
                             scanResult = data.BaleID;
                             if (response.body().getBaleDispatches() != null){
                                 baleDispatches = response.body().getBaleDispatches();
@@ -381,6 +385,9 @@ public class BaleDispatchFragment extends Fragment {
 
 
     private void getDispatches(Dispatch data){
+        if (Utility.DISPATCH_MODE != null && Utility.DISPATCH_MODE.equals("receiving")){
+            data.action = "receiving";
+        }
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
         builder.setPositiveButton(R.string.ok, new DialogInterface.OnClickListener() {
             @Override
