@@ -755,7 +755,7 @@ public class DataSync {
         Query<User> query = null;
         try {
             if (filter != null && !filter.isEmpty()) {
-                query = userBox.query(User_.sync_status.equal(filter)).build();
+                query = userBox.query(User_.sync_status.equal(filter).or(User_.status.equal("Approved"))).build();
                 count = query.count();
                 query.close();
             }else {
@@ -764,7 +764,7 @@ public class DataSync {
         } catch (Exception e) {
             Log.e("DB", "Error querying user", e);
         }
-        return userBox.count();
+        return count;
     }
 
     public long countCrops(String filter) {
