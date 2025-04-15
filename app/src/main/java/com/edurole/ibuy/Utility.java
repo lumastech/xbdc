@@ -15,6 +15,7 @@ import androidx.navigation.Navigation;
 import com.edurole.ibuy.Models.Bank;
 import com.edurole.ibuy.Models.Contract;
 import com.edurole.ibuy.Models.Crop;
+import com.edurole.ibuy.Models.Dispatch;
 import com.edurole.ibuy.Models.FloorBooking;
 import com.edurole.ibuy.Models.Input;
 import com.edurole.ibuy.Models.User;
@@ -35,6 +36,8 @@ public class Utility {
     public static FloorBooking selectedBooking = null;
     public static String BALE_SCAN = null;
     public static String BALE_SCAN_TYPE = null;
+    public static Dispatch SELECT_DISPATCH = null;
+    public static String DISPATCH_MODE = "Dispatch";
 
     public Utility(Context context) {
         this.context = context;
