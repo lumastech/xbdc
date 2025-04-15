@@ -23,7 +23,7 @@ import com.edurole.ibuy.databinding.FragmentHomeBinding;
 
 public class HomeFragment extends Fragment {
     View growersBtn, cropsBtn, contractBtn, banksBtn, bookingsBtn, barcodeScannerBtn;
-    View growersSyncBtn, cropsSyncBtn, contractSyncBtn, banksSyncBtn;
+    View growersSyncBtn, cropsSyncBtn, contractSyncBtn, banksSyncBtn, dispatchBtn, dispatchReceiveBtn;
     View addGrowersBtn, addCropsBtn, addContractBtn, addBanksBtn, addBookingBtn, addInputBtn;
     TextView growerCount, cropCount, contractCount, bankCount, bookingCount;
     TextView growerSyncCount, cropSyncCount, contractSyncCount, bankSyncCount;
@@ -67,6 +67,8 @@ public class HomeFragment extends Fragment {
         cropsSyncBtn = view.findViewById(R.id.crops_sync);
         contractSyncBtn = view.findViewById(R.id.contracts_sync);
         banksSyncBtn = view.findViewById(R.id.banks_sync);
+        dispatchBtn = view.findViewById(R.id.dispatch_btn);
+        dispatchReceiveBtn = view.findViewById(R.id.dispatch_receive_btn);
 
         /*
          *  statistics tet views
@@ -203,6 +205,26 @@ public class HomeFragment extends Fragment {
             public void onClick(View v) {
                 if(listener != null){
                     listener.onButtonClicked(R.id.nav_input_edit);
+                }
+            }
+        });
+
+        dispatchBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if(listener != null){
+                    Utility.DISPATCH_MODE = "Dispatch";
+                    listener.onButtonClicked(R.id.nav_dispatch);
+                }
+            }
+        });
+
+        dispatchReceiveBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if(listener != null){
+                    Utility.DISPATCH_MODE = "receiving";
+                    listener.onButtonClicked(R.id.nav_dispatch);
                 }
             }
         });
