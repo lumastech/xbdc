@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:context=".Booking.AddBookingFragment">
 
     <ScrollView
@@ -70,22 +71,38 @@
                 android:padding="8dp"/>
 
             <!-- Sales Floor -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Sales Floor"
-                android:textSize="16sp"
-                android:layout_marginTop="16dp"
-                android:layout_marginBottom="4dp"/>
-
-            <EditText
-                android:id="@+id/etSalesFloor"
+            <LinearLayout
+                android:id="@+id/class_cont"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Enter Sales Floor"
-                android:inputType="text"
-                android:background="@drawable/bg_outline"
-                android:padding="8dp"/>
+                android:layout_marginTop="16dp"
+                android:orientation="vertical">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Sales Floor" />
+
+                <!-- Searchable Dropdown -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:endIconMode="clear_text"
+                    app:endIconDrawable="@drawable/baseline_refresh_24"
+                    app:boxStrokeColor="@color/gold">
+
+                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                        android:id="@+id/etSalesFloor"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Select an item"
+                        android:padding="10dp"
+                        android:inputType="textAutoComplete"
+                        android:focusable="true"
+                        android:clickable="true"/>
+                </com.google.android.material.textfield.TextInputLayout>
+
+
+            </LinearLayout>
 
             <!-- Submit Button -->
             <Button
