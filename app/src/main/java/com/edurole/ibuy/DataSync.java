@@ -522,7 +522,7 @@ public class DataSync {
 
     public void syncGrades(){
         try {
-            Call<ApiResponse> ticketResponseCall = Api.apiCall().getGrades(utility.token());
+            Call<ApiResponse> ticketResponseCall = Api.apiCall().getGrades(null, utility.token());
             ticketResponseCall.enqueue(new Callback<ApiResponse>() {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
@@ -641,15 +641,7 @@ public class DataSync {
     }
 
     public ArrayList<String> getGrades(){
-        List<Grade> list = new ArrayList<>();
-        ArrayList<String> s = new ArrayList<>();
-        list = gradeBox.getAll();
-        if (!list.isEmpty()){
-            for (Grade c: list){
-                s.add(c.Code);
-            }
-        }
-        return s;
+        return utility.gradeToList(gradeBox.getAll());
     }
 
 
