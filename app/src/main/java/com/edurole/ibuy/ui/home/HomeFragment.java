@@ -27,6 +27,7 @@ public class HomeFragment extends Fragment {
     View addGrowersBtn, addCropsBtn, addContractBtn, addBanksBtn, addBookingBtn, addInputBtn;
     TextView growerCount, cropCount, contractCount, bankCount, bookingCount;
     TextView growerSyncCount, cropSyncCount, contractSyncCount, bankSyncCount;
+    View moistureCheckBtn, ntrmCheckBtn, baleGradingBtn, baleArbitrationBtn;
     Utility utility;
     Context context;
     DataSync dataSync;
@@ -83,6 +84,11 @@ public class HomeFragment extends Fragment {
         contractSyncCount = view.findViewById(R.id.contract_count_sync);
         bankSyncCount = view.findViewById(R.id.bank_count_sync);
         bookingCount = view.findViewById(R.id.floor_booking_count);
+
+        moistureCheckBtn = view.findViewById(R.id.moisture_check_btn);
+        ntrmCheckBtn = view.findViewById(R.id.ntrm_check_btn);
+        baleGradingBtn = view.findViewById(R.id.bale_grading_btn);
+        baleArbitrationBtn = view.findViewById(R.id.bale_arbitration_btn);
 
         setViews();
 
@@ -225,6 +231,42 @@ public class HomeFragment extends Fragment {
                 if(listener != null){
                     Utility.DISPATCH_MODE = "receiving";
                     listener.onButtonClicked(R.id.nav_dispatch);
+                }
+            }
+        });
+
+        moistureCheckBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (listener != null){
+                    listener.onButtonClicked(R.id.nav_moisture_check);
+                }
+            }
+        });
+
+        ntrmCheckBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (listener != null){
+                    listener.onButtonClicked(R.id.nav_ntrm_check);
+                }
+            }
+        });
+
+        baleGradingBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (listener != null){
+                    listener.onButtonClicked(R.id.nav_bale_grading);
+                }
+            }
+        });
+
+        baleArbitrationBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (listener != null) {
+                    listener.onButtonClicked(R.id.nav_arbitration);
                 }
             }
         });
