@@ -1,7 +1,7 @@
 package com.edurole.ibuy.Models;
 
 public class Bale {
-    private int id;
+    private long id;
     private String localTicket;
     private String growerID;
     private float baleWeight;
@@ -24,11 +24,11 @@ public class Bale {
     private float moisture;
     private String ntrm;
 
-    public int getId() {
+    public long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(long id) {
         this.id = id;
     }
 
