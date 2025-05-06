@@ -193,8 +193,8 @@ public class BaleCheckFragment extends Fragment {
             public void onClick(View v) {
                 if (baleStatus.isChecked()){
                     bale.setBaleStatus("Rejected");
+                    bale.setNtrm("Rejected");
                     if (scanType == "ntrm"){
-                        bale.setNtrm("Rejected");
                     }
                 }else {
                     bale.setBaleStatus(null);
@@ -212,7 +212,7 @@ public class BaleCheckFragment extends Fragment {
                 }
 
                 if (!baleID.getText().toString().trim().isEmpty()){
-                    bale.setId(Integer.parseInt(baleID.getText().toString().trim()));
+                    bale.setId(Long.parseLong(baleID.getText().toString().trim()));
                 }else {
                     baleID.setError("Bale ID is required");
                     return;
