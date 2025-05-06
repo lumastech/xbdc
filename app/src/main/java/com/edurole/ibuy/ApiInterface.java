@@ -22,6 +22,7 @@ import retrofit2.http.Headers;
 import retrofit2.http.Multipart;
 import retrofit2.http.POST;
 import retrofit2.http.Part;
+import retrofit2.http.Query;
 
 public interface ApiInterface {
     // LOG IN
@@ -104,7 +105,7 @@ public interface ApiInterface {
 
     @Headers({"Content-Type: application/json", "accept: application/json"})
     @GET("mobileapi/grades")
-    Call<ApiResponse> getGrades(@Header("Authorization") String token);
+    Call<ApiResponse> getGrades(@Query("bale") String bale, @Header("Authorization") String token);
 
     @Headers({"Content-Type: application/json", "accept: application/json"})
     @GET("mobileapi/bookings")
