@@ -12,5 +12,6 @@ public class Grade {
     public String BuyerID;
     public float Price;
     public String Date;
+    public String Type;
     public int Valid;
 }
