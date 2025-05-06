@@ -20,6 +20,8 @@ import androidx.navigation.Navigation;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -30,8 +32,11 @@ import com.edurole.ibuy.Models.FloorBooking;
 import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
+import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 import com.google.gson.Gson;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Objects;
 
@@ -41,12 +46,22 @@ import retrofit2.Response;
 
 
 public class AddBookingFragment extends Fragment {
-    private EditText etGrowerID, etBales, etSaleDate, etSalesFloor, etNrc;
+    private EditText etGrowerID, etBales, etSaleDate, etNrc;
+    private MaterialAutoCompleteTextView etSalesFloor;
     Utility utility;
     Context context;
     FloorBooking floorBooking;
     Button btnSubmit;
     NavListener navListener;
+    ArrayAdapter<String> listAdapter;
+    ArrayList<String> floorsList = new ArrayList<>(Arrays.asList(
+            "CHI", // BuyLeaf Chipata
+            "CHO", // BuyLeaf Choma
+            "LUN", // BuyLeaf Lundazi
+            "MUL", // BuyLeaf Mulilima
+            "NKE", // BuyLeaf Nkeyema
+            "TAZ"  // TAZ Lusaka
+    ));
     public AddBookingFragment() {
         // Required empty public constructor
     }
@@ -79,6 +94,18 @@ public class AddBookingFragment extends Fragment {
         etNrc = view.findViewById(R.id.etNrc);
         btnSubmit = view.findViewById(R.id.btnSubmit);
 
+        listAdapter = new ArrayAdapter<String>(requireContext(), R.layout.dropdown_item, floorsList);
+        listAdapter.setDropDownViewResource(android.R.layout.simple_dropdown_item_1line);
+        etSalesFloor.setAdapter(listAdapter);
+        etSalesFloor.setOnClickListener(v -> etSalesFloor.showDropDown());
+
+        etSalesFloor.setOnItemClickListener((parent, iView, position, id) -> {
+            String selectedItem = (String) parent.getItemAtPosition(position);
+            floorBooking.setSalesFloor(selectedItem);
+            InputMethodManager imm = (InputMethodManager) context.getSystemService(Context.INPUT_METHOD_SERVICE);
+            imm.hideSoftInputFromWindow(etSalesFloor.getWindowToken(), 0);
+        });
+
         // Set up DatePickerDialog for Sale Date
         etSaleDate.setOnClickListener(v -> {
             utility.showDatePickerDialog(etSaleDate);
@@ -98,7 +125,6 @@ public class AddBookingFragment extends Fragment {
                 // Retrieve data from fields
                 floorBooking.setBales(etBales.getText().toString());
                 floorBooking.setSaleDate(etSaleDate.getText().toString());
-                floorBooking.setSalesFloor(etSalesFloor.getText().toString());
                 floorBooking.setNrc(etNrc.getText().toString());
                 post(floorBooking);
             }
@@ -154,7 +180,11 @@ public class AddBookingFragment extends Fragment {
                             popBack(R.id.nav_add_booking);
                             Toast.makeText(context, "Booking saved!", Toast.LENGTH_SHORT).show();
                         }else{
-                            utility.generalDialog("We received an expected response! Please try again");
+                            if (response.body().getStatus() != null){
+                                utility.generalDialog(response.body().getStatus());
+                            } else {
+                                utility.generalDialog("We received an expected response! Please try again");
+                            }
                         }
                         dialog.dismiss();
                     }else {
