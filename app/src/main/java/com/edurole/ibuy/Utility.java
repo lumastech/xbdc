@@ -6,23 +6,26 @@ import android.app.DatePickerDialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.SharedPreferences;
+import android.os.Build;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
 import android.view.View;
 import android.widget.EditText;
-
-import androidx.navigation.NavController;
-import androidx.navigation.Navigation;
 
 import com.edurole.ibuy.Models.Bank;
 import com.edurole.ibuy.Models.Contract;
 import com.edurole.ibuy.Models.Crop;
 import com.edurole.ibuy.Models.Dispatch;
 import com.edurole.ibuy.Models.FloorBooking;
+import com.edurole.ibuy.Models.Grade;
 import com.edurole.ibuy.Models.Input;
 import com.edurole.ibuy.Models.User;
 
 import org.json.JSONObject;
 
+import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.List;
 import java.util.Objects;
 
 public class Utility {
@@ -143,6 +146,25 @@ public class Utility {
                 year, month, day
         );
         datePickerDialog.show();
+    }
+
+    public void vibrate(int duration){
+        Vibrator v = (Vibrator) context.getSystemService(Context.VIBRATOR_SERVICE);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            v.vibrate(VibrationEffect.createOneShot(duration, VibrationEffect.DEFAULT_AMPLITUDE));
+        } else {
+            //deprecated in API 26
+            v.vibrate(duration);
+        }
+    }
+
+    public ArrayList<String> gradeToList(List<Grade> grades){
+        ArrayList<String> list = new ArrayList<>();
+        list.add("Select Class");
+        for (Grade grade : grades){
+            list.add(grade.Code);
+        }
+        return list;
     }
 
 }
