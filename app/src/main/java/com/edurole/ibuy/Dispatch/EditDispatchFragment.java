@@ -40,19 +40,21 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-
 public class EditDispatchFragment extends Fragment {
 
-    private EditText  etFrom, etTo, etTransporter, etDriverName, etDriverNRC, etHorsePlateNum, etTrailerPlateNum, etTruckWeight;
+    private EditText etFrom, etTo, etTransporter, etDriverName, etDriverNRC, etHorsePlateNum, etTrailerPlateNum,
+            etTruckWeight;
     private Spinner etDispatchType, etMaterialType, actvStatus;
     private Button btnSubmit;
     Context context;
     Utility utility;
     private Dispatch dispatch;
     ArrayAdapter<String> statusAdapter;
-    private static final String[] STATUS_OPTIONS = {"Pending", "In Transit", "Delivered", "Cancelled"};
-    private static final String[] dispatch_type_OPTIONS = {"Local Movements", "3rd Party", "Shipments"}; //'Local Movements','',''
-    private static final String[] material_type_OPTIONS = {"Select Option", "FCV", "BLY", "Cases", "All"};
+    private static final String[] STATUS_OPTIONS = { "Pending", "In Transit", "Delivered", "Cancelled" };
+    private static final String[] dispatch_type_OPTIONS = { "Local Movements", "3rd Party", "Shipments" }; // 'Local
+                                                                                                           // Movements','',''
+    private static final String[] material_type_OPTIONS = { "Select Option", "FCV", "BLY", "Cases", "All" };
+
     public EditDispatchFragment() {
         // Required empty public constructor
     }
@@ -68,7 +70,7 @@ public class EditDispatchFragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
+            Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_edit_dispatch, container, false);
     }
@@ -104,7 +106,8 @@ public class EditDispatchFragment extends Fragment {
             }
 
             @Override
-            public void onNothingSelected(AdapterView<?> adapterView) { }
+            public void onNothingSelected(AdapterView<?> adapterView) {
+            }
         });
 
         // Setup etDispatchType dropdown
@@ -117,7 +120,8 @@ public class EditDispatchFragment extends Fragment {
             }
 
             @Override
-            public void onNothingSelected(AdapterView<?> adapterView) { }
+            public void onNothingSelected(AdapterView<?> adapterView) {
+            }
         });
 
         // Setup status dropdown
@@ -130,7 +134,8 @@ public class EditDispatchFragment extends Fragment {
             }
 
             @Override
-            public void onNothingSelected(AdapterView<?> adapterView) { }
+            public void onNothingSelected(AdapterView<?> adapterView) {
+            }
         });
 
         // Handle form submission
@@ -193,7 +198,6 @@ public class EditDispatchFragment extends Fragment {
         return valid;
     }
 
-
     private Dispatch createDispatchFromInput() {
         dispatch.From = etFrom.getText().toString();
         dispatch.To = etTo.getText().toString();
@@ -207,7 +211,7 @@ public class EditDispatchFragment extends Fragment {
         return dispatch;
     }
 
-    private void post(Dispatch data){
+    private void post(Dispatch data) {
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
         builder.setPositiveButton(R.string.ok, new DialogInterface.OnClickListener() {
             @Override
@@ -221,31 +225,31 @@ public class EditDispatchFragment extends Fragment {
         ProgressDialog dialog = ProgressDialog.show(context, "",
                 "Please wait...", true);
         ConnectivityManager cm = (ConnectivityManager) getSystemService(context, ConnectivityManager.class);
-        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()){
+        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()) {
             Call<ApiResponse> registerResponseCall = Api.apiCall().postDispatch(data, utility.token());
             registerResponseCall.enqueue(new Callback<ApiResponse>() {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
 
-                    if (response.isSuccessful()){
+                    if (response.isSuccessful()) {
                         assert response.body() != null;
-                        if (response.body().isSuccess()){
+                        if (response.body().isSuccess()) {
                             popBack();
                             Toast.makeText(context, "DISPATCH saved!", Toast.LENGTH_SHORT).show();
-                        }else{
-                            utility.generalDialog("We received an expected response! Please try again");
+                        } else {
+                            utility.generalDialog("We received Unexpected response! Please try again");
                         }
                         dialog.dismiss();
-                    }else {
+                    } else {
                         dialog.dismiss();
-                        utility.generalDialog("We received an expected response! Please try again");
+                        utility.generalDialog("We received Unexpected response! Please try again");
                     }
                 }
 
                 @Override
                 public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {
-                    String message = "Error : "+t.getLocalizedMessage();
-                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")){
+                    String message = "Error : " + t.getLocalizedMessage();
+                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")) {
                         message = "We are having trouble connecting to the internet! Please make sure you have a working Internet connection.";
                     }
                     utility.generalDialog(message);
@@ -254,7 +258,7 @@ public class EditDispatchFragment extends Fragment {
                     alertDialog.show();
                 }
             });
-        }else{
+        } else {
             dialog.dismiss();
             utility.generalDialog("There is no Internet connection!");
         }
