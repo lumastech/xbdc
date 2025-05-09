@@ -40,7 +40,6 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-
 public class DispatchFragment extends Fragment {
     private FloatingActionButton addFab;
     Utility utility;
@@ -67,7 +66,7 @@ public class DispatchFragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
+            Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_dispatch, container, false);
     }
@@ -78,24 +77,22 @@ public class DispatchFragment extends Fragment {
         context = getContext();
         utility = new Utility(context);
 
-
         recyclerView = view.findViewById(R.id.rvDispatchList);
         recyclerView.setLayoutManager(new LinearLayoutManager(context));
 
         addFab = view.findViewById(R.id.fabAddDispatch);
 
-        if (Utility.DISPATCH_MODE != null && Utility.DISPATCH_MODE.equals("receiving")){
+        if (Utility.DISPATCH_MODE != null && Utility.DISPATCH_MODE.equals("receiving")) {
             if (getActivity() != null && ((AppCompatActivity) getActivity()).getSupportActionBar() != null) {
                 ((AppCompatActivity) getActivity()).getSupportActionBar().setTitle("Receiving");
                 addFab.setVisibility(View.GONE);
             }
         }
 
-
         addFab.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if(listener != null){
+                if (listener != null) {
                     listener.onButtonClicked(R.id.nav_dispatch_edit);
                 }
             }
@@ -104,7 +101,7 @@ public class DispatchFragment extends Fragment {
         getDispatches();
     }
 
-    public void getDispatches(){
+    public void getDispatches() {
 
         Dispatch dispatch = new Dispatch();
         dispatch.action = Utility.DISPATCH_MODE;
@@ -121,15 +118,15 @@ public class DispatchFragment extends Fragment {
         ProgressDialog dialog = ProgressDialog.show(context, "",
                 "Please wait...", true);
         ConnectivityManager cm = (ConnectivityManager) getSystemService(context, ConnectivityManager.class);
-        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()){
+        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()) {
             Call<ApiResponse> registerResponseCall = Api.apiCall().getDispatches(dispatch, utility.token());
             registerResponseCall.enqueue(new Callback<ApiResponse>() {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
 
-                    if (response.isSuccessful()){
+                    if (response.isSuccessful()) {
                         assert response.body() != null;
-                        if (response.body().isSuccess()){
+                        if (response.body().isSuccess()) {
                             dispatches = response.body().getDispatches();
                             // Set up adapter
                             Log.e("debug", String.valueOf(dispatches.size()));
@@ -137,26 +134,26 @@ public class DispatchFragment extends Fragment {
                                 @Override
                                 public void onSelected(Dispatch item) {
                                     Utility.SELECT_DISPATCH = item;
-                                    if (listener != null){
+                                    if (listener != null) {
                                         listener.onButtonClicked(R.id.nav_bale_dispatch);
                                     }
                                 }
                             });
                             recyclerView.setAdapter(dispatchAdapter);
-                        }else{
-                            utility.generalDialog("We received an expected response! Please try again");
+                        } else {
+                            utility.generalDialog("We received Unexpected response! Please try again");
                         }
                         dialog.dismiss();
-                    }else {
+                    } else {
                         dialog.dismiss();
-                        utility.generalDialog("We received an expected response! Please try again");
+                        utility.generalDialog("We received Unexpected response! Please try again");
                     }
                 }
 
                 @Override
                 public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {
-                    String message = "Error : "+t.getLocalizedMessage();
-                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")){
+                    String message = "Error : " + t.getLocalizedMessage();
+                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")) {
                         message = "We are having trouble connecting to the internet! Please make sure you have a working Internet connection.";
                     }
                     utility.generalDialog(message);
@@ -165,7 +162,7 @@ public class DispatchFragment extends Fragment {
                     alertDialog.show();
                 }
             });
-        }else{
+        } else {
             dialog.dismiss();
             utility.generalDialog("There is no Internet connection!");
         }
@@ -174,7 +171,7 @@ public class DispatchFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-//        getDispatches();
+        // getDispatches();
     }
 
     @Override
