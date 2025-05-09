@@ -33,6 +33,7 @@ public class LoginActivity extends AppCompatActivity {
     private Button loginBtn = null;
     Utility utility;
     Context context;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -58,16 +59,16 @@ public class LoginActivity extends AppCompatActivity {
                 utility.removeError(usernameEditText);
                 utility.removeError(passworEditText);
 
-                if(!email.isEmpty() && !password.isEmpty()){
+                if (!email.isEmpty() && !password.isEmpty()) {
                     RegisterRequest request = new RegisterRequest();
                     request.setEmail(email);
                     request.setPassword(password);
                     loginUser(request);
-                }else {
-                    if (email.isEmpty()){
+                } else {
+                    if (email.isEmpty()) {
                         utility.setError(usernameEditText);
                     }
-                    if (password.isEmpty()){
+                    if (password.isEmpty()) {
                         utility.setError(passworEditText);
                     }
                 }
@@ -75,8 +76,7 @@ public class LoginActivity extends AppCompatActivity {
         });
     }
 
-
-    public void loginUser(RegisterRequest request){
+    public void loginUser(RegisterRequest request) {
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
         builder.setPositiveButton(R.string.ok, new DialogInterface.OnClickListener() {
             @Override
@@ -90,49 +90,50 @@ public class LoginActivity extends AppCompatActivity {
         ProgressDialog dialog = ProgressDialog.show(context, "",
                 "Please wait...", true);
         ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
-        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()){
+        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()) {
             Call<RegisterResponse> registerResponseCall = Api.apiCall().token(request);
             registerResponseCall.enqueue(new Callback<RegisterResponse>() {
                 @Override
-                public void onResponse(@NonNull Call<RegisterResponse> call, @NonNull Response<RegisterResponse> response) {
+                public void onResponse(@NonNull Call<RegisterResponse> call,
+                        @NonNull Response<RegisterResponse> response) {
 
-                    if (response.isSuccessful()){
+                    if (response.isSuccessful()) {
                         assert response.body() != null;
                         RegisterResponse res = response.body();
-                        if (response.body().isSuccess()){
+                        if (response.body().isSuccess()) {
                             utility.writeToFile("token", response.body().getToken());
                             utility.writeToFile("username", response.body().getUser().getName());
                             utility.writeToFile("userid", String.valueOf(response.body().getUser().getId()));
                             startActivity(new Intent(context, MainActivity.class));
-                        }else{
+                        } else {
                             String message = "";
-                            if (res.getMessage() != null){
+                            if (res.getMessage() != null) {
                                 message = res.getMessage();
                             }
-                            if (message.contains("email")){
+                            if (message.contains("email")) {
                                 utility.setError(usernameEditText);
                             }
-                            if (message.contains("password")){
+                            if (message.contains("password")) {
                                 utility.setError(passworEditText);
                             }
-                            if (!message.isEmpty()){
+                            if (!message.isEmpty()) {
                                 utility.generalDialog(message);
                             }
                         }
-//
+                        //
                         dialog.dismiss();
-//                        finish();
+                        // finish();
 
-                    }else {
+                    } else {
                         dialog.dismiss();
-                        utility.generalDialog("We received an expected response! Please try again");
+                        utility.generalDialog("We received Unexpected response! Please try again");
                     }
                 }
 
                 @Override
                 public void onFailure(@NonNull Call<RegisterResponse> call, @NonNull Throwable t) {
-                    String message = "Error : "+t.getLocalizedMessage();
-                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")){
+                    String message = "Error : " + t.getLocalizedMessage();
+                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")) {
                         message = "We are having trouble connecting to the internet! Please make sure you have a working Internet connection.";
                     }
                     utility.generalDialog(message);
@@ -141,7 +142,7 @@ public class LoginActivity extends AppCompatActivity {
                     alertDialog.show();
                 }
             });
-        }else{
+        } else {
             dialog.dismiss();
             utility.generalDialog("There is no Internet connection!");
         }
