@@ -87,8 +87,7 @@ public class NtrmFragment extends Fragment {
     View commentCont;
     ArrayList<String> gradesList; // = new ArrayList<>(Arrays.asList("c100", "c200", "c300"));
     ArrayList<String> baleCommentList = new ArrayList<>(
-            Arrays.asList("Moldy", "Mixed TFA", "Dry", "Wet", "Underweight", "Overweight", "NTRM", "Price dispute")
-    );
+            Arrays.asList("Moldy", "Mixed TFA", "Dry", "Wet", "Underweight", "Overweight", "NTRM", "Price dispute"));
 
     private long lastScanTime = 0;
     private static final long SCAN_INTERVAL_MS = 1000;
@@ -109,7 +108,7 @@ public class NtrmFragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
+            Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_ntrm, container, false);
     }
@@ -130,7 +129,6 @@ public class NtrmFragment extends Fragment {
         saveBtn = view.findViewById(R.id.save_btn);
         commentCont.setVisibility(View.GONE);
 
-
         listAdapter = new ArrayAdapter<String>(requireContext(), R.layout.dropdown_item, baleCommentList);
         listAdapter.setDropDownViewResource(android.R.layout.simple_dropdown_item_1line);
         baleComment.setAdapter(listAdapter);
@@ -150,9 +148,9 @@ public class NtrmFragment extends Fragment {
         baleStatus.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                if (baleStatus.isChecked()){
+                if (baleStatus.isChecked()) {
                     commentCont.setVisibility(View.VISIBLE);
-                }else {
+                } else {
                     commentCont.setVisibility(View.GONE);
                 }
             }
@@ -161,18 +159,18 @@ public class NtrmFragment extends Fragment {
         saveBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (!baleID.getText().toString().trim().isEmpty()){
+                if (!baleID.getText().toString().trim().isEmpty()) {
                     bale.setId(Long.parseLong(baleID.getText().toString().trim()));
                     baleID.setError(null);
-                }else {
+                } else {
                     baleID.setError("Bale ID is required");
                     return;
                 }
 
-                if (baleStatus.isChecked()){
+                if (baleStatus.isChecked()) {
                     bale.setBaleStatus("Rejected");
                     bale.setNtrm("Rejected");
-                }else {
+                } else {
                     bale.setBaleStatus(null);
                     bale.setNtrm("Accepted");
                 }
@@ -181,8 +179,10 @@ public class NtrmFragment extends Fragment {
         });
 
         // Check camera permissions
-        if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(requireActivity(), new String[]{Manifest.permission.CAMERA}, CAMERA_PERMISSION_REQUEST_CODE);
+        if (ContextCompat.checkSelfPermission(requireContext(),
+                Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(requireActivity(), new String[] { Manifest.permission.CAMERA },
+                    CAMERA_PERMISSION_REQUEST_CODE);
         }
 
         // Initialize camera executor
@@ -190,7 +190,7 @@ public class NtrmFragment extends Fragment {
         startCamera();
     }
 
-    private void post(Bale data){
+    private void post(Bale data) {
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
         builder.setPositiveButton(R.string.ok, new DialogInterface.OnClickListener() {
             @Override
@@ -204,41 +204,41 @@ public class NtrmFragment extends Fragment {
         ProgressDialog dialog = ProgressDialog.show(context, "",
                 "Please wait...", true);
         ConnectivityManager cm = (ConnectivityManager) getSystemService(context, ConnectivityManager.class);
-        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()){
-            Call<ApiResponse> registerResponseCall = Api.apiCall().postBale(data, utility.token());
+        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()) {
+            Call<ApiResponse> registerResponseCall = Api.apiCall().baleNtmr(data, utility.token());
             registerResponseCall.enqueue(new Callback<ApiResponse>() {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
 
-                    if (response.isSuccessful()){
+                    if (response.isSuccessful()) {
                         assert response.body() != null;
-                        if (response.body().isSuccess()){
+                        if (response.body().isSuccess()) {
                             utility.vibrate(100);
 
-                            if (response.body().getMessage() != null){
+                            if (response.body().getMessage() != null) {
                                 Toast.makeText(context, response.body().getMessage(), Toast.LENGTH_SHORT).show();
                             } else {
                                 Toast.makeText(context, "Grade saved!", Toast.LENGTH_SHORT).show();
                             }
-                            popBack(R.id.nav_ntrm_check,true);
-                        }else{
-                            if (response.body().getMessage() != null){
+                            popBack(R.id.nav_ntrm_check, true);
+                        } else {
+                            if (response.body().getMessage() != null) {
                                 utility.generalDialog(response.body().getMessage());
                             } else {
-                                utility.generalDialog("We received an expected response! Please try again");
+                                utility.generalDialog("We received Unexpected response! Please try again");
                             }
                         }
                         dialog.dismiss();
-                    }else {
+                    } else {
                         dialog.dismiss();
-                        utility.generalDialog("We received an expected response! Please try again");
+                        utility.generalDialog("We received Unexpected response! Please try again");
                     }
                 }
 
                 @Override
                 public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {
-                    String message = "Error : "+t.getLocalizedMessage();
-                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")){
+                    String message = "Error : " + t.getLocalizedMessage();
+                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")) {
                         message = "We are having trouble connecting to the internet! Please make sure you have a working Internet connection.";
                     }
                     utility.generalDialog(message);
@@ -247,7 +247,7 @@ public class NtrmFragment extends Fragment {
                     alertDialog.show();
                 }
             });
-        }else{
+        } else {
             dialog.dismiss();
             utility.generalDialog("There is no Internet connection!");
         }
@@ -256,8 +256,8 @@ public class NtrmFragment extends Fragment {
     private void popBack(int id, boolean refresh) {
         NavController navController = Navigation.findNavController(requireView());
         navController.popBackStack(id, true);
-        if (refresh){
-            if (listener != null){
+        if (refresh) {
+            if (listener != null) {
                 listener.onButtonClicked(id);
             }
         }
@@ -274,75 +274,76 @@ public class NtrmFragment extends Fragment {
         }
     }
 
-
     @OptIn(markerClass = ExperimentalGetImage.class)
     private void startCamera() {
-        ListenableFuture<ProcessCameraProvider> cameraProviderFuture = ProcessCameraProvider.getInstance(requireContext());
+        ListenableFuture<ProcessCameraProvider> cameraProviderFuture = ProcessCameraProvider
+                .getInstance(requireContext());
 
         cameraProviderFuture.addListener(() -> {
-                    try {
-                        ProcessCameraProvider cameraProvider = cameraProviderFuture.get();
+            try {
+                ProcessCameraProvider cameraProvider = cameraProviderFuture.get();
 
-                        // Set up the preview use case
-                        Preview preview = new Preview.Builder().build();
-                        preview.setSurfaceProvider(previewView.getSurfaceProvider());
+                // Set up the preview use case
+                Preview preview = new Preview.Builder().build();
+                preview.setSurfaceProvider(previewView.getSurfaceProvider());
 
-                        // Set up the image analysis use case
-                        ImageAnalysis imageAnalysis = new ImageAnalysis.Builder()
-                                .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
-                                .build();
+                // Set up the image analysis use case
+                ImageAnalysis imageAnalysis = new ImageAnalysis.Builder()
+                        .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
+                        .build();
 
-                        imageAnalysis.setAnalyzer(cameraExecutor, imageProxy -> {
-                            long currentTime = System.currentTimeMillis();
+                imageAnalysis.setAnalyzer(cameraExecutor, imageProxy -> {
+                    long currentTime = System.currentTimeMillis();
 
-                            // Skip if we're still within the cooldown period
-                            if (currentTime - lastScanTime < SCAN_INTERVAL_MS) {
-                                imageProxy.close();
-                                return;
-                            }
-                            // Convert ImageProxy to InputImage
-                            InputImage image = InputImage.fromMediaImage(Objects.requireNonNull(imageProxy.getImage()), imageProxy.getImageInfo().getRotationDegrees());
-
-                            // Initialize the barcode scanner
-                            BarcodeScannerOptions options = new BarcodeScannerOptions.Builder()
-                                    .setBarcodeFormats(Barcode.FORMAT_ALL_FORMATS)
-                                    .build();
-                            BarcodeScanner scanner = BarcodeScanning.getClient(options);
-
-                            // Process the image
-                            scanner.process(image)
-                                    .addOnSuccessListener(barcodes -> {
-                                        for (Barcode barcode : barcodes) {
-                                            String rawValue = barcode.getRawValue();
-                                            if (rawValue != null) {
-                                                // Update the UI with the scanned barcode
-                                                requireActivity().runOnUiThread(() -> {
-                                                    if (!Objects.equals(lastScan, rawValue)){
-                                                        tvResult.setText("Scanned: " + rawValue);
-                                                        baleID.setText(rawValue);
-                                                        lastScan = rawValue;
-                                                        utility.vibrate(70);
-                                                    }
-                                                });
-                                            }
-                                        }
-                                    })
-                                    .addOnFailureListener(e -> Log.e("BarcodeScanner", "Barcode scanning failed", e))
-                                    .addOnCompleteListener(task -> imageProxy.close());
-                        });
-
-                        // Bind the use cases to the camera
-                        CameraSelector cameraSelector = new CameraSelector.Builder()
-                                .requireLensFacing(CameraSelector.LENS_FACING_BACK)
-                                .build();
-
-                        cameraProvider.unbindAll();
-                        Camera camera = cameraProvider.bindToLifecycle(this, cameraSelector, preview, imageAnalysis);
-
-                    } catch (ExecutionException | InterruptedException e) {
-                        Log.e("BarcodeScanner", "Camera initialization failed", e);
+                    // Skip if we're still within the cooldown period
+                    if (currentTime - lastScanTime < SCAN_INTERVAL_MS) {
+                        imageProxy.close();
+                        return;
                     }
-                },
+                    // Convert ImageProxy to InputImage
+                    InputImage image = InputImage.fromMediaImage(Objects.requireNonNull(imageProxy.getImage()),
+                            imageProxy.getImageInfo().getRotationDegrees());
+
+                    // Initialize the barcode scanner
+                    BarcodeScannerOptions options = new BarcodeScannerOptions.Builder()
+                            .setBarcodeFormats(Barcode.FORMAT_ALL_FORMATS)
+                            .build();
+                    BarcodeScanner scanner = BarcodeScanning.getClient(options);
+
+                    // Process the image
+                    scanner.process(image)
+                            .addOnSuccessListener(barcodes -> {
+                                for (Barcode barcode : barcodes) {
+                                    String rawValue = barcode.getRawValue();
+                                    if (rawValue != null) {
+                                        // Update the UI with the scanned barcode
+                                        requireActivity().runOnUiThread(() -> {
+                                            if (!Objects.equals(lastScan, rawValue)) {
+                                                tvResult.setText("Scanned: " + rawValue);
+                                                baleID.setText(rawValue);
+                                                lastScan = rawValue;
+                                                utility.vibrate(70);
+                                            }
+                                        });
+                                    }
+                                }
+                            })
+                            .addOnFailureListener(e -> Log.e("BarcodeScanner", "Barcode scanning failed", e))
+                            .addOnCompleteListener(task -> imageProxy.close());
+                });
+
+                // Bind the use cases to the camera
+                CameraSelector cameraSelector = new CameraSelector.Builder()
+                        .requireLensFacing(CameraSelector.LENS_FACING_BACK)
+                        .build();
+
+                cameraProvider.unbindAll();
+                Camera camera = cameraProvider.bindToLifecycle(this, cameraSelector, preview, imageAnalysis);
+
+            } catch (ExecutionException | InterruptedException e) {
+                Log.e("BarcodeScanner", "Camera initialization failed", e);
+            }
+        },
                 ContextCompat.getMainExecutor(requireContext()));
     }
 
@@ -352,7 +353,5 @@ public class NtrmFragment extends Fragment {
         // Shut down the camera executor
         cameraExecutor.shutdown();
     }
-
-
 
 }
