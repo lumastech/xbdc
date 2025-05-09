@@ -12,17 +12,15 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.ViewModelProvider;
 
 import com.bumptech.glide.Glide;
 import com.edurole.ibuy.DataSync;
 import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
-import com.edurole.ibuy.databinding.FragmentHomeBinding;
 
 public class HomeFragment extends Fragment {
-    View growersBtn, cropsBtn, contractBtn, banksBtn, bookingsBtn, barcodeScannerBtn;
+    View growersBtn, cropsBtn, contractBtn, banksBtn, bookingsBtn, baleReclassifyBtn;
     View growersSyncBtn, cropsSyncBtn, contractSyncBtn, banksSyncBtn, dispatchBtn, dispatchReceiveBtn;
     View addGrowersBtn, addCropsBtn, addContractBtn, addBanksBtn, addBookingBtn, addInputBtn;
     TextView growerCount, cropCount, contractCount, bankCount, bookingCount;
@@ -62,7 +60,7 @@ public class HomeFragment extends Fragment {
         contractBtn = view.findViewById(R.id.contracts);
         banksBtn = view.findViewById(R.id.banks);
         bookingsBtn = view.findViewById(R.id.bookings_icon);
-        barcodeScannerBtn = view.findViewById(R.id.bale_scanner_btn);
+        baleReclassifyBtn = view.findViewById(R.id.bale_reclassify_btn);
 
         growersSyncBtn = view.findViewById(R.id.growers_sync);
         cropsSyncBtn = view.findViewById(R.id.crops_sync);
@@ -188,11 +186,11 @@ public class HomeFragment extends Fragment {
             }
         });
 
-        barcodeScannerBtn.setOnClickListener(new View.OnClickListener() {
+        baleReclassifyBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 if(listener != null){
-                    listener.onButtonClicked(R.id.nav_bale_scanner);
+                    listener.onButtonClicked(R.id.nav_bale_reclasify);
                 }
             }
         });
