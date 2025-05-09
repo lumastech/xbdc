@@ -76,10 +76,30 @@ public interface ApiInterface {
     @Headers({"Content-Type: application/json", "accept: application/json"})
     @POST("mobileapi/postbooking")
     Call<ApiResponse> postBooking(@Body FloorBooking data, @Header("Authorization") String token);
-
+    // bale classification
     @Headers({"Content-Type: application/json", "accept: application/json"})
-    @POST("mobileapi/postbale")
-    Call<ApiResponse> postBale(@Body Bale data, @Header("Authorization") String token);
+    @POST("mobileapi/classification")
+    Call<ApiResponse> baleClassify(@Body Bale data, @Header("Authorization") String token);
+
+    // bale Re-classification
+    @Headers({"Content-Type: application/json", "accept: application/json"})
+    @POST("mobileapi/reclassification")
+    Call<ApiResponse> baleReclassify(@Body Bale data, @Header("Authorization") String token);
+
+    // bale Arbitration
+    @Headers({"Content-Type: application/json", "accept: application/json"})
+    @POST("mobileapi/arbitration")
+    Call<ApiResponse> baleArbitration(@Body Bale data, @Header("Authorization") String token);
+
+    // bale ntrm check
+    @Headers({"Content-Type: application/json", "accept: application/json"})
+    @POST("mobileapi/ntrm-check")
+    Call<ApiResponse> baleNtmr(@Body Bale data, @Header("Authorization") String token);
+
+    // bale moisture check
+    @Headers({"Content-Type: application/json", "accept: application/json"})
+    @POST("mobileapi/moisture-check")
+    Call<ApiResponse> baleMoisture(@Body Bale data, @Header("Authorization") String token);
 
     @Headers({"Content-Type: application/json", "accept: application/json"})
     @POST("mobileapi/postdispatch")
