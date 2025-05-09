@@ -93,8 +93,8 @@ public class ClassificationFragment extends Fragment {
     TextView classTv;
     ArrayList<String> gradesList; // = new ArrayList<>(Arrays.asList("c100", "c200", "c300"));
     ArrayList<String> baleCommentList = new ArrayList<>(
-            Arrays.asList("Moldy", "Mixed TFA", "Dry", "Wet", "Underweight", "Overweight", "NTRM", "RTG", "Price dispute")
-    );
+            Arrays.asList("Moldy", "Mixed TFA", "Dry", "Wet", "Underweight", "Overweight", "NTRM", "RTG",
+                    "Price dispute"));
 
     private long lastScanTime = 0;
     private static final long SCAN_INTERVAL_MS = 1000;
@@ -115,7 +115,7 @@ public class ClassificationFragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
+            Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_classification, container, false);
     }
@@ -173,9 +173,9 @@ public class ClassificationFragment extends Fragment {
         baleStatus.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                if (baleStatus.isChecked()){
+                if (baleStatus.isChecked()) {
                     commentCont.setVisibility(View.VISIBLE);
-                }else {
+                } else {
                     commentCont.setVisibility(View.GONE);
                 }
             }
@@ -184,15 +184,15 @@ public class ClassificationFragment extends Fragment {
         saveBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (!baleID.getText().toString().trim().isEmpty()){
+                if (!baleID.getText().toString().trim().isEmpty()) {
                     bale.setId(Long.parseLong(baleID.getText().toString().trim()));
                     baleID.setError(null);
-                }else {
+                } else {
                     baleID.setError("Bale ID is required");
                     return;
                 }
 
-                if (bale.getBaleClass() == null || bale.getBaleClass().isEmpty()){
+                if (bale.getBaleClass() == null || bale.getBaleClass().isEmpty()) {
                     utility.setError(baleClass);
                     return;
                 }
@@ -201,8 +201,10 @@ public class ClassificationFragment extends Fragment {
         });
 
         // Check camera permissions
-        if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(requireActivity(), new String[]{Manifest.permission.CAMERA}, CAMERA_PERMISSION_REQUEST_CODE);
+        if (ContextCompat.checkSelfPermission(requireContext(),
+                Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(requireActivity(), new String[] { Manifest.permission.CAMERA },
+                    CAMERA_PERMISSION_REQUEST_CODE);
         }
 
         // Initialize camera executor
@@ -210,7 +212,7 @@ public class ClassificationFragment extends Fragment {
         startCamera();
     }
 
-    private void post(Bale data){
+    private void post(Bale data) {
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
         builder.setPositiveButton(R.string.ok, new DialogInterface.OnClickListener() {
             @Override
@@ -224,41 +226,41 @@ public class ClassificationFragment extends Fragment {
         ProgressDialog dialog = ProgressDialog.show(context, "",
                 "Please wait...", true);
         ConnectivityManager cm = (ConnectivityManager) getSystemService(context, ConnectivityManager.class);
-        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()){
-            Call<ApiResponse> registerResponseCall = Api.apiCall().postBale(data, utility.token());
+        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()) {
+            Call<ApiResponse> registerResponseCall = Api.apiCall().baleClassify(data, utility.token());
             registerResponseCall.enqueue(new Callback<ApiResponse>() {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
 
-                    if (response.isSuccessful()){
+                    if (response.isSuccessful()) {
                         assert response.body() != null;
-                        if (response.body().isSuccess()){
+                        if (response.body().isSuccess()) {
                             utility.vibrate(100);
 
-                            if (response.body().getMessage() != null){
+                            if (response.body().getMessage() != null) {
                                 Toast.makeText(context, response.body().getMessage(), Toast.LENGTH_SHORT).show();
                             } else {
                                 Toast.makeText(context, "Grade saved!", Toast.LENGTH_SHORT).show();
                             }
-                            popBack(R.id.nav_bale_grading,true);
-                        }else{
-                            if (response.body().getMessage() != null){
+                            popBack(R.id.nav_bale_grading, true);
+                        } else {
+                            if (response.body().getMessage() != null) {
                                 utility.generalDialog(response.body().getMessage());
                             } else {
-                                utility.generalDialog("We received an expected response! Please try again");
+                                utility.generalDialog("We received Unexpected response! Please try again");
                             }
                         }
                         dialog.dismiss();
-                    }else {
+                    } else {
                         dialog.dismiss();
-                        utility.generalDialog("We received an expected response! Please try again");
+                        utility.generalDialog("We received Unexpected response! Please try again");
                     }
                 }
 
                 @Override
                 public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {
-                    String message = "Error : "+t.getLocalizedMessage();
-                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")){
+                    String message = "Error : " + t.getLocalizedMessage();
+                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")) {
                         message = "We are having trouble connecting to the internet! Please make sure you have a working Internet connection.";
                     }
                     utility.generalDialog(message);
@@ -267,7 +269,7 @@ public class ClassificationFragment extends Fragment {
                     alertDialog.show();
                 }
             });
-        }else{
+        } else {
             dialog.dismiss();
             utility.generalDialog("There is no Internet connection!");
         }
@@ -276,8 +278,8 @@ public class ClassificationFragment extends Fragment {
     private void popBack(int id, boolean refresh) {
         NavController navController = Navigation.findNavController(requireView());
         navController.popBackStack(id, true);
-        if (refresh){
-            if (listener != null){
+        if (refresh) {
+            if (listener != null) {
                 listener.onButtonClicked(id);
             }
         }
@@ -294,10 +296,10 @@ public class ClassificationFragment extends Fragment {
         }
     }
 
-
     @OptIn(markerClass = ExperimentalGetImage.class)
     private void startCamera() {
-        ListenableFuture<ProcessCameraProvider> cameraProviderFuture = ProcessCameraProvider.getInstance(requireContext());
+        ListenableFuture<ProcessCameraProvider> cameraProviderFuture = ProcessCameraProvider
+                .getInstance(requireContext());
 
         cameraProviderFuture.addListener(() -> {
             try {
@@ -321,7 +323,8 @@ public class ClassificationFragment extends Fragment {
                         return;
                     }
                     // Convert ImageProxy to InputImage
-                    InputImage image = InputImage.fromMediaImage(Objects.requireNonNull(imageProxy.getImage()), imageProxy.getImageInfo().getRotationDegrees());
+                    InputImage image = InputImage.fromMediaImage(Objects.requireNonNull(imageProxy.getImage()),
+                            imageProxy.getImageInfo().getRotationDegrees());
 
                     // Initialize the barcode scanner
                     BarcodeScannerOptions options = new BarcodeScannerOptions.Builder()
@@ -337,7 +340,7 @@ public class ClassificationFragment extends Fragment {
                                     if (rawValue != null && !isProcessing) {
                                         // Update the UI with the scanned barcode
                                         requireActivity().runOnUiThread(() -> {
-                                            if (!Objects.equals(lastScan, rawValue)){
+                                            if (!Objects.equals(lastScan, rawValue)) {
                                                 tvResult.setText("Scanned: " + rawValue);
                                                 baleID.setText(rawValue);
                                                 lastScan = rawValue;
@@ -364,10 +367,10 @@ public class ClassificationFragment extends Fragment {
                 Log.e("BarcodeScanner", "Camera initialization failed", e);
             }
         },
-        ContextCompat.getMainExecutor(requireContext()));
+                ContextCompat.getMainExecutor(requireContext()));
     }
 
-    public void getGrades(String baleId){
+    public void getGrades(String baleId) {
         isProcessing = true;
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
         builder.setPositiveButton(R.string.ok, new DialogInterface.OnClickListener() {
@@ -380,44 +383,44 @@ public class ClassificationFragment extends Fragment {
 
         alertDialog = builder.create();
         ProgressDialog dialog = ProgressDialog.show(context, "",
-                "Please wait...", true);
+                "Getting grades...", true);
         ConnectivityManager cm = (ConnectivityManager) getSystemService(context, ConnectivityManager.class);
-        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()){
+        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()) {
             Call<ApiResponse> registerResponseCall = Api.apiCall().getGrades(baleId, utility.token());
             registerResponseCall.enqueue(new Callback<ApiResponse>() {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
                     isProcessing = false;
-                    if (response.isSuccessful()){
+                    if (response.isSuccessful()) {
                         assert response.body() != null;
-                        if (response.body().isSuccess()){
+                        if (response.body().isSuccess()) {
                             gradesList = utility.gradeToList(response.body().getGrades());
                             listAdapter.clear();
                             listAdapter.addAll(gradesList);
                             listAdapter.notifyDataSetChanged();
                             baleClass.setAdapter(listAdapter);
-                            if (!response.body().getGrades().isEmpty()){
+                            if (!response.body().getGrades().isEmpty()) {
                                 classTv.setText("Classification  -- ".concat(response.body().getGrades().get(0).Type));
                             }
-                        }else{
-                            if (response.body().getMessage() != null){
+                        } else {
+                            if (response.body().getMessage() != null) {
                                 utility.generalDialog(response.body().getMessage());
                             } else {
-                                utility.generalDialog("We received an expected response! Please try again");
+                                utility.generalDialog("We received Unexpected response! Please try again");
                             }
                         }
                         dialog.dismiss();
-                    }else {
+                    } else {
                         dialog.dismiss();
-                        utility.generalDialog("We received an expected response! Please try again");
+                        utility.generalDialog("We received Unexpected response! Please try again");
                     }
                 }
 
                 @Override
                 public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {
                     isProcessing = false;
-                    String message = "Error : "+t.getLocalizedMessage();
-                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")){
+                    String message = "Error : " + t.getLocalizedMessage();
+                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")) {
                         message = "We are having trouble connecting to the internet! Please make sure you have a working Internet connection.";
                     }
                     utility.generalDialog(message);
@@ -426,7 +429,7 @@ public class ClassificationFragment extends Fragment {
                     alertDialog.show();
                 }
             });
-        }else{
+        } else {
             dialog.dismiss();
             utility.generalDialog("There is no Internet connection!");
         }
