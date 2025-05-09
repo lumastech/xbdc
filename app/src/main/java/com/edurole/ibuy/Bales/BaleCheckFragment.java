@@ -265,7 +265,7 @@ public class BaleCheckFragment extends Fragment {
                 "Please wait...", true);
         ConnectivityManager cm = (ConnectivityManager) getSystemService(context, ConnectivityManager.class);
         if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()){
-            Call<ApiResponse> registerResponseCall = Api.apiCall().postBale(data, utility.token());
+            Call<ApiResponse> registerResponseCall = Api.apiCall().baleReclassify(data, utility.token());
             registerResponseCall.enqueue(new Callback<ApiResponse>() {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
@@ -287,13 +287,13 @@ public class BaleCheckFragment extends Fragment {
                             if (response.body().getMessage() != null){
                                 utility.generalDialog(response.body().getMessage());
                             } else {
-                                utility.generalDialog("We received an expected response! Please try again");
+                                utility.generalDialog("We received Unexpected response! Please try again");
                             }
                         }
                         dialog.dismiss();
                     }else {
                         dialog.dismiss();
-                        utility.generalDialog("We received an expected response! Please try again");
+                        utility.generalDialog("We received Unexpected response! Please try again");
                     }
                 }
 
