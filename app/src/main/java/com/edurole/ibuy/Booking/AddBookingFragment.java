@@ -44,7 +44,6 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-
 public class AddBookingFragment extends Fragment {
     private EditText etGrowerID, etBales, etSaleDate, etNrc;
     private MaterialAutoCompleteTextView etSalesFloor;
@@ -60,8 +59,9 @@ public class AddBookingFragment extends Fragment {
             "LUN", // BuyLeaf Lundazi
             "MUL", // BuyLeaf Mulilima
             "NKE", // BuyLeaf Nkeyema
-            "TAZ"  // TAZ Lusaka
+            "TAZ" // TAZ Lusaka
     ));
+
     public AddBookingFragment() {
         // Required empty public constructor
     }
@@ -77,7 +77,7 @@ public class AddBookingFragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
+            Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_add_booking, container, false);
     }
@@ -87,7 +87,7 @@ public class AddBookingFragment extends Fragment {
 
         context = getContext();
         utility = new Utility(context);
-        
+
         etBales = view.findViewById(R.id.etBales);
         etSaleDate = view.findViewById(R.id.etSaleDate);
         etSalesFloor = view.findViewById(R.id.etSalesFloor);
@@ -114,7 +114,7 @@ public class AddBookingFragment extends Fragment {
         // Initialize EditText fields
         floorBooking = Utility.selectedBooking;
         preFill(floorBooking);
-        if (floorBooking == null){
+        if (floorBooking == null) {
             floorBooking = new FloorBooking();
         }
         Utility.selectedBooking = null;
@@ -129,32 +129,30 @@ public class AddBookingFragment extends Fragment {
                 post(floorBooking);
             }
         });
-
-
     }
-    
-    private boolean validate(){
+
+    private boolean validate() {
         boolean valid = true;
-        
-        if (etNrc.getText().toString().trim().isEmpty() && floorBooking.getGrowerID() == null){
+
+        if (etNrc.getText().toString().trim().isEmpty() && floorBooking.getGrowerID() == null) {
             valid = false;
             etNrc.setError("NRC is required!");
         }
 
-        if (etBales.getText().toString().trim().isEmpty()){
+        if (etBales.getText().toString().trim().isEmpty()) {
             valid = false;
             etBales.setError("Number of Bales is required!");
         }
-        
-        if (etSalesFloor.getText().toString().trim().isEmpty()){
+
+        if (etSalesFloor.getText().toString().trim().isEmpty()) {
             valid = false;
             etSalesFloor.setError("Please select Sales Floor");
         }
-        
+
         return valid;
     }
 
-    private void post(FloorBooking data){
+    private void post(FloorBooking data) {
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
         builder.setPositiveButton(R.string.ok, new DialogInterface.OnClickListener() {
             @Override
@@ -168,35 +166,35 @@ public class AddBookingFragment extends Fragment {
         ProgressDialog dialog = ProgressDialog.show(context, "",
                 "Please wait...", true);
         ConnectivityManager cm = (ConnectivityManager) getSystemService(context, ConnectivityManager.class);
-        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()){
+        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()) {
             Call<ApiResponse> registerResponseCall = Api.apiCall().postBooking(data, utility.token());
             registerResponseCall.enqueue(new Callback<ApiResponse>() {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
 
-                    if (response.isSuccessful()){
+                    if (response.isSuccessful()) {
                         assert response.body() != null;
-                        if (response.body().isSuccess()){
+                        if (response.body().isSuccess()) {
                             popBack(R.id.nav_add_booking);
                             Toast.makeText(context, "Booking saved!", Toast.LENGTH_SHORT).show();
-                        }else{
-                            if (response.body().getStatus() != null){
+                        } else {
+                            if (response.body().getStatus() != null) {
                                 utility.generalDialog(response.body().getStatus());
                             } else {
-                                utility.generalDialog("We received an expected response! Please try again");
+                                utility.generalDialog("We received Unexpected response! Please try again");
                             }
                         }
                         dialog.dismiss();
-                    }else {
+                    } else {
                         dialog.dismiss();
-                        utility.generalDialog("We received an expected response! Please try again");
+                        utility.generalDialog("We received Unexpected response! Please try again");
                     }
                 }
 
                 @Override
                 public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {
-                    String message = "Error : "+t.getLocalizedMessage();
-                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")){
+                    String message = "Error : " + t.getLocalizedMessage();
+                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")) {
                         message = "We are having trouble connecting to the internet! Please make sure you have a working Internet connection.";
                     }
                     utility.generalDialog(message);
@@ -205,7 +203,7 @@ public class AddBookingFragment extends Fragment {
                     alertDialog.show();
                 }
             });
-        }else{
+        } else {
             dialog.dismiss();
             utility.generalDialog("There is no Internet connection!");
         }
@@ -224,11 +222,11 @@ public class AddBookingFragment extends Fragment {
                 context,
                 (view, selectedYear, selectedMonth, selectedDay) -> {
                     // Format the selected date as YYYY-MM-DD
-                    String formattedDate = String.format("%04d-%02d-%02d", selectedYear, selectedMonth + 1, selectedDay);
+                    String formattedDate = String.format("%04d-%02d-%02d", selectedYear, selectedMonth + 1,
+                            selectedDay);
                     etSaleDate.setText(formattedDate); // Set the selected date to the EditText
                 },
-                year, month, day
-        );
+                year, month, day);
         datePickerDialog.show();
     }
 
@@ -237,13 +235,13 @@ public class AddBookingFragment extends Fragment {
         navController.popBackStack(id, true);
     }
 
-    private void preFill(FloorBooking floorBooking){
-        if (floorBooking != null ){
+    private void preFill(FloorBooking floorBooking) {
+        if (floorBooking != null) {
             etBales.setText(floorBooking.getBales());
             etSaleDate.setText(floorBooking.getSaleDate());
             etSalesFloor.setText(floorBooking.getSalesFloor());
             etNrc.setText(floorBooking.getGrowerID());
-            if (!etNrc.getText().toString().trim().isEmpty()){
+            if (!etNrc.getText().toString().trim().isEmpty()) {
                 etNrc.setEnabled(false);
             }
             btnSubmit.setText("UPDATE");
