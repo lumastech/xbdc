@@ -85,6 +85,7 @@ public class ClassificationFragment extends Fragment {
     private Button saveBtn;
     CheckBox baleStatus;
     ArrayAdapter<String> listAdapter;
+    ArrayAdapter<String> commentAdapter;
     private Bale bale;
     private boolean isProcessing = false;
     Spinner baleComment;
@@ -153,9 +154,9 @@ public class ClassificationFragment extends Fragment {
             imm.hideSoftInputFromWindow(baleClass.getWindowToken(), 0);
         });
 
-        listAdapter = new ArrayAdapter<String>(requireContext(), R.layout.dropdown_item, baleCommentList);
-        listAdapter.setDropDownViewResource(android.R.layout.simple_dropdown_item_1line);
-        baleComment.setAdapter(listAdapter);
+        commentAdapter = new ArrayAdapter<String>(requireContext(), R.layout.dropdown_item, baleCommentList);
+        commentAdapter.setDropDownViewResource(android.R.layout.simple_dropdown_item_1line);
+        baleComment.setAdapter(commentAdapter);
 
         baleComment.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
@@ -394,6 +395,7 @@ public class ClassificationFragment extends Fragment {
                             listAdapter.clear();
                             listAdapter.addAll(gradesList);
                             listAdapter.notifyDataSetChanged();
+                            baleClass.setAdapter(listAdapter);
                             if (!response.body().getGrades().isEmpty()){
                                 classTv.setText("Classification  -- ".concat(response.body().getGrades().get(0).Type));
                             }
