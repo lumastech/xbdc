@@ -166,6 +166,11 @@
         android:label="Bale Grading"
         tools:layout="@layout/fragment_classification" />
 
+    <fragment
+        android:id="@+id/nav_bale_reclasify"
+        android:name="com.edurole.ibuy.Bales.ReClassificationFragment"
+        android:label="Bale Reclassification"
+        tools:layout="@layout/fragment_classification" />
 
     <fragment
         android:id="@+id/nav_arbitration"
