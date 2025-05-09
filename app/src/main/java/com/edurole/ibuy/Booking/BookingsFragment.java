@@ -35,7 +35,6 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-
 public class BookingsFragment extends Fragment {
 
     private RecyclerView recyclerView;
@@ -60,7 +59,7 @@ public class BookingsFragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
+            Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_bookings, container, false);
     }
@@ -78,8 +77,7 @@ public class BookingsFragment extends Fragment {
 
     }
 
-
-    private void getBookings(){
+    private void getBookings() {
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
         builder.setPositiveButton(R.string.ok, new DialogInterface.OnClickListener() {
             @Override
@@ -93,41 +91,41 @@ public class BookingsFragment extends Fragment {
         ProgressDialog dialog = ProgressDialog.show(context, "",
                 "Please wait...", true);
         ConnectivityManager cm = (ConnectivityManager) getSystemService(context, ConnectivityManager.class);
-        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()){
+        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()) {
             Call<ApiResponse> registerResponseCall = Api.apiCall().getBookings(utility.token());
             registerResponseCall.enqueue(new Callback<ApiResponse>() {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
 
-                    if (response.isSuccessful()){
+                    if (response.isSuccessful()) {
                         assert response.body() != null;
-                        if (response.body().isSuccess()){
+                        if (response.body().isSuccess()) {
                             floorBookingList = response.body().getBookings();
                             // Set up adapter
                             floorBookingAdapter = new FloorBookingAdapter(floorBookingList, new SelectBookingFloor() {
                                 @Override
                                 public void onClicked(FloorBooking item) {
                                     Utility.selectedBooking = item;
-                                    if (navListener != null){
+                                    if (navListener != null) {
                                         navListener.onButtonClicked(R.id.nav_add_booking);
                                     }
                                 }
                             });
                             recyclerView.setAdapter(floorBookingAdapter);
-                        }else{
-                            utility.generalDialog("We received an expected response! Please try again");
+                        } else {
+                            utility.generalDialog("We received Unexpected response! Please try again");
                         }
                         dialog.dismiss();
-                    }else {
+                    } else {
                         dialog.dismiss();
-                        utility.generalDialog("We received an expected response! Please try again");
+                        utility.generalDialog("We received Unexpected response! Please try again");
                     }
                 }
 
                 @Override
                 public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {
-                    String message = "Error : "+t.getLocalizedMessage();
-                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")){
+                    String message = "Error : " + t.getLocalizedMessage();
+                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")) {
                         message = "We are having trouble connecting to the internet! Please make sure you have a working Internet connection.";
                     }
                     utility.generalDialog(message);
@@ -136,7 +134,7 @@ public class BookingsFragment extends Fragment {
                     alertDialog.show();
                 }
             });
-        }else{
+        } else {
             dialog.dismiss();
             utility.generalDialog("There is no Internet connection!");
         }
@@ -146,7 +144,7 @@ public class BookingsFragment extends Fragment {
     public void onAttach(@NonNull Context context) {
         super.onAttach(context);
         this.context = context;
-        if (context instanceof NavListener){
+        if (context instanceof NavListener) {
             navListener = (NavListener) context;
         }
     }
