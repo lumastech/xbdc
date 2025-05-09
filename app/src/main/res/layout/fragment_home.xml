@@ -272,7 +272,7 @@
                     </LinearLayout>
 
                     <LinearLayout
-                        android:id="@+id/bale_scanner_btn"
+                        android:id="@+id/bale_reclassify_btn"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
@@ -285,21 +285,15 @@
                             android:layout_width="50dp"
                             android:layout_height="50dp"
                             android:layout_gravity="center"
-                            android:src="@drawable/scanner_icon" />
+                            android:src="@drawable/search_3d" />
 
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:gravity="center"
-                            android:text="Bale"
+                            android:text="Bale\nReclassify"
                             android:textSize="14sp" />
 
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:text="Scanner"
-                            android:textSize="14sp" />
                     </LinearLayout>
 
                     <LinearLayout
