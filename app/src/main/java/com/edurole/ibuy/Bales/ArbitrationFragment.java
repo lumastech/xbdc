@@ -31,10 +31,14 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
+import android.widget.CompoundButton;
 import android.widget.EditText;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -54,6 +58,7 @@ import com.google.mlkit.vision.barcode.common.Barcode;
 import com.google.mlkit.vision.common.InputImage;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
@@ -81,7 +86,14 @@ public class ArbitrationFragment extends Fragment {
     CheckBox baleStatus;
     ArrayAdapter<String> listAdapter;
     private Bale bale;
+    private boolean isProcessing = false;
+    Spinner baleComment;
+    View commentCont;
+    TextView classTv;
     ArrayList<String> gradesList; // = new ArrayList<>(Arrays.asList("c100", "c200", "c300"));
+    ArrayList<String> baleCommentList = new ArrayList<>(
+            Arrays.asList("Moldy", "Mixed TFA", "Dry", "Wet", "Underweight", "Overweight", "NTRM", "RTG", "Price dispute")
+    );
 
     private long lastScanTime = 0;
     private static final long SCAN_INTERVAL_MS = 1000;
@@ -104,7 +116,7 @@ public class ArbitrationFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_arbitration, container, false);
+        return inflater.inflate(R.layout.fragment_classification, container, false);
     }
 
     @Override
@@ -117,9 +129,13 @@ public class ArbitrationFragment extends Fragment {
         baleClass = view.findViewById(R.id.etClass);
         baleID = view.findViewById(R.id.etBale);
         baleStatus = view.findViewById(R.id.etBaleStatus);
+        baleComment = view.findViewById(R.id.etComment);
+        commentCont = view.findViewById(R.id.comment_cont);
         previewView = view.findViewById(R.id.previewView);
         tvResult = view.findViewById(R.id.tvResult);
         saveBtn = view.findViewById(R.id.save_btn);
+        commentCont.setVisibility(View.GONE);
+        classTv = view.findViewById(R.id.classTv);
 
         gradesList = dataSync.getGrades();
 
@@ -130,7 +146,38 @@ public class ArbitrationFragment extends Fragment {
 
         baleClass.setOnItemClickListener((parent, iView, position, id) -> {
             String selectedItem = (String) parent.getItemAtPosition(position);
-            bale.setBaleClass(selectedItem);
+            if (!Objects.equals(selectedItem, "Select Class")) {
+                bale.setBaleClass(selectedItem);
+            }
+            InputMethodManager imm = (InputMethodManager) context.getSystemService(Context.INPUT_METHOD_SERVICE);
+            imm.hideSoftInputFromWindow(baleClass.getWindowToken(), 0);
+        });
+
+        listAdapter = new ArrayAdapter<String>(requireContext(), R.layout.dropdown_item, baleCommentList);
+        listAdapter.setDropDownViewResource(android.R.layout.simple_dropdown_item_1line);
+        baleComment.setAdapter(listAdapter);
+
+        baleComment.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> adapterView, View view, int pos, long id) {
+                bale.setComment(baleCommentList.get(pos));
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> adapterView) {
+
+            }
+        });
+
+        baleStatus.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                if (baleStatus.isChecked()){
+                    commentCont.setVisibility(View.VISIBLE);
+                }else {
+                    commentCont.setVisibility(View.GONE);
+                }
+            }
         });
 
         saveBtn.setOnClickListener(new View.OnClickListener() {
@@ -177,7 +224,7 @@ public class ArbitrationFragment extends Fragment {
                 "Please wait...", true);
         ConnectivityManager cm = (ConnectivityManager) getSystemService(context, ConnectivityManager.class);
         if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()){
-            Call<ApiResponse> registerResponseCall = Api.apiCall().postBale(data, utility.token());
+            Call<ApiResponse> registerResponseCall = Api.apiCall().baleArbitration(data, utility.token());
             registerResponseCall.enqueue(new Callback<ApiResponse>() {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
@@ -186,26 +233,24 @@ public class ArbitrationFragment extends Fragment {
                         assert response.body() != null;
                         if (response.body().isSuccess()){
                             utility.vibrate(100);
-                            popBack(R.id.nav_arbitration,true);
-                            if (listener != null){
-                                listener.onButtonClicked(R.id.nav_arbitration);
-                            }
+
                             if (response.body().getMessage() != null){
                                 Toast.makeText(context, response.body().getMessage(), Toast.LENGTH_SHORT).show();
                             } else {
                                 Toast.makeText(context, "Grade saved!", Toast.LENGTH_SHORT).show();
                             }
+                            popBack(R.id.nav_arbitration,true);
                         }else{
                             if (response.body().getMessage() != null){
                                 utility.generalDialog(response.body().getMessage());
                             } else {
-                                utility.generalDialog("We received an expected response! Please try again");
+                                utility.generalDialog("We received Unexpected response! Please try again");
                             }
                         }
                         dialog.dismiss();
                     }else {
                         dialog.dismiss();
-                        utility.generalDialog("We received an expected response! Please try again");
+                        utility.generalDialog("We received Unexpected response! Please try again");
                     }
                 }
 
@@ -288,7 +333,7 @@ public class ArbitrationFragment extends Fragment {
                                     .addOnSuccessListener(barcodes -> {
                                         for (Barcode barcode : barcodes) {
                                             String rawValue = barcode.getRawValue();
-                                            if (rawValue != null) {
+                                            if (rawValue != null && !isProcessing) {
                                                 // Update the UI with the scanned barcode
                                                 requireActivity().runOnUiThread(() -> {
                                                     if (!Objects.equals(lastScan, rawValue)){
@@ -296,6 +341,7 @@ public class ArbitrationFragment extends Fragment {
                                                         baleID.setText(rawValue);
                                                         lastScan = rawValue;
                                                         utility.vibrate(70);
+                                                        getGrades(rawValue);
                                                     }
                                                 });
                                             }
@@ -320,13 +366,75 @@ public class ArbitrationFragment extends Fragment {
                 ContextCompat.getMainExecutor(requireContext()));
     }
 
+    public void getGrades(String baleId){
+        isProcessing = true;
+        AlertDialog.Builder builder = new AlertDialog.Builder(context);
+        builder.setPositiveButton(R.string.ok, new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                //
+            }
+        });
+        AlertDialog alertDialog;
+
+        alertDialog = builder.create();
+        ProgressDialog dialog = ProgressDialog.show(context, "",
+                "Getting grades...", true);
+        ConnectivityManager cm = (ConnectivityManager) getSystemService(context, ConnectivityManager.class);
+        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()){
+            Call<ApiResponse> registerResponseCall = Api.apiCall().getGrades(baleId, utility.token());
+            registerResponseCall.enqueue(new Callback<ApiResponse>() {
+                @Override
+                public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
+                    isProcessing = false;
+                    if (response.isSuccessful()){
+                        assert response.body() != null;
+                        if (response.body().isSuccess()){
+                            gradesList = utility.gradeToList(response.body().getGrades());
+                            listAdapter.clear();
+                            listAdapter.addAll(gradesList);
+                            listAdapter.notifyDataSetChanged();
+                            baleClass.setAdapter(listAdapter);
+                            if (!response.body().getGrades().isEmpty()){
+                                classTv.setText("Classification  -- ".concat(response.body().getGrades().get(0).Type));
+                            }
+                        }else{
+                            if (response.body().getMessage() != null){
+                                utility.generalDialog(response.body().getMessage());
+                            } else {
+                                utility.generalDialog("We received Unexpected response! Please try again");
+                            }
+                        }
+                        dialog.dismiss();
+                    }else {
+                        dialog.dismiss();
+                        utility.generalDialog("We received Unexpected response! Please try again");
+                    }
+                }
+
+                @Override
+                public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {
+                    isProcessing = false;
+                    String message = "Error : "+t.getLocalizedMessage();
+                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")){
+                        message = "We are having trouble connecting to the internet! Please make sure you have a working Internet connection.";
+                    }
+                    utility.generalDialog(message);
+                    dialog.dismiss();
+                    builder.setMessage(message);
+                    alertDialog.show();
+                }
+            });
+        }else{
+            dialog.dismiss();
+            utility.generalDialog("There is no Internet connection!");
+        }
+    }
+
     @Override
     public void onDestroyView() {
         super.onDestroyView();
         // Shut down the camera executor
         cameraExecutor.shutdown();
     }
-
-
-
 }
