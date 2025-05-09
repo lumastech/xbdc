@@ -63,7 +63,6 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-
 public class BaleDispatchFragment extends Fragment {
 
     private static final int CAMERA_PERMISSION_REQUEST_CODE = 100;
@@ -84,6 +83,7 @@ public class BaleDispatchFragment extends Fragment {
     boolean posting = false;
 
     NavListener listener;
+
     public BaleDispatchFragment() {
         // Required empty public constructor
     }
@@ -99,7 +99,7 @@ public class BaleDispatchFragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
+            Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_bale_dispatch, container, false);
     }
@@ -111,7 +111,6 @@ public class BaleDispatchFragment extends Fragment {
         utility = new Utility(context);
         dispatch = Utility.SELECT_DISPATCH;
 
-
         // Initialize views
         previewView = view.findViewById(R.id.previewView);
         tvResult = view.findViewById(R.id.tvResult);
@@ -121,13 +120,13 @@ public class BaleDispatchFragment extends Fragment {
         finishOpt = view.findViewById(R.id.finish_btn);
         cameraFrame = view.findViewById(R.id.camera_frame);
 
-        if (Utility.DISPATCH_MODE != null && Utility.DISPATCH_MODE.equals("receiving")){
+        if (Utility.DISPATCH_MODE != null && Utility.DISPATCH_MODE.equals("receiving")) {
             addBaleBtn.setText("Receive");
             actionCheckBox.setChecked(false);
             actionCheckBox.setVisibility(View.GONE);
         }
 
-        if (Utility.DISPATCH_MODE != null && Utility.DISPATCH_MODE.equals("receiving")){
+        if (Utility.DISPATCH_MODE != null && Utility.DISPATCH_MODE.equals("receiving")) {
             if (getActivity() != null && ((AppCompatActivity) getActivity()).getSupportActionBar() != null) {
                 ((AppCompatActivity) getActivity()).getSupportActionBar().setTitle("Bale Receiving");
             }
@@ -145,10 +144,12 @@ public class BaleDispatchFragment extends Fragment {
                 addBaleBtn.setVisibility(View.GONE);
                 cameraFrame.setVisibility(View.VISIBLE);
                 finishOpt.setVisibility(View.VISIBLE);
-                if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+                if (ContextCompat.checkSelfPermission(requireContext(),
+                        Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
                     startCamera();
                 } else {
-                    ActivityCompat.requestPermissions(requireActivity(), new String[]{Manifest.permission.CAMERA}, CAMERA_PERMISSION_REQUEST_CODE);
+                    ActivityCompat.requestPermissions(requireActivity(), new String[] { Manifest.permission.CAMERA },
+                            CAMERA_PERMISSION_REQUEST_CODE);
                 }
             }
         });
@@ -157,9 +158,9 @@ public class BaleDispatchFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 dispatch.action = "update";
-                if (Utility.DISPATCH_MODE != null && Utility.DISPATCH_MODE.equals("receiving")){
+                if (Utility.DISPATCH_MODE != null && Utility.DISPATCH_MODE.equals("receiving")) {
                     dispatch.Status = "Received";
-                }else {
+                } else {
                     dispatch.Status = "In-transit";
                 }
                 updateDispatch(dispatch);
@@ -167,8 +168,10 @@ public class BaleDispatchFragment extends Fragment {
         });
 
         // Check camera permissions
-        if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(requireActivity(), new String[]{Manifest.permission.CAMERA}, CAMERA_PERMISSION_REQUEST_CODE);
+        if (ContextCompat.checkSelfPermission(requireContext(),
+                Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(requireActivity(), new String[] { Manifest.permission.CAMERA },
+                    CAMERA_PERMISSION_REQUEST_CODE);
         }
 
         // Initialize camera executor
@@ -189,30 +192,30 @@ public class BaleDispatchFragment extends Fragment {
         ProgressDialog dialog = ProgressDialog.show(context, "Dispatching",
                 "Please wait...", true);
         ConnectivityManager cm = (ConnectivityManager) getSystemService(context, ConnectivityManager.class);
-        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()){
+        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()) {
             Call<ApiResponse> registerResponseCall = Api.apiCall().postDispatch(data, utility.token());
             registerResponseCall.enqueue(new Callback<ApiResponse>() {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
-                    if (response.isSuccessful()){
+                    if (response.isSuccessful()) {
                         assert response.body() != null;
-                        if (response.body().isSuccess()){
+                        if (response.body().isSuccess()) {
                             Toast.makeText(context, "Bales Dispatched!", Toast.LENGTH_SHORT).show();
                             popBack();
-                        }else{
+                        } else {
                             utility.generalDialog("Bale Dispatch Failed!");
                         }
                         dialog.dismiss();
-                    }else {
+                    } else {
                         dialog.dismiss();
-                        utility.generalDialog("We received an expected response! Please try again");
+                        utility.generalDialog("We received Unexpected response! Please try again");
                     }
                 }
 
                 @Override
                 public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {
-                    String message = "Error : "+t.getLocalizedMessage();
-                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")){
+                    String message = "Error : " + t.getLocalizedMessage();
+                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")) {
                         message = "We are having trouble connecting to the internet! Please make sure you have a working Internet connection.";
                     }
                     utility.generalDialog(message);
@@ -221,25 +224,27 @@ public class BaleDispatchFragment extends Fragment {
                     alertDialog.show();
                 }
             });
-        }else{
+        } else {
             dialog.dismiss();
             utility.generalDialog("There is no Internet connection!");
         }
     }
 
     @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions,
+            @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         if (requestCode == CAMERA_PERMISSION_REQUEST_CODE) {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 startCamera();
             } else {
-                Toast.makeText(requireContext(), "Camera permission is required to scan barcodes", Toast.LENGTH_SHORT).show();
+                Toast.makeText(requireContext(), "Camera permission is required to scan barcodes", Toast.LENGTH_SHORT)
+                        .show();
             }
         }
     }
 
-    private void postBaleDispatch(BaleDispatch data){
+    private void postBaleDispatch(BaleDispatch data) {
         posting = true;
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
         builder.setPositiveButton(R.string.ok, new DialogInterface.OnClickListener() {
@@ -254,39 +259,39 @@ public class BaleDispatchFragment extends Fragment {
         ProgressDialog dialog = ProgressDialog.show(context, "Dispatching",
                 "Please wait...", true);
         ConnectivityManager cm = (ConnectivityManager) getSystemService(context, ConnectivityManager.class);
-        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()){
+        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()) {
             Call<ApiResponse> registerResponseCall = Api.apiCall().postBaleDispatch(data, utility.token());
             registerResponseCall.enqueue(new Callback<ApiResponse>() {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
 
-                    if (response.isSuccessful()){
+                    if (response.isSuccessful()) {
                         assert response.body() != null;
-                        if (response.body().isSuccess()){
-                            if (Utility.DISPATCH_MODE != null && Utility.DISPATCH_MODE.equals("receiving")){
+                        if (response.body().isSuccess()) {
+                            if (Utility.DISPATCH_MODE != null && Utility.DISPATCH_MODE.equals("receiving")) {
                                 Toast.makeText(context, "Bale Received!", Toast.LENGTH_SHORT).show();
-                            }else {
+                            } else {
                                 Toast.makeText(context, "Bale Dispatched!", Toast.LENGTH_SHORT).show();
                             }
                             scanResult = data.BaleID;
-                            if (response.body().getBaleDispatches() != null){
+                            if (response.body().getBaleDispatches() != null) {
                                 baleDispatches = response.body().getBaleDispatches();
                                 // Set up adapter
                                 baleDispatchAdapter = new BaleDispatchAdapter(baleDispatches);
                                 recyclerView.setAdapter(baleDispatchAdapter);
                             }
-                        }else{
-                            if (response.body().getMessage() != null){
+                        } else {
+                            if (response.body().getMessage() != null) {
                                 utility.generalDialog(response.body().getMessage());
-                            }else {
+                            } else {
                                 utility.generalDialog("Bale Dispatch Failed!");
                             }
                         }
                         dialog.dismiss();
                         posting = false;
-                    }else {
+                    } else {
                         dialog.dismiss();
-                        utility.generalDialog("We received an expected response! Please try again");
+                        utility.generalDialog("We received Unexpected response! Please try again");
                     }
                     startCamera();
                 }
@@ -294,8 +299,8 @@ public class BaleDispatchFragment extends Fragment {
                 @Override
                 public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {
                     posting = false;
-                    String message = "Error : "+t.getLocalizedMessage();
-                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")){
+                    String message = "Error : " + t.getLocalizedMessage();
+                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")) {
                         message = "We are having trouble connecting to the internet! Please make sure you have a working Internet connection.";
                     }
                     utility.generalDialog(message);
@@ -304,7 +309,7 @@ public class BaleDispatchFragment extends Fragment {
                     alertDialog.show();
                 }
             });
-        }else{
+        } else {
             dialog.dismiss();
             utility.generalDialog("There is no Internet connection!");
         }
@@ -312,80 +317,82 @@ public class BaleDispatchFragment extends Fragment {
 
     @OptIn(markerClass = ExperimentalGetImage.class)
     private void startCamera() {
-        ListenableFuture<ProcessCameraProvider> cameraProviderFuture = ProcessCameraProvider.getInstance(requireContext());
+        ListenableFuture<ProcessCameraProvider> cameraProviderFuture = ProcessCameraProvider
+                .getInstance(requireContext());
 
         cameraProviderFuture.addListener(() -> {
-                    try {
-                        ProcessCameraProvider cameraProvider = cameraProviderFuture.get();
+            try {
+                ProcessCameraProvider cameraProvider = cameraProviderFuture.get();
 
-                        // Set up the preview use case
-                        Preview preview = new Preview.Builder().build();
-                        preview.setSurfaceProvider(previewView.getSurfaceProvider());
+                // Set up the preview use case
+                Preview preview = new Preview.Builder().build();
+                preview.setSurfaceProvider(previewView.getSurfaceProvider());
 
-                        // Set up the image analysis use case
-                        ImageAnalysis imageAnalysis = new ImageAnalysis.Builder()
-                                .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
-                                .build();
+                // Set up the image analysis use case
+                ImageAnalysis imageAnalysis = new ImageAnalysis.Builder()
+                        .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
+                        .build();
 
-                        imageAnalysis.setAnalyzer(cameraExecutor, imageProxy -> {
-                            // Convert ImageProxy to InputImage
-                            InputImage image = InputImage.fromMediaImage(Objects.requireNonNull(imageProxy.getImage()), imageProxy.getImageInfo().getRotationDegrees());
+                imageAnalysis.setAnalyzer(cameraExecutor, imageProxy -> {
+                    // Convert ImageProxy to InputImage
+                    InputImage image = InputImage.fromMediaImage(Objects.requireNonNull(imageProxy.getImage()),
+                            imageProxy.getImageInfo().getRotationDegrees());
 
-                            // Initialize the barcode scanner
-                            BarcodeScannerOptions options = new BarcodeScannerOptions.Builder()
-                                    .setBarcodeFormats(Barcode.FORMAT_ALL_FORMATS)
-                                    .build();
-                            BarcodeScanner scanner = BarcodeScanning.getClient(options);
+                    // Initialize the barcode scanner
+                    BarcodeScannerOptions options = new BarcodeScannerOptions.Builder()
+                            .setBarcodeFormats(Barcode.FORMAT_ALL_FORMATS)
+                            .build();
+                    BarcodeScanner scanner = BarcodeScanning.getClient(options);
 
-                            // Process the image
-                            scanner.process(image)
-                                    .addOnSuccessListener(barcodes -> {
-                                        for (Barcode barcode : barcodes) {
-                                            String rawValue = barcode.getRawValue();
-                                            if (rawValue != null) {
-                                                // Update the UI with the scanned barcode
-                                                requireActivity().runOnUiThread(() -> {
-                                                    tvResult.setText("Scanned: " + rawValue);
-                                                    baleDispatch = new BaleDispatch( rawValue, String.valueOf(dispatch.ID));
-                                                    if (!posting) {
-                                                        if (actionCheckBox.isChecked()){
-                                                            baleDispatch.action = "delete";
-                                                        }
+                    // Process the image
+                    scanner.process(image)
+                            .addOnSuccessListener(barcodes -> {
+                                for (Barcode barcode : barcodes) {
+                                    String rawValue = barcode.getRawValue();
+                                    if (rawValue != null) {
+                                        // Update the UI with the scanned barcode
+                                        requireActivity().runOnUiThread(() -> {
+                                            tvResult.setText("Scanned: " + rawValue);
+                                            baleDispatch = new BaleDispatch(rawValue, String.valueOf(dispatch.ID));
+                                            if (!posting) {
+                                                if (actionCheckBox.isChecked()) {
+                                                    baleDispatch.action = "delete";
+                                                }
 
-                                                        if (Utility.DISPATCH_MODE != null && Utility.DISPATCH_MODE.equals("receiving")){
-                                                            baleDispatch.action = "update";
-                                                        }
+                                                if (Utility.DISPATCH_MODE != null
+                                                        && Utility.DISPATCH_MODE.equals("receiving")) {
+                                                    baleDispatch.action = "update";
+                                                }
 
-                                                        if (!rawValue.equals(scanResult)) {
-                                                            postBaleDispatch(baleDispatch);
-                                                        }
-                                                    }
-                                                });
+                                                if (!rawValue.equals(scanResult)) {
+                                                    postBaleDispatch(baleDispatch);
+                                                }
                                             }
-                                        }
-                                    })
-                                    .addOnFailureListener(e -> Log.e("BarcodeScanner", "Barcode scanning failed", e))
-                                    .addOnCompleteListener(task -> imageProxy.close());
-                        });
+                                        });
+                                    }
+                                }
+                            })
+                            .addOnFailureListener(e -> Log.e("BarcodeScanner", "Barcode scanning failed", e))
+                            .addOnCompleteListener(task -> imageProxy.close());
+                });
 
-                        // Bind the use cases to the camera
-                        CameraSelector cameraSelector = new CameraSelector.Builder()
-                                .requireLensFacing(CameraSelector.LENS_FACING_BACK)
-                                .build();
+                // Bind the use cases to the camera
+                CameraSelector cameraSelector = new CameraSelector.Builder()
+                        .requireLensFacing(CameraSelector.LENS_FACING_BACK)
+                        .build();
 
-                        cameraProvider.unbindAll();
-                        Camera camera = cameraProvider.bindToLifecycle(this, cameraSelector, preview, imageAnalysis);
+                cameraProvider.unbindAll();
+                Camera camera = cameraProvider.bindToLifecycle(this, cameraSelector, preview, imageAnalysis);
 
-                    } catch (ExecutionException | InterruptedException e) {
-                        Log.e("BarcodeScanner", "Camera initialization failed", e);
-                    }
-                },
+            } catch (ExecutionException | InterruptedException e) {
+                Log.e("BarcodeScanner", "Camera initialization failed", e);
+            }
+        },
                 ContextCompat.getMainExecutor(requireContext()));
     }
 
-
-    private void getDispatches(Dispatch data){
-        if (Utility.DISPATCH_MODE != null && Utility.DISPATCH_MODE.equals("receiving")){
+    private void getDispatches(Dispatch data) {
+        if (Utility.DISPATCH_MODE != null && Utility.DISPATCH_MODE.equals("receiving")) {
             data.action = "receiving";
         }
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
@@ -401,32 +408,32 @@ public class BaleDispatchFragment extends Fragment {
         ProgressDialog dialog = ProgressDialog.show(context, "",
                 "Please wait...", true);
         ConnectivityManager cm = (ConnectivityManager) getSystemService(context, ConnectivityManager.class);
-        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()){
-            Call<ApiResponse> registerResponseCall = Api.apiCall().getBaleDispatches( data, utility.token());
+        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()) {
+            Call<ApiResponse> registerResponseCall = Api.apiCall().getBaleDispatches(data, utility.token());
             registerResponseCall.enqueue(new Callback<ApiResponse>() {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
-                    if (response.isSuccessful()){
+                    if (response.isSuccessful()) {
                         assert response.body() != null;
-                        if (response.body().isSuccess()){
+                        if (response.body().isSuccess()) {
                             baleDispatches = response.body().getBaleDispatches();
                             // Set up adapter
                             baleDispatchAdapter = new BaleDispatchAdapter(baleDispatches);
                             recyclerView.setAdapter(baleDispatchAdapter);
-                        }else{
-                            utility.generalDialog("We received an expected response! Please try again");
+                        } else {
+                            utility.generalDialog("We received Unexpected response! Please try again");
                         }
                         dialog.dismiss();
-                    }else {
+                    } else {
                         dialog.dismiss();
-                        utility.generalDialog("We received an expected response! Please try again");
+                        utility.generalDialog("We received Unexpected response! Please try again");
                     }
                 }
 
                 @Override
                 public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {
-                    String message = "Error : "+t.getLocalizedMessage();
-                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")){
+                    String message = "Error : " + t.getLocalizedMessage();
+                    if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")) {
                         message = "We are having trouble connecting to the internet! Please make sure you have a working Internet connection.";
                     }
                     utility.generalDialog(message);
@@ -435,7 +442,7 @@ public class BaleDispatchFragment extends Fragment {
                     alertDialog.show();
                 }
             });
-        }else{
+        } else {
             dialog.dismiss();
             utility.generalDialog("There is no Internet connection!");
         }
@@ -447,6 +454,7 @@ public class BaleDispatchFragment extends Fragment {
         // Shut down the camera executor
         cameraExecutor.shutdown();
     }
+
     @Override
     public void onAttach(@NonNull Context context) {
         super.onAttach(context);
@@ -463,6 +471,5 @@ public class BaleDispatchFragment extends Fragment {
         navController.popBackStack(R.id.nav_bale_dispatch, true);
 
     }
-
 
 }
