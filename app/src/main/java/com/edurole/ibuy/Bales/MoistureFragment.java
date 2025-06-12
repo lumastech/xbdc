@@ -108,7 +108,7 @@ public class MoistureFragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
-            Bundle savedInstanceState) {
+                             Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_moisture, container, false);
     }
@@ -160,21 +160,25 @@ public class MoistureFragment extends Fragment {
         saveBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (!baleID.getText().toString().trim().isEmpty()) {
-                    bale.setId(Long.parseLong(baleID.getText().toString().trim()));
-                    baleID.setError(null);
-                } else {
-                    baleID.setError("Bale ID is required");
-                    return;
-                }
+                try {
+                    if (!baleID.getText().toString().trim().isEmpty()) {
+                        bale.setId(Long.parseLong(baleID.getText().toString().trim()));
+                        baleID.setError(null);
+                    } else {
+                        baleID.setError("Bale ID is required");
+                        return;
+                    }
 
-                if (!baleMoisture.getText().toString().trim().isEmpty()) {
-                    bale.setMoisture(Float.parseFloat(baleMoisture.getText().toString().trim()));
-                } else {
-                    baleMoisture.setError("Please enter moisture value");
-                    return;
+                    if (!baleMoisture.getText().toString().trim().isEmpty()) {
+                        bale.setMoisture(Float.parseFloat(baleMoisture.getText().toString().trim()));
+                    } else {
+                        baleMoisture.setError("Please enter moisture value");
+                        return;
+                    }
+                    post(bale);
+                } catch (Exception e) {
+                    utility.generalDialog("Error :" + e.getMessage());
                 }
-                post(bale);
             }
         });
 
@@ -281,70 +285,70 @@ public class MoistureFragment extends Fragment {
                 .getInstance(requireContext());
 
         cameraProviderFuture.addListener(() -> {
-            try {
-                ProcessCameraProvider cameraProvider = cameraProviderFuture.get();
+                    try {
+                        ProcessCameraProvider cameraProvider = cameraProviderFuture.get();
 
-                // Set up the preview use case
-                Preview preview = new Preview.Builder().build();
-                preview.setSurfaceProvider(previewView.getSurfaceProvider());
+                        // Set up the preview use case
+                        Preview preview = new Preview.Builder().build();
+                        preview.setSurfaceProvider(previewView.getSurfaceProvider());
 
-                // Set up the image analysis use case
-                ImageAnalysis imageAnalysis = new ImageAnalysis.Builder()
-                        .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
-                        .build();
+                        // Set up the image analysis use case
+                        ImageAnalysis imageAnalysis = new ImageAnalysis.Builder()
+                                .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
+                                .build();
 
-                imageAnalysis.setAnalyzer(cameraExecutor, imageProxy -> {
-                    long currentTime = System.currentTimeMillis();
+                        imageAnalysis.setAnalyzer(cameraExecutor, imageProxy -> {
+                            long currentTime = System.currentTimeMillis();
 
-                    // Skip if we're still within the cooldown period
-                    if (currentTime - lastScanTime < SCAN_INTERVAL_MS) {
-                        imageProxy.close();
-                        return;
-                    }
-                    // Convert ImageProxy to InputImage
-                    InputImage image = InputImage.fromMediaImage(Objects.requireNonNull(imageProxy.getImage()),
-                            imageProxy.getImageInfo().getRotationDegrees());
+                            // Skip if we're still within the cooldown period
+                            if (currentTime - lastScanTime < SCAN_INTERVAL_MS) {
+                                imageProxy.close();
+                                return;
+                            }
+                            // Convert ImageProxy to InputImage
+                            InputImage image = InputImage.fromMediaImage(Objects.requireNonNull(imageProxy.getImage()),
+                                    imageProxy.getImageInfo().getRotationDegrees());
 
-                    // Initialize the barcode scanner
-                    BarcodeScannerOptions options = new BarcodeScannerOptions.Builder()
-                            .setBarcodeFormats(Barcode.FORMAT_ALL_FORMATS)
-                            .build();
-                    BarcodeScanner scanner = BarcodeScanning.getClient(options);
+                            // Initialize the barcode scanner
+                            BarcodeScannerOptions options = new BarcodeScannerOptions.Builder()
+                                    .setBarcodeFormats(Barcode.FORMAT_ALL_FORMATS)
+                                    .build();
+                            BarcodeScanner scanner = BarcodeScanning.getClient(options);
 
-                    // Process the image
-                    scanner.process(image)
-                            .addOnSuccessListener(barcodes -> {
-                                for (Barcode barcode : barcodes) {
-                                    String rawValue = barcode.getRawValue();
-                                    if (rawValue != null) {
-                                        // Update the UI with the scanned barcode
-                                        requireActivity().runOnUiThread(() -> {
-                                            if (!Objects.equals(lastScan, rawValue)) {
-                                                tvResult.setText("Scanned: " + rawValue);
-                                                baleID.setText(rawValue);
-                                                lastScan = rawValue;
-                                                utility.vibrate(70);
+                            // Process the image
+                            scanner.process(image)
+                                    .addOnSuccessListener(barcodes -> {
+                                        for (Barcode barcode : barcodes) {
+                                            String rawValue = barcode.getRawValue();
+                                            if (rawValue != null) {
+                                                // Update the UI with the scanned barcode
+                                                requireActivity().runOnUiThread(() -> {
+                                                    if (!Objects.equals(lastScan, rawValue)) {
+                                                        tvResult.setText("Scanned: " + rawValue);
+                                                        baleID.setText(rawValue);
+                                                        lastScan = rawValue;
+                                                        utility.vibrate(70);
+                                                    }
+                                                });
                                             }
-                                        });
-                                    }
-                                }
-                            })
-                            .addOnFailureListener(e -> Log.e("BarcodeScanner", "Barcode scanning failed", e))
-                            .addOnCompleteListener(task -> imageProxy.close());
-                });
+                                        }
+                                    })
+                                    .addOnFailureListener(e -> Log.e("BarcodeScanner", "Barcode scanning failed", e))
+                                    .addOnCompleteListener(task -> imageProxy.close());
+                        });
 
-                // Bind the use cases to the camera
-                CameraSelector cameraSelector = new CameraSelector.Builder()
-                        .requireLensFacing(CameraSelector.LENS_FACING_BACK)
-                        .build();
+                        // Bind the use cases to the camera
+                        CameraSelector cameraSelector = new CameraSelector.Builder()
+                                .requireLensFacing(CameraSelector.LENS_FACING_BACK)
+                                .build();
 
-                cameraProvider.unbindAll();
-                Camera camera = cameraProvider.bindToLifecycle(this, cameraSelector, preview, imageAnalysis);
+                        cameraProvider.unbindAll();
+                        Camera camera = cameraProvider.bindToLifecycle(this, cameraSelector, preview, imageAnalysis);
 
-            } catch (ExecutionException | InterruptedException e) {
-                Log.e("BarcodeScanner", "Camera initialization failed", e);
-            }
-        },
+                    } catch (ExecutionException | InterruptedException e) {
+                        Log.e("BarcodeScanner", "Camera initialization failed", e);
+                    }
+                },
                 ContextCompat.getMainExecutor(requireContext()));
     }
 
