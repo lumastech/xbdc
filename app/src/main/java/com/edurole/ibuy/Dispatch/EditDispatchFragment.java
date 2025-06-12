@@ -42,17 +42,16 @@ import retrofit2.Response;
 
 public class EditDispatchFragment extends Fragment {
 
-    private EditText etFrom, etTo, etTransporter, etDriverName, etDriverNRC, etHorsePlateNum, etTrailerPlateNum,
+    private EditText etTransporter, etDriverName, etDriverNRC, etHorsePlateNum, etTrailerPlateNum,
             etTruckWeight;
-    private Spinner etDispatchType, etMaterialType, actvStatus;
+    private Spinner etDispatchType, etMaterialType, etFrom, etTo;
     private Button btnSubmit;
     Context context;
     Utility utility;
     private Dispatch dispatch;
     ArrayAdapter<String> statusAdapter;
-    private static final String[] STATUS_OPTIONS = { "Pending", "In Transit", "Delivered", "Cancelled" };
     private static final String[] dispatch_type_OPTIONS = { "Local Movements", "3rd Party", "Shipments" }; // 'Local
-                                                                                                           // Movements','',''
+    // Movements','',''
     private static final String[] material_type_OPTIONS = { "Select Option", "FCV", "BLY", "Cases", "All" };
 
     public EditDispatchFragment() {
@@ -70,7 +69,7 @@ public class EditDispatchFragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
-            Bundle savedInstanceState) {
+                             Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_edit_dispatch, container, false);
     }
@@ -88,27 +87,12 @@ public class EditDispatchFragment extends Fragment {
         etFrom = view.findViewById(R.id.etFrom);
         etTo = view.findViewById(R.id.etTo);
         etTransporter = view.findViewById(R.id.etTransporter);
-        actvStatus = view.findViewById(R.id.actvStatus);
         etDriverName = view.findViewById(R.id.etDriverName);
         etDriverNRC = view.findViewById(R.id.etDriverNRC);
         etHorsePlateNum = view.findViewById(R.id.etHorsePlateNum);
         etTrailerPlateNum = view.findViewById(R.id.etTrailerPlateNum);
         etTruckWeight = view.findViewById(R.id.etTruckWeight);
         btnSubmit = view.findViewById(R.id.btnSubmit);
-
-        // Setup status dropdown
-        statusAdapter = new ArrayAdapter<>(context, R.layout.dropdown_item, STATUS_OPTIONS);
-        actvStatus.setAdapter(statusAdapter);
-        actvStatus.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> adapterView, View view, int pos, long id) {
-                dispatch.Status = STATUS_OPTIONS[pos];
-            }
-
-            @Override
-            public void onNothingSelected(AdapterView<?> adapterView) {
-            }
-        });
 
         // Setup etDispatchType dropdown
         statusAdapter = new ArrayAdapter<>(context, R.layout.dropdown_item, dispatch_type_OPTIONS);
@@ -138,6 +122,24 @@ public class EditDispatchFragment extends Fragment {
             }
         });
 
+        // Dispatch from
+        ArrayAdapter<CharSequence> dispatchFromAdapter = ArrayAdapter.createFromResource(
+                requireContext(),
+                R.array.dispatch_from,
+                android.R.layout.simple_spinner_item
+        );
+        dispatchFromAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        etFrom.setAdapter(dispatchFromAdapter);
+
+        // Dispatch to
+        ArrayAdapter<CharSequence> dispatchToAdapter = ArrayAdapter.createFromResource(
+                requireContext(),
+                R.array.dispatch_to,
+                android.R.layout.simple_spinner_item
+        );
+        dispatchToAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        etTo.setAdapter(dispatchToAdapter);
+
         // Handle form submission
         btnSubmit.setOnClickListener(v -> {
             if (validate()) {
@@ -160,14 +162,14 @@ public class EditDispatchFragment extends Fragment {
             utility.setError(etMaterialType);
         }
 
-        if (etFrom.getText().toString().trim().isEmpty()) {
+        if (etFrom.getSelectedItem().toString().equals("SELECT")) {
             valid = false;
-            etFrom.setError("From location is required!");
+            utility.setError(etFrom);
         }
 
-        if (etTo.getText().toString().trim().isEmpty()) {
+        if (etTo.getSelectedItem().toString().equals("SELECT")) {
             valid = false;
-            etTo.setError("To location is required!");
+            utility.setError(etTo);
         }
 
         if (etTransporter.getText().toString().trim().isEmpty()) {
@@ -199,8 +201,8 @@ public class EditDispatchFragment extends Fragment {
     }
 
     private Dispatch createDispatchFromInput() {
-        dispatch.From = etFrom.getText().toString();
-        dispatch.To = etTo.getText().toString();
+        dispatch.From = etFrom.getSelectedItem().toString();
+        dispatch.To = etTo.getSelectedItem().toString();
         dispatch.Transporter = etTransporter.getText().toString();
         dispatch.DriverName = etDriverName.getText().toString().trim();
         dispatch.DriverNRC = etDriverNRC.getText().toString().trim();
