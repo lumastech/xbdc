@@ -199,4 +199,30 @@
         <item>Sikongo District</item>
         <item>Sioma District</item>
     </string-array>
+
+    <string-array name="dispatch_from">
+        <item>SELECT</item>
+        <item>NKE</item>
+        <item>CHO</item>
+        <item>MUL</item>
+        <item>LUN</item>
+        <item>CHI</item>
+        <item>TAZ</item>
+    </string-array>
+
+    <string-array name="dispatch_to">
+        <item>SELECT</item>
+        <item>TPL Warehouse</item>
+        <item>TPL Green</item>
+        <item>TPL ShopFloor</item>
+        <item>TPL Packed</item>
+    </string-array>
+
+    <string-array name="MATERIAL_TYPE">
+        <item>All</item>
+        <item>FCV</item>
+        <item>BLY</item>
+        <item>Cases</item>
+    </string-array>
+
 </resources>
