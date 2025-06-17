@@ -88,8 +88,6 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         if (item.getItemId() == R.id.action_logout) {
             utility.logout();
-            startActivity(new Intent(context, LoginActivity.class));
-            finish();
             return true;
         }
 
