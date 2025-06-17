@@ -505,7 +505,7 @@ public class DataSync {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
                     if (response.isSuccessful()){
-                        if (response.body() != null && !response.body().getClubs().isEmpty()) {
+                        if (response.body() != null && response.body().getClubs() != null && !response.body().getClubs().isEmpty()) {
                             clubBox.removeAll();
                             for (Club club: response.body().getClubs()){
                                 putData(club);
@@ -527,7 +527,7 @@ public class DataSync {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
                     if (response.isSuccessful()){
-                        if (response.body() != null && !response.body().getGrades().isEmpty()) {
+                        if (response.body() != null && response.body().getGrades() !=null && !response.body().getGrades().isEmpty()) {
                             gradeBox.removeAll();
                             for (Grade grade: response.body().getGrades()){
                                 putData(grade);
