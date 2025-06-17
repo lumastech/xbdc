@@ -6,6 +6,7 @@ import android.Manifest;
 import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
 import android.os.Bundle;
@@ -44,6 +45,7 @@ import android.widget.Toast;
 
 import com.edurole.ibuy.Api;
 import com.edurole.ibuy.DataSync;
+import com.edurole.ibuy.LoginActivity;
 import com.edurole.ibuy.Models.ApiResponse;
 import com.edurole.ibuy.Models.Bale;
 import com.edurole.ibuy.NavListener;
@@ -245,6 +247,9 @@ public class ClassificationFragment extends Fragment {
                             popBack(R.id.nav_bale_grading, true);
                         } else {
                             if (response.body().getMessage() != null) {
+                                if (response.body().getMessage().equals("Unauthorized")) {
+                                    utility.logout();
+                                }
                                 utility.generalDialog(response.body().getMessage());
                             } else {
                                 utility.generalDialog("We received Unexpected response! Please try again");
@@ -253,7 +258,11 @@ public class ClassificationFragment extends Fragment {
                         dialog.dismiss();
                     } else {
                         dialog.dismiss();
-                        utility.generalDialog("We received Unexpected response! Please try again");
+                        if (response.code() == 401){
+                            utility.logout();
+                        }else {
+                            utility.generalDialog("We received Unexpected response! Please try again");
+                        }
                     }
                 }
 
@@ -392,8 +401,7 @@ public class ClassificationFragment extends Fragment {
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
                     isProcessing = false;
                     if (response.isSuccessful()) {
-                        assert response.body() != null;
-                        if (response.body().isSuccess()) {
+                        if (response.body() != null && response.body().isSuccess()) {
                             gradesList = utility.gradeToList(response.body().getGrades());
                             listAdapter.clear();
                             listAdapter.addAll(gradesList);
@@ -404,6 +412,9 @@ public class ClassificationFragment extends Fragment {
                             }
                         } else {
                             if (response.body().getMessage() != null) {
+                                if (response.body().getMessage().equals("Unauthorized")) {
+                                    utility.logout();
+                                }
                                 utility.generalDialog(response.body().getMessage());
                             } else {
                                 utility.generalDialog("We received Unexpected response! Please try again");
