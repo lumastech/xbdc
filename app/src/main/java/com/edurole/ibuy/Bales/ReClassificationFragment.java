@@ -6,6 +6,7 @@ import android.Manifest;
 import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
 import android.os.Bundle;
@@ -43,6 +44,7 @@ import androidx.navigation.Navigation;
 
 import com.edurole.ibuy.Api;
 import com.edurole.ibuy.DataSync;
+import com.edurole.ibuy.LoginActivity;
 import com.edurole.ibuy.Models.ApiResponse;
 import com.edurole.ibuy.Models.Bale;
 import com.edurole.ibuy.NavListener;
@@ -408,7 +410,11 @@ public class ReClassificationFragment extends Fragment {
                         dialog.dismiss();
                     }else {
                         dialog.dismiss();
-                        utility.generalDialog("We received Unexpected response! Please try again");
+                        if (response.code() == 401){
+                            utility.logout();
+                        }else {
+                            utility.generalDialog("We received Unexpected response! Please try again");
+                        }
                     }
                 }
 
