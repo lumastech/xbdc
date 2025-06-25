@@ -177,4 +177,10 @@
         android:name="com.edurole.ibuy.Bales.ArbitrationFragment"
         android:label="Bale Arbitration"
         tools:layout="@layout/fragment_arbitration" />
+
+    <fragment
+        android:id="@+id/nav_bale_warehouse_reclassify"
+        android:name="com.edurole.ibuy.Bales.WarehouseReclassificationFragment"
+        android:label="Warehouse Reclassification"
+        tools:layout="@layout/fragment_warehouse_reclassification" />
 </navigation>
