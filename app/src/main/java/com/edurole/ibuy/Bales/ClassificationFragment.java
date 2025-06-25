@@ -353,6 +353,7 @@ public class ClassificationFragment extends Fragment {
                                                 tvResult.setText("Scanned: " + rawValue);
                                                 baleID.setText(rawValue);
                                                 lastScan = rawValue;
+                                                lastScanTime = System.currentTimeMillis();
                                                 utility.vibrate(70);
                                                 getGrades(rawValue);
                                             }
