@@ -20,7 +20,7 @@ import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
 
 public class HomeFragment extends Fragment {
-    View growersBtn, cropsBtn, contractBtn, banksBtn, bookingsBtn, baleReclassifyBtn;
+    View growersBtn, cropsBtn, contractBtn, banksBtn, bookingsBtn, baleReclassifyBtn, baleWarehouseReclassifyBtn;
     View growersSyncBtn, cropsSyncBtn, contractSyncBtn, banksSyncBtn, dispatchBtn, dispatchReceiveBtn;
     View addGrowersBtn, addCropsBtn, addContractBtn, addBanksBtn, addBookingBtn, addInputBtn;
     TextView growerCount, cropCount, contractCount, bankCount, bookingCount;
@@ -61,6 +61,7 @@ public class HomeFragment extends Fragment {
         banksBtn = view.findViewById(R.id.banks);
         bookingsBtn = view.findViewById(R.id.bookings_icon);
         baleReclassifyBtn = view.findViewById(R.id.bale_reclassify_btn);
+        baleWarehouseReclassifyBtn = view.findViewById(R.id.warehouse_reclassification_btn);
 
         growersSyncBtn = view.findViewById(R.id.growers_sync);
         cropsSyncBtn = view.findViewById(R.id.crops_sync);
@@ -191,6 +192,15 @@ public class HomeFragment extends Fragment {
             public void onClick(View v) {
                 if(listener != null){
                     listener.onButtonClicked(R.id.nav_bale_reclasify);
+                }
+            }
+        });
+
+        baleWarehouseReclassifyBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if(listener != null){
+                    listener.onButtonClicked(R.id.nav_bale_warehouse_reclassify);
                 }
             }
         });
