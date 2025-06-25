@@ -86,6 +86,11 @@ public interface ApiInterface {
     @POST("mobileapi/reclassification")
     Call<ApiResponse> baleReclassify(@Body Bale data, @Header("Authorization") String token);
 
+    // bale warehousereclassification
+    @Headers({"Content-Type: application/json", "accept: application/json"})
+    @POST("mobileapi/warehousereclassification")
+    Call<ApiResponse> baleWarehouseReclassify(@Body Bale data, @Header("Authorization") String token);
+
     // bale Arbitration
     @Headers({"Content-Type: application/json", "accept: application/json"})
     @POST("mobileapi/arbitration")
