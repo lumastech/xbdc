@@ -57,8 +57,4 @@ dependencies {
     implementation libs.camera.camera2
     implementation libs.camera.lifecycle
     implementation libs.camera.view
-//    implementation libs.objectbox.android
-//
-//    implementation("com.android.tools.build:gradle:8.1.0")
-//    implementation("io.objectbox:objectbox-gradle-plugin:3.0.0")
 }
