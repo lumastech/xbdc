@@ -241,7 +241,7 @@ public class WarehouseReclassificationFragment extends Fragment {
                             } else {
                                 Toast.makeText(context, "Grade saved!", Toast.LENGTH_SHORT).show();
                             }
-                            popBack(R.id.nav_bale_reclasify,true);
+                            popBack(R.id.nav_bale_warehouse_reclassify,true);
                         }else{
                             if (response.body().getMessage() != null){
                                 utility.generalDialog(response.body().getMessage());
