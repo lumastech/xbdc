@@ -25,6 +25,7 @@ import com.edurole.ibuy.Models.User_;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import io.objectbox.Box;
 import io.objectbox.BoxStore;
@@ -202,6 +203,10 @@ public class DataSync {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
                     if (response.isSuccessful()){
+                        if (response.body() != null && Objects.equals(response.body().getMessage(), "Unauthorized")) {
+                            utility.logout();
+                            return;
+                        }
                         if (response.body() != null) {
                             String s = "Synced";
                             if (response.body().getStatus() != null){
@@ -227,6 +232,10 @@ public class DataSync {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
                     if (response.isSuccessful()){
+                        if (response.body() != null && Objects.equals(response.body().getMessage(), "Unauthorized")) {
+                            utility.logout();
+                            return;
+                        }
                         if (response.body() != null) {
                             String s = "Synced";
                             if (response.body().getStatus() != null){
@@ -252,6 +261,10 @@ public class DataSync {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
                     if (response.isSuccessful()){
+                        if (response.body() != null && Objects.equals(response.body().getMessage(), "Unauthorized")) {
+                            utility.logout();
+                            return;
+                        }
                         if (response.body() != null) {
                             String s = "Synced";
                             if (response.body().getStatus() != null){
@@ -277,6 +290,10 @@ public class DataSync {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
                     if (response.isSuccessful()){
+                        if (response.body() != null && Objects.equals(response.body().getMessage(), "Unauthorized")) {
+                            utility.logout();
+                            return;
+                        }
                         if (response.body() != null) {
                             String s = "Synced";
                             if (response.body().getStatus() != null){
@@ -302,6 +319,10 @@ public class DataSync {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
                     if (response.isSuccessful()){
+                        if (response.body() != null && Objects.equals(response.body().getMessage(), "Unauthorized")) {
+                            utility.logout();
+                            return;
+                        }
                         if (response.body() != null) {
                             String s = "Synced";
                             if (response.body().getStatus() != null){
@@ -505,6 +526,10 @@ public class DataSync {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
                     if (response.isSuccessful()){
+                        if (response.body() != null && Objects.equals(response.body().getMessage(), "Unauthorized")) {
+                            utility.logout();
+                            return;
+                        }
                         if (response.body() != null && response.body().getClubs() != null && !response.body().getClubs().isEmpty()) {
                             clubBox.removeAll();
                             for (Club club: response.body().getClubs()){
@@ -527,6 +552,10 @@ public class DataSync {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
                     if (response.isSuccessful()){
+                        if (response.body() != null && Objects.equals(response.body().getMessage(), "Unauthorized")) {
+                            utility.logout();
+                            return;
+                        }
                         if (response.body() != null && response.body().getGrades() !=null && !response.body().getGrades().isEmpty()) {
                             gradeBox.removeAll();
                             for (Grade grade: response.body().getGrades()){
@@ -549,6 +578,10 @@ public class DataSync {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
                     if (response.isSuccessful()){
+                        if (response.body() != null && Objects.equals(response.body().getMessage(), "Unauthorized")) {
+                            utility.logout();
+                            return;
+                        }
                         if (response.body() != null && response.body().getGrowers() !=null && !response.body().getGrowers().isEmpty()) {
                             // userBox.removeAll(); // remove all growers local data so that we don't have duplicates
                             try {
