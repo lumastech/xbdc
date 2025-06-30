@@ -4,7 +4,7 @@
     <selectionStates>
       <SelectionState runConfigName="app">
         <option name="selectionMode" value="DROPDOWN" />
-        <DropdownSelection timestamp="2025-06-19T06:42:38.632858465Z">
+        <DropdownSelection timestamp="2025-06-30T12:33:26.418717273Z">
           <Target type="DEFAULT_BOOT">
             <handle>
               <DeviceId pluginId="LocalEmulator" identifier="path=/home/lumas/.android/avd/Pixel_5_API_34.avd" />
