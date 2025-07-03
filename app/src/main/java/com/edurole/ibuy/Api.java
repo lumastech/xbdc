@@ -1,5 +1,7 @@
 package com.edurole.ibuy;
 
+import static java.security.AccessController.getContext;
+
 import java.util.concurrent.TimeUnit;
 
 import okhttp3.OkHttpClient;
@@ -9,7 +11,6 @@ import retrofit2.converter.gson.GsonConverterFactory;
 
 public class Api {
     public static Retrofit getRetrofit(){
-
         HttpLoggingInterceptor httpLoggingInterceptor = new HttpLoggingInterceptor();
         httpLoggingInterceptor.setLevel(HttpLoggingInterceptor.Level.BODY);
 
@@ -22,7 +23,7 @@ public class Api {
 
         return new Retrofit.Builder()
                 .addConverterFactory(GsonConverterFactory.create())
-                .baseUrl("https://ibuy.bltc.co.zm/api/")
+                .baseUrl(Utility.BASE_URL)
                 .client(okHttpClient)
                 .build();
     }
