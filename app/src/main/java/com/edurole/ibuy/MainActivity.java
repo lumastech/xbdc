@@ -95,6 +95,19 @@ public class MainActivity extends AppCompatActivity implements NavListener {
             dataSync.refresh();
             return true;
         }
+
+        if (item.getItemId() == R.id.action_test) {
+            utility.writeToFile("baseurl", Utility.TEST_URL);
+            dataSync.refresh();
+            return true;
+        }
+
+        if (item.getItemId() == R.id.action_prod) {
+            utility.writeToFile("baseurl", Utility.PROD_URL);
+            dataSync.refresh();
+            return true;
+        }
+
         return super.onOptionsItemSelected(item);
     }
 
