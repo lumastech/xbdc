@@ -30,6 +30,12 @@ import java.util.List;
 import java.util.Objects;
 
 public class Utility {
+
+    //  ENVIRONMENTS
+    public static String TEST_URL = " https://ibuytest.bltc.co.zm/"; // TEST ENV
+    public static String PROD_URL = "https://ibuyerp.bltc.co.zm/"; // PROD ENV
+    public static String BASE_URL = PROD_URL;
+
     private final Context context;
 
     public static User selectedGrower = null;
@@ -45,6 +51,15 @@ public class Utility {
 
     public Utility(Context context) {
         this.context = context;
+        BASE_URL = getBaseUrl();
+    }
+
+    public String getBaseUrl(){
+        String url = readFile("baseurl");
+        if (url == null){
+            url = PROD_URL;
+        }
+        return url;
     }
 
     // WRITE TO FILE
