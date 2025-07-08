@@ -98,8 +98,12 @@ public class BookingsFragment extends Fragment {
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
 
                     if (response.isSuccessful()) {
-                        assert response.body() != null;
-                        if (response.body().isSuccess()) {
+                        if (response.body() != null && Objects.equals(response.body().getMessage(), "Unauthorized")) {
+                            utility.logout();
+                            return;
+                        }
+
+                        if (response.body() != null && response.body().isSuccess()) {
                             floorBookingList = response.body().getBookings();
                             // Set up adapter
                             floorBookingAdapter = new FloorBookingAdapter(floorBookingList, new SelectBookingFloor() {
