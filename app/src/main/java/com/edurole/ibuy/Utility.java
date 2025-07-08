@@ -32,7 +32,7 @@ import java.util.Objects;
 public class Utility {
 
     //  ENVIRONMENTS
-    public static String TEST_URL = " https://ibuytest.bltc.co.zm/api/"; // TEST ENV
+    public static String TEST_URL = "https://ibuytest.bltc.co.zm/api/"; // TEST ENV
     public static String PROD_URL = "https://ibuyerp.bltc.co.zm/api/"; // PROD ENV
     public static String BASE_URL = PROD_URL;
 
