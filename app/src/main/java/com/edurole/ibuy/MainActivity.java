@@ -6,6 +6,8 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
+import android.view.View;
+import android.widget.TextView;
 
 import com.edurole.ibuy.Models.User;
 import com.google.android.material.navigation.NavigationView;
@@ -32,6 +34,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     Context context;
     DataSync dataSync;
     User user;
+    TextView testEnv;
 
     private static final ExecutorService executorService = Executors.newSingleThreadExecutor();
 
@@ -45,6 +48,14 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         utility = new Utility(context);
         dataSync = new DataSync(context);
         dataSync.syncData();
+
+        testEnv = findViewById(R.id.test_env);
+
+        if (utility.readFile("baseurl").startsWith("https://ibuytest")){
+            testEnv.setVisibility(View.VISIBLE);
+        }else {
+            testEnv.setVisibility(View.GONE);
+        }
 
         setSupportActionBar(binding.appBarMain.toolbar);
         DrawerLayout drawer = binding.drawerLayout;
@@ -98,12 +109,14 @@ public class MainActivity extends AppCompatActivity implements NavListener {
 
         if (item.getItemId() == R.id.action_test) {
             utility.writeToFile("baseurl", Utility.TEST_URL);
+            testEnv.setVisibility(View.VISIBLE);
             dataSync.refresh();
             return true;
         }
 
         if (item.getItemId() == R.id.action_prod) {
             utility.writeToFile("baseurl", Utility.PROD_URL);
+            testEnv.setVisibility(View.GONE);
             dataSync.refresh();
             return true;
         }
