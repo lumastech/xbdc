@@ -51,7 +51,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
 
         testEnv = findViewById(R.id.test_env);
 
-        if (utility.readFile("baseurl").startsWith("https://ibuytest")){
+        if (utility.readFile("baseurl") != null && utility.readFile("baseurl").startsWith("https://ibuytest")){
             testEnv.setVisibility(View.VISIBLE);
         }else {
             testEnv.setVisibility(View.GONE);
