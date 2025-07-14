@@ -3,12 +3,16 @@ package com.edurole.ibuy.Bales;
 import static androidx.core.content.ContextCompat.getSystemService;
 
 import android.Manifest;
+import android.app.Activity;
 import android.app.ProgressDialog;
+import android.bluetooth.BluetoothAdapter;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
+import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -28,6 +32,7 @@ import androidx.fragment.app.Fragment;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 
+import android.provider.Settings;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -48,6 +53,7 @@ import com.edurole.ibuy.LoginActivity;
 import com.edurole.ibuy.Models.ApiResponse;
 import com.edurole.ibuy.Models.Bale;
 import com.edurole.ibuy.NavListener;
+import com.edurole.ibuy.Protimeter;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
 import com.google.common.util.concurrent.ListenableFuture;
@@ -71,6 +77,7 @@ import retrofit2.Response;
 public class MoistureFragment extends Fragment {
     private Context context;
     private Utility utility;
+    private Protimeter protimeter;
     DataSync dataSync;
     private NavListener listener;
     private String scanType;
@@ -93,6 +100,8 @@ public class MoistureFragment extends Fragment {
 
     private long lastScanTime = 0;
     private static final long SCAN_INTERVAL_MS = 1000;
+    private static final int REQUEST_BLUETOOTH_CONNECT = 1001;
+    private static final int REQUEST_LOCATION_PERMISSION = 1002;
     String lastScan;
 
     public MoistureFragment() {
@@ -120,6 +129,7 @@ public class MoistureFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         context = getContext();
         utility = new Utility(context);
+        protimeter = new Protimeter(context);
         dataSync = new DataSync(context);
         bale = new Bale();
         baleMoisture = view.findViewById(R.id.etBaleMoisture);
@@ -193,7 +203,94 @@ public class MoistureFragment extends Fragment {
 
         // Initialize camera executor
         cameraExecutor = Executors.newSingleThreadExecutor();
-        startCamera();
+//        startCamera();
+
+        protimeter.setMoistureListener(new Protimeter.MoistureListener() {
+            @Override
+            public void onMoistureLevelChanged(float moistureLevel) {
+                baleMoisture.setText(String.valueOf(moistureLevel));
+            }
+
+            @Override
+            public void onDeviceConnected() {
+                Toast.makeText(context, "Protimeter device connected.", Toast.LENGTH_SHORT).show();
+            }
+
+            @Override
+            public void onDeviceDisconnected() {
+                utility.generalDialog("Protimeter device disconnected.");
+            }
+
+            @Override
+            public void onPermissionDenied() {
+                initializeBluetooth(context);
+            }
+
+            @Override
+            public void onError(String message) {
+                utility.generalDialog(message);
+            }
+
+
+        });
+
+        protimeter.connect();
+    }
+
+
+
+    private void initializeBluetooth(Context context) {
+        BluetoothAdapter bluetoothAdapter = BluetoothAdapter.getDefaultAdapter();
+        if (bluetoothAdapter == null) {
+            utility.generalDialog("Device does not support Bluetooth");
+            return;
+        }
+
+        // Android 6.0 (API 23)
+        if (ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(
+                    (Activity) context,
+                    new String[]{Manifest.permission.ACCESS_FINE_LOCATION},
+                    REQUEST_LOCATION_PERMISSION
+            );
+        }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            if (ActivityCompat.checkSelfPermission(context, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(
+                        (Activity) context,
+                        new String[]{Manifest.permission.BLUETOOTH_CONNECT},
+                        REQUEST_BLUETOOTH_CONNECT
+                );
+                return;
+            }
+        }
+        proceedWithBluetooth();
+    }
+
+    private void proceedWithBluetooth() {
+        // Your Bluetooth initialization code here
+        utility.generalDialog("Bluetooth ready");
+        Toast.makeText(context, "Bluetooth ready", Toast.LENGTH_SHORT).show();
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == REQUEST_BLUETOOTH_CONNECT) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                proceedWithBluetooth();
+            } else {
+                if (!ActivityCompat.shouldShowRequestPermissionRationale((Activity) context, Manifest.permission.BLUETOOTH_CONNECT)) {
+                    // Direct user to settings
+                    Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+                    intent.setData(Uri.parse("package:" + context.getPackageName()));
+                    context.startActivity(intent);
+                } else {
+                    Toast.makeText(context, "Bluetooth permission is required", Toast.LENGTH_SHORT).show();
+                }
+            }
+        }
     }
 
     private void post(Bale data) {
