@@ -73,6 +73,7 @@ public class DataSync {
             syncBanks();
             getData();
             syncInputType();
+            fileUpload();
         }else {
             utility.generalDialog("You have no internet connection!");
         }
@@ -86,8 +87,12 @@ public class DataSync {
             syncCrops();
             syncContracts();
             syncBanks();
+            fileUpload();
             if (clubBox.isEmpty()) {
                 syncClubs();
+            }
+            if (inputTypeBox.isEmpty()) {
+                syncInputType();
             }
 
             syncGrades();
