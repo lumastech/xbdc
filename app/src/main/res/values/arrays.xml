@@ -225,4 +225,36 @@
         <item>Cases</item>
     </string-array>
 
+    <string-array name="INPUT_TYPE">
+        <item>SELECT INPUT</item>
+        <item>Black Plastic</item>
+        <item>BLENDED NPK</item>
+        <item>BLENDED S</item>
+        <item>Blundering Board</item>
+        <item>Booster (Calsap)</item>
+        <item>CAN 27%</item>
+        <item>Cup Size 13</item>
+        <item>Cup Size 3</item>
+        <item>Curing fuel</item>
+        <item>Flatsheet</item>
+        <item>Furnace</item>
+        <item>Grower Pack</item>
+        <item>Hedge Shear</item>
+        <item>Hessian</item>
+        <item>Irrigation Set</item>
+        <item>Nails - 2 inch</item>
+        <item>Nails - 3 inch</item>
+        <item>Nails - 5 inch</item>
+        <item>Nails - 6 inch</item>
+        <item>Seed-CC35</item>
+        <item>Seed-DDV7</item>
+        <item>Storage Bags</item>
+        <item>Suckercide Applicator</item>
+        <item>T2 Twine</item>
+        <item>Thermometers</item>
+        <item>Tobacco Paper</item>
+        <item>Watering Can</item>
+        <item>Seeding</item>
+    </string-array>
+
 </resources>
