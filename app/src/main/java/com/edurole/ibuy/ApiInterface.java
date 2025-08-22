@@ -9,9 +9,13 @@ import com.edurole.ibuy.Models.Crop;
 import com.edurole.ibuy.Models.Dispatch;
 import com.edurole.ibuy.Models.FloorBooking;
 import com.edurole.ibuy.Models.Input;
+import com.edurole.ibuy.Models.InputType;
 import com.edurole.ibuy.Models.RegisterRequest;
 import com.edurole.ibuy.Models.RegisterResponse;
+import com.edurole.ibuy.Models.ResponseData;
 import com.edurole.ibuy.Models.User;
+
+import java.util.List;
 
 import okhttp3.MultipartBody;
 import retrofit2.Call;
@@ -51,10 +55,9 @@ public interface ApiInterface {
     @POST("mobileapi/register")
     Call<ApiResponse> register(@Body User userData, @Header("Authorization") String token);
 
-    @Headers({"Content-Type: application/json", "accept: application/json"})
-    @POST("mobileapi/imageUpload")
+    @POST("mobileapi/image")
     @Multipart
-    Call<ApiResponse> uploadImage(@Part MultipartBody.Part profileImage, @Part MultipartBody.Part idImage, @Header("Authorization") String token);
+    Call<ApiResponse> uploadImage(@Part MultipartBody.Part file, @Header("Authorization") String token);
 
     // UPDATE PROFILE
     @Headers({"Content-Type: application/json", "accept: application/json"})
@@ -143,4 +146,8 @@ public interface ApiInterface {
     @Headers({"Content-Type: application/json", "accept: application/json"})
     @POST("mobileapi/baledispatches")
     Call<ApiResponse> getBaleDispatches(@Body Dispatch data, @Header("Authorization") String token);
+
+    @Headers({"Content-Type: application/json", "accept: application/json"})
+    @GET("mobileapi/inputtypes")
+    Call<ResponseData<List<InputType>>> getInputTypes(@Header("Authorization") String token);
 }
