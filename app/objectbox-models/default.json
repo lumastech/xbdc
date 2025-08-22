@@ -589,9 +589,63 @@
         }
       ],
       "relations": []
+    },
+    {
+      "id": "9:2986362677434901976",
+      "lastPropertyId": "9:6985555928582252661",
+      "name": "InputType",
+      "properties": [
+        {
+          "id": "1:2091586899464331392",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:7934709792915385683",
+          "name": "iID",
+          "type": 9
+        },
+        {
+          "id": "3:921976867285493684",
+          "name": "InventoryCode",
+          "type": 9
+        },
+        {
+          "id": "4:1360300428362524690",
+          "name": "InventoryName",
+          "type": 9
+        },
+        {
+          "id": "5:4434208400381809466",
+          "name": "Unit",
+          "type": 9
+        },
+        {
+          "id": "6:7270474295940558461",
+          "name": "SellingPrice",
+          "type": 9
+        },
+        {
+          "id": "7:4034759896197600466",
+          "name": "AdditionalInfo",
+          "type": 9
+        },
+        {
+          "id": "8:6280143443342969516",
+          "name": "ItemGroup",
+          "type": 9
+        },
+        {
+          "id": "9:6985555928582252661",
+          "name": "ItemCategory",
+          "type": 9
+        }
+      ],
+      "relations": []
     }
   ],
-  "lastEntityId": "8:5529013397330404871",
+  "lastEntityId": "9:2986362677434901976",
   "lastIndexId": "0:0",
   "lastRelationId": "0:0",
   "lastSequenceId": "0:0",
