@@ -186,4 +186,8 @@ public class Utility {
         return list;
     }
 
+    public void showToast(String message) {
+        android.widget.Toast.makeText(context, message, android.widget.Toast.LENGTH_SHORT).show();
+    }
+
 }
