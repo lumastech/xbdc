@@ -19,11 +19,15 @@ import com.edurole.ibuy.Models.Crop_;
 import com.edurole.ibuy.Models.Grade;
 import com.edurole.ibuy.Models.Grower;
 import com.edurole.ibuy.Models.Input;
+import com.edurole.ibuy.Models.InputType;
 import com.edurole.ibuy.Models.Input_;
+import com.edurole.ibuy.Models.ResponseData;
 import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.Models.User_;
 
+import java.io.File;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
 
@@ -31,6 +35,9 @@ import io.objectbox.Box;
 import io.objectbox.BoxStore;
 import io.objectbox.query.Query;
 import io.objectbox.query.QueryBuilder;
+import okhttp3.MediaType;
+import okhttp3.MultipartBody;
+import okhttp3.RequestBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -44,6 +51,7 @@ public class DataSync {
     List<Crop> crops;
     List<Contract> contracts;
     List<Bank> banks;
+    List<InputType> inputTypesList;
     List<Input> inputs;
     private static BoxStore boxStore;
     Box<User> userBox;
@@ -53,6 +61,7 @@ public class DataSync {
     Box<Bank> bankBox;
     Box<Input> inputBox;
     Box<Grade> gradeBox;
+    Box<InputType> inputTypeBox;
 
     public void refresh() {
         ConnectivityManager cm = (ConnectivityManager) getSystemService(context, ConnectivityManager.class);
@@ -63,6 +72,7 @@ public class DataSync {
             syncContracts();
             syncBanks();
             getData();
+            syncInputType();
         }else {
             utility.generalDialog("You have no internet connection!");
         }
@@ -103,6 +113,7 @@ public class DataSync {
         bankBox = boxStore.boxFor(Bank.class);
         inputBox = boxStore.boxFor(Input.class);
         gradeBox = boxStore.boxFor(Grade.class);
+        inputTypeBox = boxStore.boxFor(InputType.class);
     }
 
     public void syncGrowers() {
@@ -343,7 +354,51 @@ public class DataSync {
 
     // POST FILES
     public void fileUpload(){
+        try {
+            File appDir = new File(context.getFilesDir().toURI());
 
+            if (!appDir.exists() || !appDir.isDirectory()) {
+                utility.showToast("Directory not found");
+                return;
+            }
+
+            File[] jpgFiles = appDir.listFiles((d, name) -> name.toLowerCase().endsWith(".jpg"));
+            if (jpgFiles == null || jpgFiles.length == 0) {
+                utility.showToast("No .jpg files found");
+                return;
+            }
+
+            for (File file : jpgFiles) {
+                MultipartBody.Part imagePart = prepareFilePart(file);
+
+                Call<ApiResponse> call = Api.apiCall().uploadImage(imagePart, utility.token());
+                call.enqueue(new Callback<ApiResponse>() {
+                    @Override
+                    public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
+                        if (response.isSuccessful() && response.body() != null && response.body().isSuccess()) {
+                            utility.showToast("Uploaded: " + file.getName());
+                            file.delete();
+                        } else {
+                            utility.showToast("Upload failed: " + file.getName());
+                            if (response.code() == 401) utility.logout();
+                        }
+                    }
+
+                    @Override
+                    public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {
+                        utility.showToast("Error uploading " + file.getName() + ": " + t.getMessage());
+                    }
+                });
+            }
+
+        } catch (Exception e) {
+            utility.showToast("Error: " + e.getMessage());
+        }
+    }
+
+    private MultipartBody.Part prepareFilePart(File file) {
+        RequestBody requestFile = RequestBody.create(MediaType.parse("image/*"), file);
+        return MultipartBody.Part.createFormData("image", file.getName(), requestFile);
     }
 
     public List<User> getGrowers(String filter) {
@@ -474,6 +529,18 @@ public class DataSync {
         return s;
     }
 
+    public ArrayList<String> getInputTypes(){
+        List<InputType> list = new ArrayList<>();
+        ArrayList<String> s = new ArrayList<>();
+        list = inputTypeBox.getAll();
+        if (!list.isEmpty()){
+            for (InputType c: list){
+                s.add(c.InventoryName);
+            }
+        }
+        return s;
+    }
+
     // store user
     public void putData(User item){
         userBox.put(item);
@@ -515,6 +582,11 @@ public class DataSync {
 
     public void putData(Grade item) {
         gradeBox.put(item);
+        this.syncInput();
+    }
+
+    public void putData(InputType item) {
+        inputTypeBox.put(item);
         this.syncInput();
     }
 
@@ -567,6 +639,32 @@ public class DataSync {
 
                 @Override
                 public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {}
+            });
+        } catch (Exception ignored) {}
+    }
+
+    public void syncInputType(){
+        try {
+            Call<ResponseData<List<InputType>>> ticketResponseCall = Api.apiCall().getInputTypes(utility.token());
+            ticketResponseCall.enqueue(new Callback<ResponseData<List<InputType>>>() {
+                @Override
+                public void onResponse(@NonNull Call<ResponseData<List<InputType>>> call, @NonNull Response<ResponseData<List<InputType>>> response) {
+                    if (response.isSuccessful()){
+                        if (response.body() != null && Objects.equals(response.body().message, "Unauthorized")) {
+                            utility.logout();
+                            return;
+                        }
+                        if (response.body() != null && response.body().data !=null && !response.body().data.isEmpty()) {
+                            inputBox.removeAll();
+                            for (InputType item: response.body().data){
+                                putData(item);
+                            }
+                        }
+                    }
+                }
+
+                @Override
+                public void onFailure(@NonNull Call<ResponseData<List<InputType>>> call, @NonNull Throwable t) {}
             });
         } catch (Exception ignored) {}
     }
