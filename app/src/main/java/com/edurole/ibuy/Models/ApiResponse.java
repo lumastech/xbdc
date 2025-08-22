@@ -25,6 +25,7 @@ public class ApiResponse {
     ArrayList<Dispatch> dispatches;
     ArrayList<BaleDispatch> baleDispatches;
     ArrayList<Bale> bales;
+    public ArrayList<InputType> inputTypes;
 
     Array errors;
     ArrayList<Club> clubs;
