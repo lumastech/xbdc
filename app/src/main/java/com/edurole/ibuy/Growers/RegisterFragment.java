@@ -381,53 +381,54 @@ public class RegisterFragment extends Fragment {
             utility.generalDialog("Enter (NRC or Passport Number or PACRA Number) first!");
             return;
         }
-        Intent takePictureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
         if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.CAMERA)
                 != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(requireActivity(),
                     new String[]{Manifest.permission.CAMERA}, 100);
-        }
+        }else {
+            Intent takePictureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
 
-        if (takePictureIntent.resolveActivity(requireContext().getPackageManager()) != null) {
-            // Create the File where the photo should go
-            Log.e("Debug", "debug");
-            File photoFile = null;
-            try {
-                photoFile = createImageFile();
-                photoFile.getAbsolutePath();
-            } catch (IOException ex) {
-                utility.generalDialog(ex.getLocalizedMessage());
+            if (takePictureIntent.resolveActivity(requireContext().getPackageManager()) != null) {
+                // Create the File where the photo should go
+                Log.e("Debug", "debug");
+                File photoFile = null;
+                try {
+                    photoFile = createImageFile();
+                    photoFile.getAbsolutePath();
+                } catch (IOException ex) {
+                    utility.generalDialog(ex.getLocalizedMessage());
+                }
+                // Continue only if the File was successfully created
+                if (photoFile != null) {
+                    photoURI = FileProvider.getUriForFile(context,
+                            "com.edurole.ibuy.fileprovider",
+                            photoFile);
+                    takePictureIntent.putExtra(MediaStore.EXTRA_OUTPUT, photoURI);
+                    startActivityForResult(takePictureIntent, SELECT_PICTURE);
+                }
+            } else {
+                Toast.makeText(context, "Failed to open camera", Toast.LENGTH_SHORT).show();
             }
-            // Continue only if the File was successfully created
-            if (photoFile != null) {
-                photoURI = FileProvider.getUriForFile(context,
-                        "com.edurole.ibuy.fileprovider",
-                        photoFile);
-                takePictureIntent.putExtra(MediaStore.EXTRA_OUTPUT, photoURI);
-                startActivityForResult(takePictureIntent, SELECT_PICTURE);
-            }
-        } else {
-            Toast.makeText(context, "Failed to open camera", Toast.LENGTH_SHORT).show();
         }
     }
 
     // Create an image file
     private File createImageFile() throws IOException {
         // Create an image file name
-        String xnr = nrcEdit.getText().toString().trim().replace("/", "");
-        String imageFileName = imageType + xnr + "_";
+        String xnr = nrcEdit.getText().toString().trim().replace("/", "-");
+        String imageFileName = xnr + '-' + imageType + ".jpg";
         File storageDir = context.getFilesDir();
-        File image = File.createTempFile(
-                imageFileName, /* prefix */
-                ".jpg", /* suffix */
-                storageDir /* directory */
-        );
+        File image = new File(storageDir, imageFileName);
 
-        // Save a file: path for use with ACTION_VIEW intents
-        if (Objects.equals(imageType, "PROFILE_")) {
-            profilePhotoPath = image.getAbsolutePath();
+        // If file already exists, overwrite when writing later
+        if (!image.exists()) {
+            image.createNewFile();
         }
-        if (Objects.equals(imageType, "ID_")) {
+
+        // Save path for later use
+        if (Objects.equals(imageType, "profile")) {
+            profilePhotoPath = image.getAbsolutePath();
+        } else if (Objects.equals(imageType, "nrc")) {
             idPhotoPath = image.getAbsolutePath();
         }
         return image;
@@ -439,10 +440,10 @@ public class RegisterFragment extends Fragment {
 
         if (resultCode == RESULT_OK) {
             if (requestCode == SELECT_PICTURE) {
-                if (Objects.equals(imageType, "PROFILE_")) {
+                if (Objects.equals(imageType, "profile")) {
                     IVPreviewImage.setImageURI(photoURI);
                 }
-                if (Objects.equals(imageType, "ID_")) {
+                if (Objects.equals(imageType, "nrc")) {
                     idImage.setImageURI(photoURI);
                 }
             }
