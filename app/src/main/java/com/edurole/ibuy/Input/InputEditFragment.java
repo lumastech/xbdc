@@ -118,7 +118,7 @@ public class InputEditFragment extends Fragment {
         /* ********************************************************************************************
             input name spinner
          */
-        inputNameList = new ArrayList<>(Arrays.asList("Main Inputs CAN", "Main Inputs NPK", "Nursery Inputs Chem Pack", "Nursery Inputs S Comp"));
+        inputNameList = dataSync.getInputTypes();
         inputNameField = view.findViewById(R.id.inputNameField);
         listAdapter = new ArrayAdapter<String>(requireContext(), android.R.layout.simple_spinner_item, inputNameList);
         listAdapter.setDropDownViewResource(android.R.layout.simple_dropdown_item_1line);
