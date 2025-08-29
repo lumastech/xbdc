@@ -20,12 +20,13 @@ import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
 
 public class HomeFragment extends Fragment {
-    View growersBtn, cropsBtn, contractBtn, banksBtn, bookingsBtn, baleWarehouseReclassifyBtn;
-    View growersSyncBtn, cropsSyncBtn, contractSyncBtn, banksSyncBtn, dispatchBtn, dispatchReceiveBtn;
-    View addGrowersBtn, addCropsBtn, addContractBtn, addBanksBtn, addBookingBtn, addInputBtn;
-    TextView growerCount, cropCount, contractCount, bankCount, bookingCount;
-    TextView growerSyncCount, cropSyncCount, contractSyncCount, bankSyncCount;
+    View growersBtn, bookingsBtn, baleWarehouseReclassifyBtn;
+    View cropsSyncBtn, contractSyncBtn, banksSyncBtn, dispatchBtn, dispatchReceiveBtn;
+    TextView growerCount, bookingCount;
+    TextView cropSyncCount, contractSyncCount, bankSyncCount;
     View moistureCheckBtn, ntrmCheckBtn, baleGradingBtn, baleArbitrationBtn;
+    View addBookingBtn, registerBtn;
+
     Utility utility;
     Context context;
     DataSync dataSync;
@@ -48,21 +49,12 @@ public class HomeFragment extends Fragment {
         utility = new Utility(context);
         dataSync = new DataSync(context);
 
-        addGrowersBtn = view.findViewById(R.id.add_grower);
-        addCropsBtn = view.findViewById(R.id.add_crop);
-        addContractBtn = view.findViewById(R.id.add_contract_btn);
-        addBanksBtn = view.findViewById(R.id.add_bank_btn);
-        addBookingBtn = view.findViewById(R.id.add_booking_icon);
-        addInputBtn = view.findViewById(R.id.add_input_btn);
-
         growersBtn = view.findViewById(R.id.growers);
-        cropsBtn = view.findViewById(R.id.crops);
-        contractBtn = view.findViewById(R.id.contracts);
-        banksBtn = view.findViewById(R.id.banks);
+
         bookingsBtn = view.findViewById(R.id.bookings_icon);
         baleWarehouseReclassifyBtn = view.findViewById(R.id.warehouse_reclassification_btn);
+        addBookingBtn = view.findViewById(R.id.add_booking_icon);
 
-        growersSyncBtn = view.findViewById(R.id.growers_sync);
         cropsSyncBtn = view.findViewById(R.id.crops_sync);
         contractSyncBtn = view.findViewById(R.id.contracts_sync);
         banksSyncBtn = view.findViewById(R.id.banks_sync);
@@ -73,11 +65,8 @@ public class HomeFragment extends Fragment {
          *  statistics tet views
          */
         growerCount = view.findViewById(R.id.grower_count);
-        cropCount = view.findViewById(R.id.crop_count);
-        contractCount = view.findViewById(R.id.contract_count);
-        bankCount = view.findViewById(R.id.bank_count);
+        registerBtn = view.findViewById(R.id.add_grower);
 
-        growerSyncCount = view.findViewById(R.id.grower_count_sync);
         cropSyncCount = view.findViewById(R.id.crop_count_sync);
         contractSyncCount = view.findViewById(R.id.contract_count_sync);
         bankSyncCount = view.findViewById(R.id.bank_count_sync);
@@ -95,46 +84,10 @@ public class HomeFragment extends Fragment {
         ImageView dpImage = view.findViewById(R.id.dp_image);
 
         uname.setText(utility.readFile("username"));
+        role.setText(utility.readFile("role"));
         String initial =  (utility.readFile("username") != null && !utility.readFile("username").isEmpty())? utility.readFile("username").replace(" ", "+") : "User Name".replace(" ", "+");
         initial = initial.replace("++", "+");
         Glide.with(context).load("https://ui-avatars.com/api/?name="+initial+"&background=random&length=2&rounded=true&font-size=0.33").into(dpImage);
-
-        addGrowersBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if(listener != null){
-                    listener.onButtonClicked(R.id.nav_register);
-                }
-            }
-        });
-
-        addCropsBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if(listener != null){
-                    listener.onButtonClicked(R.id.nav_crop_update);
-                }
-            }
-        });
-
-        addContractBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if(listener != null){
-                    listener.onButtonClicked(R.id.nav_add_contract);
-                }
-            }
-        });
-
-        addBanksBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if(listener != null){
-//                    listener.onButtonClicked(R.id.nav_add_contract);
-                    Toast.makeText(getContext(), "Choose grower from growers list then add bank details", Toast.LENGTH_LONG).show();
-                }
-            }
-        });
 
         /*
         local data btn
@@ -149,39 +102,11 @@ public class HomeFragment extends Fragment {
             }
         });
 
-        cropsBtn.setOnClickListener(new View.OnClickListener() {
+        registerBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 if(listener != null){
-                    listener.onButtonClicked(R.id.nav_crops);
-                }
-            }
-        });
-
-        contractBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if(listener != null){
-                    listener.onButtonClicked(R.id.nav_contract);
-                }
-            }
-        });
-
-        banksBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if(listener != null){
-                    Toast.makeText(getContext(), "Choose grower from growers list then add bank details", Toast.LENGTH_LONG).show();
-//                    listener.onButtonClicked(R.id.nav_bank_edit);
-                }
-            }
-        });
-
-        bookingsBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if(listener != null){
-                    listener.onButtonClicked(R.id.nav_bookings);
+                    listener.onButtonClicked(R.id.nav_register);
                 }
             }
         });
@@ -195,23 +120,6 @@ public class HomeFragment extends Fragment {
             }
         });
 
-        addBookingBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if(listener != null){
-                    listener.onButtonClicked(R.id.nav_add_booking);
-                }
-            }
-        });
-
-        addInputBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if(listener != null){
-                    listener.onButtonClicked(R.id.nav_input_edit);
-                }
-            }
-        });
 
         dispatchBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -268,6 +176,23 @@ public class HomeFragment extends Fragment {
                 }
             }
         });
+
+        bookingsBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (listener != null) {
+                    listener.onButtonClicked(R.id.nav_bookings);
+                }
+            }
+        });
+        addBookingBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (listener != null) {
+                    listener.onButtonClicked(R.id.nav_add_booking);
+                }
+            }
+        });
     }
 
     @Override
@@ -282,12 +207,8 @@ public class HomeFragment extends Fragment {
     }
 
     private void setViews(){
-        growerCount.setText(String.valueOf(dataSync.countGrowers("Local")));
-        cropCount.setText(String.valueOf(dataSync.countCrops("Local")));
-        contractCount.setText(String.valueOf(dataSync.countContracts("Local")));
-        bankCount.setText(String.valueOf(dataSync.countBanks("Local")));
+        growerCount.setText(String.valueOf(dataSync.countGrowers(null)));
 
-        growerSyncCount.setText(String.valueOf(dataSync.countGrowers("Synced")));
         cropSyncCount.setText(String.valueOf(dataSync.countCrops("Synced")));
         contractSyncCount.setText(String.valueOf(dataSync.countContracts("Synced")));
         bankSyncCount.setText(String.valueOf(dataSync.countBanks("Synced")));
