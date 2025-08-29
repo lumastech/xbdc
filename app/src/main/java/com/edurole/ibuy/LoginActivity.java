@@ -18,7 +18,6 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.google.gson.Gson;
 import com.edurole.ibuy.Models.RegisterRequest;
 import com.edurole.ibuy.Models.RegisterResponse;
 
@@ -103,6 +102,8 @@ public class LoginActivity extends AppCompatActivity {
                         if (response.body().isSuccess()) {
                             utility.writeToFile("token", response.body().getToken());
                             utility.writeToFile("username", response.body().getUser().getName());
+                            utility.writeToFile("role", response.body().getUser().getRole());
+                            utility.writeToFile("status", response.body().getUser().getStatus());
                             utility.writeToFile("userid", String.valueOf(response.body().getUser().getId()));
                             startActivity(new Intent(context, MainActivity.class));
                         } else {
@@ -117,7 +118,7 @@ public class LoginActivity extends AppCompatActivity {
                                 utility.setError(passworEditText);
                             }
                             if (!message.isEmpty()) {
-                                utility.generalDialog(message);
+                                utility.dialog(message);
                             }
                         }
                         //
@@ -126,7 +127,7 @@ public class LoginActivity extends AppCompatActivity {
 
                     } else {
                         dialog.dismiss();
-                        utility.generalDialog("We received Unexpected response! Please try again");
+                        utility.dialog("We received Unexpected response! Please try again");
                     }
                 }
 
@@ -136,7 +137,7 @@ public class LoginActivity extends AppCompatActivity {
                     if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")) {
                         message = "We are having trouble connecting to the internet! Please make sure you have a working Internet connection.";
                     }
-                    utility.generalDialog(message);
+                    utility.dialog(message);
                     dialog.dismiss();
                     builder.setMessage(message);
                     alertDialog.show();
@@ -144,7 +145,7 @@ public class LoginActivity extends AppCompatActivity {
             });
         } else {
             dialog.dismiss();
-            utility.generalDialog("There is no Internet connection!");
+            utility.dialog("There is no Internet connection!");
         }
     }
 }
