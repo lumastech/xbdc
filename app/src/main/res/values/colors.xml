@@ -28,4 +28,10 @@
     <color name="green_400">#4ade80</color>
     <color name="green_300">#6ee7b7</color>
     <color name="green_100">#dcfce7</color>
+
+    <color name="blue">#2196F3</color>
+    <color name="orange">#FF9800</color>
+    <color name="purple">#9C27B0</color>
+    <color name="gray">#dcfce7</color>
+
 </resources>
