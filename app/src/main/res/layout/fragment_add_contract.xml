@@ -4,7 +4,6 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="@color/colorPrimary"
     tools:context=".Contract.AddContractFragment">
 
     <ScrollView
@@ -25,7 +24,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="FARMER NRC" />
+                    android:text="FARMER NRC *" />
 
                 <EditText
                     android:id="@+id/grower"
@@ -73,7 +72,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Season start year" />
+                    android:text="Season start year *" />
 
                 <Spinner
                     android:id="@+id/yearSpinner"
@@ -90,7 +89,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="HECTARES" />
+                    android:text="HECTARES *" />
 
                 <EditText
                     android:id="@+id/hectarage"
@@ -106,7 +105,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Crop Type" />\
+                    android:text="Crop Type *" />\
 
                 <Spinner
                     android:id="@+id/cropType1"
