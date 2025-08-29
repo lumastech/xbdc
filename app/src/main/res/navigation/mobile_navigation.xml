@@ -183,4 +183,15 @@
         android:name="com.edurole.ibuy.Bales.WarehouseReclassificationFragment"
         android:label="Warehouse Reclassification"
         tools:layout="@layout/fragment_warehouse_reclassification" />
+    <fragment
+        android:id="@+id/nav_inventories"
+        android:name="com.edurole.ibuy.Input.InventoryFragment"
+        android:label="Input Allocation"
+        tools:layout="@layout/fragment_inventory" />
+
+    <fragment
+        android:id="@+id/nav_inspection"
+        android:name="com.edurole.ibuy.Crops.InspectionFragment"
+        android:label="Visitation"
+        tools:layout="@layout/fragment_inspection" />
 </navigation>
