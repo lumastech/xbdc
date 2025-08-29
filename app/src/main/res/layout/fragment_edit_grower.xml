@@ -1,391 +1,368 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".Growers.EditGrowerFragment">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp">
-
-        <!-- First Name -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="First Name"
-            android:textSize="16sp"
-            android:layout_marginBottom="4dp"/>
-
-        <EditText
-            android:id="@+id/firstNameField"
+    <ScrollView
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Enter First Name"
-            android:inputType="text"
-            android:background="@drawable/bg_outline"
-            android:padding="8dp"/>
+            android:orientation="vertical"
+            android:paddingBottom="150dp">
+            <androidx.cardview.widget.CardView
+                android:id="@+id/banner"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="4dp"
+                android:layout_margin="16dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?android:attr/selectableItemBackground">
+                <TextView
+                    android:id="@+id/registrationHeader"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Update Grower Profile"
+                    android:textSize="25sp"
+                    android:textStyle="bold"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginBottom="8dp"/>
+            </androidx.cardview.widget.CardView>
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="8dp"
+                app:cardCornerRadius="8dp"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginBottom="16dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="8dp"
+                    android:orientation="vertical">
+                    <RadioGroup
+                        android:id="@+id/companyGroup"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal"
+                        android:background="@drawable/bg_outline">
+                        <RadioButton
+                            android:id="@+id/individual"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Individual"
+                            android:checked="true" />
+                        <RadioButton
+                            android:id="@+id/company"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Company"
+                            android:layout_marginLeft="8dp"/>
+                    </RadioGroup>
+                    <EditText
+                        android:id="@+id/editUID"
+                        android:layout_width="fill_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_outline"
+                        android:padding="8dp"
+                        android:ems="10"
+                        android:hint="NRC / Passport Number / PACRA Number"
+                        android:inputType="textPersonName" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="8dp"
+                app:cardCornerRadius="8dp"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginBottom="8dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="4dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:weightSum="2"
+                        android:orientation="horizontal">
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginHorizontal="8dp"
+                                android:text="Profile Photo" />
+                            <ImageView
+                                android:id="@+id/IVPreviewImage"
+                                android:layout_width="wrap_content"
+                                android:layout_height="213dp"
+                                android:layout_marginTop="15dp"
+                                android:background="@drawable/placeholder_image"
+                                tools:srcCompat="@tools:sample/backgrounds/scenic" />
+                            <Button
+                                android:id="@+id/BSelectImage"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="TAKE PICTURE"
+                                android:backgroundTint="#ffc94a"
+                                android:textColor="@color/white"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
 
-        <!-- Middle Name -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Middle Name"
-            android:textSize="16sp"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="4dp"/>
-
-        <EditText
-            android:id="@+id/middleNameField"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Enter Middle Name"
-            android:inputType="text"
-            android:background="@drawable/bg_outline"
-            android:padding="8dp"/>
-
-        <!-- Surname -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Surname"
-            android:textSize="16sp"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="4dp"/>
-
-        <EditText
-            android:id="@+id/surnameField"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Enter Surname"
-            android:inputType="text"
-            android:background="@drawable/bg_outline"
-            android:padding="8dp"/>
-
-        <!-- Role -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Role"
-            android:textSize="16sp"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="4dp"
-            android:enabled="false"/>
-
-        <EditText
-            android:id="@+id/roleField"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Enter Role"
-            android:inputType="text"
-            android:background="@drawable/bg_outline"
-            android:padding="8dp"
-            android:enabled="false"/>
-
-        <!-- Status -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Status"
-            android:textSize="16sp"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="4dp"/>
-
-        <EditText
-            android:id="@+id/statusField"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Enter Status"
-            android:inputType="text"
-            android:background="@drawable/bg_outline"
-            android:padding="8dp"
-            android:enabled="false"/>
-
-
-        <!-- Town -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Town"
-            android:textSize="16sp"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="4dp"/>
-
-        <EditText
-            android:id="@+id/townField"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Enter Town"
-            android:inputType="text"
-            android:background="@drawable/bg_outline"
-            android:padding="8dp"/>
-
-        <!-- Type -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Type"
-            android:textSize="16sp"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="4dp"/>
-
-        <EditText
-            android:id="@+id/typeField"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Enter Type"
-            android:inputType="text"
-            android:background="@drawable/bg_outline"
-            android:padding="8dp"/>
-
-        <!-- Phone -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Phone"
-            android:textSize="16sp"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="4dp"/>
-
-        <EditText
-            android:id="@+id/phoneField"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Enter Phone"
-            android:inputType="phone"
-            android:background="@drawable/bg_outline"
-            android:padding="8dp"/>
-
-        <!-- Location -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Location"
-            android:textSize="16sp"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="4dp"/>
-
-        <EditText
-            android:id="@+id/locationField"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Enter Location"
-            android:inputType="text"
-            android:background="@drawable/bg_outline"
-            android:padding="8dp"/>
-
-        <!-- Email -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Email"
-            android:textSize="16sp"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="4dp"/>
-
-        <EditText
-            android:id="@+id/emailField"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Enter Email"
-            android:inputType="textEmailAddress"
-            android:background="@drawable/bg_outline"
-            android:padding="8dp"/>
-
-        <!-- Gender -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Gender"
-            android:textSize="16sp"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="4dp"/>
-
-        <EditText
-            android:id="@+id/genderField"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Enter Gender"
-            android:inputType="text"
-            android:background="@drawable/bg_outline"
-            android:padding="8dp"/>
-
-        <!-- Address -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Address"
-            android:textSize="16sp"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="4dp"/>
-
-        <EditText
-            android:id="@+id/addressField"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Enter Address"
-            android:inputType="text"
-            android:background="@drawable/bg_outline"
-            android:padding="8dp"/>
-
-        <!-- District -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="District"
-            android:textSize="16sp"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="4dp"/>
-
-        <EditText
-            android:id="@+id/districtField"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Enter District"
-            android:inputType="text"
-            android:background="@drawable/bg_outline"
-            android:padding="8dp"/>
-
-        <!-- Province -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Province"
-            android:textSize="16sp"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="4dp"/>
-
-        <EditText
-            android:id="@+id/provinceField"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Enter Province"
-            android:inputType="text"
-            android:background="@drawable/bg_outline"
-            android:padding="8dp"/>
-
-        <!-- Country -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Country"
-            android:textSize="16sp"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="4dp"/>
-
-        <EditText
-            android:id="@+id/countryField"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Enter Country"
-            android:inputType="text"
-            android:background="@drawable/bg_outline"
-            android:padding="8dp"/>
-
-        <!-- Username -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Username"
-            android:textSize="16sp"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="4dp"
-            />
-
-        <EditText
-            android:id="@+id/usernameField"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Enter Username"
-            android:inputType="text"
-            android:background="@drawable/bg_outline"
-            android:padding="8dp"
-            android:enabled="false"/>
-
-        <!-- SYSTEM ID -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="SYSTEM ID"
-            android:textSize="16sp"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="4dp"/>
-
-        <EditText
-            android:id="@+id/uidField"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Enter UID"
-            android:inputType="text"
-            android:background="@drawable/bg_outline"
-            android:padding="8dp"
-            android:enabled="false"/>
-
-        <!-- NRC -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="NRC"
-            android:textSize="16sp"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="4dp"/>
-
-        <EditText
-            android:id="@+id/nrcField"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Enter NRC"
-            android:inputType="text"
-            android:background="@drawable/bg_outline"
-            android:padding="8dp"/>
-
-
-
-
-        <!-- Date of Birth -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Date of Birth"
-            android:textSize="16sp"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="4dp"/>
-
-        <EditText
-            android:id="@+id/dobField"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Enter Date of Birth"
-            android:inputType="date"
-            android:background="@drawable/bg_outline"
-            android:padding="8dp"/>
-
-        <!-- Club -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Club Name"
-            android:textSize="16sp"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="4dp"/>
-
-        <Spinner
-            android:id="@+id/clubField"
-            android:layout_width="fill_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/bg_outline"
-            android:padding="8dp"
-            android:ems="10"/>
-
-        <!-- Submit Button -->
-        <Button
-            android:id="@+id/submitButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Submit"
-            android:layout_marginTop="24dp"/>
-    </LinearLayout>
-</ScrollView>
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="8dp"
+                app:cardCornerRadius="8dp"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginBottom="8dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="4dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:weightSum="2"
+                        android:orientation="horizontal">
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginHorizontal="8dp"
+                                android:text="ID FRONT" />
+                            <ImageView
+                                android:id="@+id/IVPreviewImageCard"
+                                android:layout_width="wrap_content"
+                                android:layout_height="213dp"
+                                android:layout_marginTop="15dp"
+                                android:background="@drawable/placeholder_image"
+                                tools:srcCompat="@tools:sample/backgrounds/scenic" />
+                            <Button
+                                android:id="@+id/BSelectImageCard"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="TAKE PICTURE"
+                                android:backgroundTint="#ffc94a"
+                                android:textColor="@color/white"/>
+                        </LinearLayout>
+                        <LinearLayout
+                            android:layout_width="1dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginHorizontal="2dp"
+                            android:background="@color/black_overlay" />
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginLeft="4dp"
+                            android:orientation="vertical">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginHorizontal="8dp"
+                                android:text="(ID BACK)" />
+                            <ImageView
+                                android:id="@+id/id_image_preview"
+                                android:layout_width="wrap_content"
+                                android:layout_height="213dp"
+                                android:layout_marginTop="15dp"
+                                android:background="@drawable/placeholder_image"
+                                tools:srcCompat="@tools:sample/backgrounds/scenic" />
+                            <Button
+                                android:id="@+id/BSelectImage2"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="TAKE PICTURE"
+                                android:backgroundTint="@color/colorPrimary"
+                                android:textColor="@color/white"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                app:cardCornerRadius="8dp"
+                android:layout_marginVertical="8dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="8dp">
+                    <EditText
+                        android:id="@+id/editName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_outline"
+                        android:padding="8dp"
+                        android:ems="10"
+                        android:hint="Grower Names OR Company name"
+                        android:inputType="textPersonName"/>
+                    <RadioGroup
+                        android:id="@+id/genderGroup"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_outline"
+                        android:padding="8dp"
+                        android:orientation="horizontal">
+                        <RadioButton
+                            android:id="@+id/male"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginRight="4dp"
+                            android:checked="true"
+                            android:text="Male" />
+                        <RadioButton
+                            android:id="@+id/female"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Female" />
+                    </RadioGroup>
+                    <EditText
+                        android:id="@+id/editPhoneNumber"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_outline"
+                        android:padding="8dp"
+                        android:ems="10"
+                        android:hint="Phone Number (Only one!)"
+                        android:inputType="phone"/>
+                    <EditText
+                        android:id="@+id/editEmail"
+                        android:layout_width="fill_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_outline"
+                        android:padding="8dp"
+                        android:ems="10"
+                        android:hint="Email Address"
+                        android:inputType="textEmailAddress"/>
+                    <EditText
+                        android:id="@+id/dob"
+                        android:layout_width="fill_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="10dp"
+                        android:background="@drawable/bg_outline"
+                        android:padding="8dp"
+                        android:ems="10"
+                        android:hint="Date Of Birth"
+                        android:inputType="date"/>
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:text="Club Name" />
+                    <Spinner
+                        android:id="@+id/club"
+                        android:layout_width="fill_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/bg_outline"
+                        android:padding="8dp"
+                        android:ems="10"
+                        android:hint="Club Name"/>
+                    <EditText
+                        android:id="@+id/editAddress"
+                        android:layout_width="fill_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_outline"
+                        android:padding="8dp"
+                        android:ems="10"
+                        android:hint="Address/Farm/Plot Number"
+                        android:inputType="text"/>
+                    <EditText
+                        android:id="@+id/editTown"
+                        android:layout_width="fill_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_outline"
+                        android:padding="8dp"
+                        android:ems="10"
+                        android:hint="Town/Village"
+                        android:inputType="text"/>
+                    <Spinner
+                        android:id="@+id/provinceSpinner"
+                        android:layout_width="fill_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_outline"
+                        android:padding="8dp"
+                        android:ems="10"
+                        android:hint="Province"
+                        android:textAlignment="center"/>
+                    <Spinner
+                        android:id="@+id/districtSpinner"
+                        android:layout_width="fill_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_outline"
+                        android:padding="8dp"
+                        android:ems="10"
+                        android:hint="District"
+                        android:textAlignment="center" />
+                    <EditText
+                        android:id="@+id/editLocation"
+                        android:gravity="center"
+                        android:layout_width="fill_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_outline"
+                        android:padding="8dp"
+                        android:ems="10"
+                        android:hint="GPS Location"
+                        android:inputType="text"/>
+                    <EditText
+                        android:id="@+id/countryText"
+                        android:layout_width="fill_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_outline"
+                        android:padding="8dp"
+                        android:ems="10"
+                        android:hint="Country of origin"
+                        android:text="Zambia"
+                        android:textAlignment="center"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+            <Button
+                android:id="@+id/buttonSubmitRegistration"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layout_marginHorizontal="16dp"
+                android:backgroundTint="#ffc94a"
+                android:text="Update Grower"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>
