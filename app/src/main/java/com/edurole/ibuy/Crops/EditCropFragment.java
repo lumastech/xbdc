@@ -25,10 +25,8 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.edurole.ibuy.DataSync;
-import com.edurole.ibuy.Models.Contract;
 import com.edurole.ibuy.Models.Crop;
 import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.R;
@@ -45,7 +43,7 @@ import java.util.Objects;
 
 public class EditCropFragment extends Fragment {
 
-    private EditText hectarageField, varietyField, yieldField,
+    private EditText hectarageField, yieldField,
             seasonField, gpsField, nrcField;
     Crop crop;
     DataSync dataSync;
@@ -99,7 +97,6 @@ public class EditCropFragment extends Fragment {
 
         // Initialize fields
         hectarageField = view.findViewById(R.id.hectarageField);
-        varietyField = view.findViewById(R.id.varietyField);
         yieldField = view.findViewById(R.id.yieldField);
         seasonField = view.findViewById(R.id.seasonField);
         gpsField = view.findViewById(R.id.gpsField);
@@ -115,8 +112,14 @@ public class EditCropFragment extends Fragment {
         cropTypeEdit.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int pos, long id) {
-                crop.Seed = cropTypeList.get(pos).toString();
-                crop.Crop = cropTypeList.get(pos).toString();
+                if (pos != 0){
+                    String[] cropTypeList = context.getResources().getStringArray(R.array.tobaccoTypes);
+                    crop.Seed = cropTypeList[pos];
+                    crop.Crop = cropTypeList[pos];
+                    utility.removeError(cropTypeEdit);
+                }else {
+                    utility.setError(cropTypeEdit);
+                }
             }
 
             @Override
@@ -128,13 +131,14 @@ public class EditCropFragment extends Fragment {
         // Handle submit button click
         Button submitButton = view.findViewById(R.id.submitButton);
         submitButton.setOnClickListener(v -> {
-            updateCropObject();
+            if (validate()) {
+                updateCropObject();
+            }
         });
 
         // Pre-fill the fields with Crop data
         if (crop != null) {
             hectarageField.setText(crop.Hectarage);
-            varietyField.setText(crop.Variety);
             yieldField.setText(crop.Yield);
             seasonField.setText(crop.Season);
             gpsField.setText(crop.GPS);
@@ -153,7 +157,6 @@ public class EditCropFragment extends Fragment {
 
     private void updateCropObject() {
         crop.Hectarage = hectarageField.getText().toString();
-        crop.Variety = varietyField.getText().toString();
         crop.Yield = yieldField.getText().toString();
         crop.Season = seasonField.getText().toString();
         crop.GPS = gpsField.getText().toString();
@@ -162,6 +165,8 @@ public class EditCropFragment extends Fragment {
         crop.sync_status = "Local";
 
         dataSync.putData(crop);
+        dataSync.updateGrowerStatus(crop.nrc);
+
         popBack(R.id.nav_crop_edit);
     }
 
@@ -191,7 +196,7 @@ public class EditCropFragment extends Fragment {
                                         public void onSuccess(Location location) {
                                             // Got last known location. In some rare situations this can be null.
                                             if (location != null) {
-                                                String coord = location.getLongitude() + "," + location.getLatitude();
+                                                String coord = location.getLatitude() + "," + location.getLongitude();
                                                 gpsField.setText(coord);
                                             }
                                         }
@@ -199,7 +204,7 @@ public class EditCropFragment extends Fragment {
                         } else if (coarseLocationGranted != null && coarseLocationGranted) {
                             // Only approximate location access granted.
                         } else {
-                            utility.generalDialog("please give the app location permission and enable location");
+                            utility.dialog("please give the app location permission and enable location");
                         }
                     });
 
@@ -226,24 +231,27 @@ public class EditCropFragment extends Fragment {
 
     private boolean validate(){
         boolean valid = true;
-        if (Objects.equals(crop.Crop, "Tobacco Type")){
+        // Check if nrcEdit is empty
+        if (nrcField.getText().toString().trim().isEmpty()) {
+            nrcField.setError("NRC is required");
             valid = false;
+        } else {
+            nrcField.setError(null);
         }
 
-        if (hectarageField.getText().toString().isEmpty()){
+        // Check if hectarageField is empty
+        if (hectarageField.getText().toString().trim().isEmpty()) {
+            hectarageField.setError("Hectarage is required");
             valid = false;
+        } else {
+            hectarageField.setError(null);
         }
 
-        if (varietyField.getText().toString().isEmpty()){
+        if (crop.Crop == null || cropTypeEdit.getSelectedItemPosition() == 0) {
+            utility.setError(cropTypeEdit);
             valid = false;
-        }
-
-        if (yieldField.getText().toString().isEmpty()){
-            valid = false;
-        }
-
-        if (seasonField.getText().toString().isEmpty()){
-            valid = false;
+        } else {
+            utility.removeError(cropTypeEdit);
         }
 
         return valid;
