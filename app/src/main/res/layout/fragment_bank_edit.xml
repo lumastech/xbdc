@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:context=".Bank.BankEditFragment">
 
     <LinearLayout
@@ -11,14 +12,6 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- NRC -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="NRC"
-            android:textSize="16sp"
-            android:layout_marginBottom="4dp"/>
-
         <EditText
             android:id="@+id/nrcField"
             android:layout_width="match_parent"
@@ -26,43 +19,56 @@
             android:hint="Enter NRC"
             android:inputType="text"
             android:background="@drawable/bg_outline"
+            android:visibility="gone"
             android:padding="8dp"/>
 
         <!-- Bank Name -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Bank Name"
-            android:textSize="16sp"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="4dp"/>
-
-        <EditText
-            android:id="@+id/bankNameField"
+        <LinearLayout
+            android:id="@+id/bname_cont"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Enter Bank Name"
-            android:inputType="text"
-            android:background="@drawable/bg_outline"
-            android:padding="8dp"/>
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/tvBankNameField"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Bank Name" />
+
+            <Spinner
+                android:id="@+id/bankNameField"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_outline"
+                android:hint="Select Bank"
+                android:gravity="center"
+                android:ems="10"
+                style="@style/AppTheme"
+                android:layout_marginBottom="10dp"/>
+        </LinearLayout>
 
         <!-- Branch Code -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Branch Code"
-            android:textSize="16sp"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="4dp"/>
-
-        <EditText
-            android:id="@+id/branchCodeField"
+        <LinearLayout
+            android:id="@+id/code_cont"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Enter Branch Code"
-            android:inputType="text"
-            android:background="@drawable/bg_outline"
-            android:padding="8dp"/>
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/coedTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Branch Code" />
+
+            <!-- Searchable Dropdown -->
+            <Spinner
+                android:id="@+id/branchCodeField"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_outline"
+                android:hint="Select Bank"
+                android:gravity="center"
+                android:ems="10"
+                style="@style/AppTheme"/>
+        </LinearLayout>
 
         <!-- Account No -->
         <TextView
