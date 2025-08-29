@@ -22,18 +22,14 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import com.edurole.ibuy.Api;
-import com.edurole.ibuy.Booking.FloorBookingAdapter;
-import com.edurole.ibuy.Booking.SelectBookingFloor;
 import com.edurole.ibuy.Models.ApiResponse;
 import com.edurole.ibuy.Models.Dispatch;
-import com.edurole.ibuy.Models.FloorBooking;
 import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Objects;
 
 import retrofit2.Call;
@@ -141,12 +137,12 @@ public class DispatchFragment extends Fragment {
                             });
                             recyclerView.setAdapter(dispatchAdapter);
                         } else {
-                            utility.generalDialog("We received Unexpected response! Please try again");
+                            utility.dialog("We received Unexpected response! Please try again");
                         }
                         dialog.dismiss();
                     } else {
                         dialog.dismiss();
-                        utility.generalDialog("We received Unexpected response! Please try again");
+                        utility.dialog("We received Unexpected response! Please try again");
                     }
                 }
 
@@ -156,7 +152,7 @@ public class DispatchFragment extends Fragment {
                     if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")) {
                         message = "We are having trouble connecting to the internet! Please make sure you have a working Internet connection.";
                     }
-                    utility.generalDialog(message);
+                    utility.dialog(message);
                     dialog.dismiss();
                     builder.setMessage(message);
                     alertDialog.show();
@@ -164,7 +160,7 @@ public class DispatchFragment extends Fragment {
             });
         } else {
             dialog.dismiss();
-            utility.generalDialog("There is no Internet connection!");
+            utility.dialog("There is no Internet connection!");
         }
     }
 
