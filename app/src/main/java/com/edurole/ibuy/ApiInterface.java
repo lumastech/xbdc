@@ -8,6 +8,7 @@ import com.edurole.ibuy.Models.Contract;
 import com.edurole.ibuy.Models.Crop;
 import com.edurole.ibuy.Models.Dispatch;
 import com.edurole.ibuy.Models.FloorBooking;
+import com.edurole.ibuy.Models.Grower;
 import com.edurole.ibuy.Models.Input;
 import com.edurole.ibuy.Models.InputType;
 import com.edurole.ibuy.Models.RegisterRequest;
@@ -53,11 +54,11 @@ public interface ApiInterface {
     // USER REGISTER
     @Headers({"Content-Type: application/json", "accept: application/json"})
     @POST("mobileapi/register")
-    Call<ApiResponse> register(@Body User userData, @Header("Authorization") String token);
+    Call<ResponseData<Grower>> register(@Body Grower userData, @Header("Authorization") String token);
 
     @POST("mobileapi/image")
     @Multipart
-    Call<ApiResponse> uploadImage(@Part MultipartBody.Part file, @Header("Authorization") String token);
+    Call<ResponseData> uploadImage(@Part MultipartBody.Part file, @Header("Authorization") String token);
 
     // UPDATE PROFILE
     @Headers({"Content-Type: application/json", "accept: application/json"})
