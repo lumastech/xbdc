@@ -185,7 +185,7 @@ public class InputEditFragment extends Fragment {
 
     private void updateInputObject() {
         input.nrc = nrcField.getText().toString();
-        input.Quantity = Double.parseDouble(quantityField.getText().toString());
+        input.Quantity = Integer.parseInt(quantityField.getText().toString());
         input.sync_status = "Local";
 
         dataSync.putData(input);
