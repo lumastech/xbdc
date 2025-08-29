@@ -5,7 +5,6 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -69,11 +68,11 @@ public class InputViewFragment extends Fragment {
 
 
         if (Utility.selectedGrower != null){
-            String sid = Utility.selectedGrower.uid;
+            String sid = Utility.selectedGrower.nrc;
             inputList = dataSync.getInput(sid);
 
             // if we did not find item by grower id, we attempt to find it by nrc. in this case, it is most likely that is a local data.
-            if (inputList == null){
+            if (inputList == null || inputList.isEmpty()){
                 inputList = dataSync.getInput(Utility.selectedGrower.nrc);
             }
         }
@@ -103,7 +102,7 @@ public class InputViewFragment extends Fragment {
             public void onClick(View view) {
                 if (navListener != null){
                     Utility.selectedInput = null;
-                    navListener.onButtonClicked(R.id.nav_input_edit);
+                    navListener.onButtonClicked(R.id.nav_inventories);
                 }
             }
         });
@@ -117,7 +116,7 @@ public class InputViewFragment extends Fragment {
         if (context instanceof NavListener) {
             navListener = (NavListener) context;
         } else {
-            utility.generalDialog(context.toString()
+            utility.dialog(context.toString()
                     + " must implement OnFragmentInteractionListener");
         }
     }
