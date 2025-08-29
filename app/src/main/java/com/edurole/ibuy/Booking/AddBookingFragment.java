@@ -6,7 +6,6 @@ import android.app.DatePickerDialog;
 import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.DialogInterface;
-import android.content.Intent;
 import android.net.ConnectivityManager;
 import android.os.Bundle;
 
@@ -27,13 +26,14 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 import com.edurole.ibuy.Api;
+import com.edurole.ibuy.DataSync;
 import com.edurole.ibuy.Models.ApiResponse;
 import com.edurole.ibuy.Models.FloorBooking;
+import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
-import com.google.gson.Gson;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -49,8 +49,10 @@ public class AddBookingFragment extends Fragment {
     private MaterialAutoCompleteTextView etSalesFloor;
     Utility utility;
     Context context;
+    DataSync dataSync;
     FloorBooking floorBooking;
     Button btnSubmit;
+    User user;
     NavListener navListener;
     ArrayAdapter<String> listAdapter;
     ArrayList<String> floorsList = new ArrayList<>(Arrays.asList(
@@ -87,6 +89,9 @@ public class AddBookingFragment extends Fragment {
 
         context = getContext();
         utility = new Utility(context);
+        dataSync = new DataSync(context);
+        user = Utility.selectedGrower;
+
 
         etBales = view.findViewById(R.id.etBales);
         etSaleDate = view.findViewById(R.id.etSaleDate);
@@ -129,6 +134,11 @@ public class AddBookingFragment extends Fragment {
                 post(floorBooking);
             }
         });
+
+        if (user != null){
+            etNrc.setText(user.nrc);
+            etNrc.setEnabled(false);
+        }
     }
 
     private boolean validate() {
@@ -179,15 +189,15 @@ public class AddBookingFragment extends Fragment {
                             Toast.makeText(context, "Booking saved!", Toast.LENGTH_SHORT).show();
                         } else {
                             if (response.body().getStatus() != null) {
-                                utility.generalDialog(response.body().getStatus());
+                                utility.dialog(response.body().getStatus());
                             } else {
-                                utility.generalDialog("We received Unexpected response! Please try again");
+                                utility.dialog("We received Unexpected response! Please try again");
                             }
                         }
                         dialog.dismiss();
                     } else {
                         dialog.dismiss();
-                        utility.generalDialog("We received Unexpected response! Please try again");
+                        utility.dialog("We received Unexpected response! Please try again");
                     }
                 }
 
@@ -197,7 +207,7 @@ public class AddBookingFragment extends Fragment {
                     if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")) {
                         message = "We are having trouble connecting to the internet! Please make sure you have a working Internet connection.";
                     }
-                    utility.generalDialog(message);
+                    utility.dialog(message);
                     dialog.dismiss();
                     builder.setMessage(message);
                     alertDialog.show();
@@ -205,7 +215,7 @@ public class AddBookingFragment extends Fragment {
             });
         } else {
             dialog.dismiss();
-            utility.generalDialog("There is no Internet connection!");
+            utility.dialog("There is no Internet connection!");
         }
     }
 
