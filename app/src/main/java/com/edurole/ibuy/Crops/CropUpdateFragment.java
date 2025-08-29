@@ -42,6 +42,7 @@ import com.google.android.gms.tasks.OnSuccessListener;
 import java.time.Year;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 public class CropUpdateFragment extends Fragment {
@@ -53,10 +54,8 @@ public class CropUpdateFragment extends Fragment {
     ArrayAdapter<String> listAdapter;
 
     private EditText nrcEdit;
-    private EditText yieldsEdit;
     private Spinner seasonSpinner;
     private EditText editHectarageEdit;
-    private EditText editVarietyEdit;
 
     private Spinner cropTypeEdit;
     private FusedLocationProviderClient fusedLocationClient;
@@ -100,9 +99,7 @@ public class CropUpdateFragment extends Fragment {
         user = Utility.selectedGrower;
 
         nrcEdit = view.findViewById(R.id.editUID);
-        yieldsEdit = view.findViewById(R.id.editYield1);
         editHectarageEdit = view.findViewById(R.id.editHectarage1);
-        editVarietyEdit = view.findViewById(R.id.editVariety1);
         locationEdit = view.findViewById(R.id.gpsField);
         updateLocation = view.findViewById(R.id.update_location);
 
@@ -122,7 +119,7 @@ public class CropUpdateFragment extends Fragment {
             curreYear  = String.valueOf(Year.now().getValue());
         }
 
-        seasonsList = new ArrayList<>(Arrays.asList(curreYear, "2024", "2025", "2026", "2027", "2028", "2029", "2030", "2031"));
+        seasonsList = new ArrayList<>(Collections.singletonList(curreYear));
         seasonSpinner = view.findViewById(R.id.seasonSpinner);
         listAdapter = new ArrayAdapter<String>(requireContext(), android.R.layout.simple_spinner_item, seasonsList);
         listAdapter.setDropDownViewResource(android.R.layout.simple_dropdown_item_1line);
@@ -144,9 +141,14 @@ public class CropUpdateFragment extends Fragment {
         cropTypeEdit.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int pos, long id) {
-                String[] cropTypeList = context.getResources().getStringArray(R.array.tobaccoTypes);
-                crop.Seed = cropTypeList[pos];
-                crop.Crop = cropTypeList[pos];
+                if (pos != 0){
+                    String[] cropTypeList = context.getResources().getStringArray(R.array.tobaccoTypes);
+                    crop.Seed = cropTypeList[pos];
+                    crop.Crop = cropTypeList[pos];
+                    utility.removeError(cropTypeEdit);
+                }else {
+                    utility.setError(cropTypeEdit);
+                }
             }
 
             @Override
@@ -160,12 +162,15 @@ public class CropUpdateFragment extends Fragment {
             public void onClick(View v) {
                 if (validateForm()){
                     crop.nrc = nrcEdit.getText().toString().trim();
-                    crop.Yield = yieldsEdit.getText().toString().trim();
-                    crop.Hectarage = editHectarageEdit.getText().toString().trim();
-                    crop.Variety = editVarietyEdit.getText().toString().trim();
                     crop.GPS = locationEdit.getText().toString();
+                    crop.Hectarage = editHectarageEdit.getText().toString().trim();
+                    if (!crop.Hectarage.isEmpty()) {
+                        crop.Yield = String.valueOf(Double.parseDouble(crop.Hectarage.trim()) * 1600);
+                    }
+
 
                     dataSync.putData(crop);
+                    dataSync.updateGrowerStatus(crop.nrc);
                     Toast.makeText(context, "Crop updated added.", Toast.LENGTH_SHORT).show();
                     popBack(R.id.nav_crop_update);
                 }
@@ -192,14 +197,6 @@ public class CropUpdateFragment extends Fragment {
             nrcEdit.setError(null);
         }
 
-        // Check if yieldsEdit is empty
-        if (yieldsEdit.getText().toString().trim().isEmpty()) {
-            yieldsEdit.setError("Yield is required");
-            valid = false;
-        } else {
-            yieldsEdit.setError(null);
-        }
-
         // Check if editHectarageEdit is empty
         if (editHectarageEdit.getText().toString().trim().isEmpty()) {
             editHectarageEdit.setError("Hectarage is required");
@@ -208,12 +205,11 @@ public class CropUpdateFragment extends Fragment {
             editHectarageEdit.setError(null);
         }
 
-        // Check if editVarietyEdit is empty
-        if (editVarietyEdit.getText().toString().trim().isEmpty()) {
-            editVarietyEdit.setError("Variety is required");
+        if (crop.Crop == null || cropTypeEdit.getSelectedItemPosition() == 0) {
+            utility.setError(cropTypeEdit);
             valid = false;
         } else {
-            editVarietyEdit.setError(null);
+            utility.removeError(cropTypeEdit);
         }
 
         return valid;
@@ -239,7 +235,7 @@ public class CropUpdateFragment extends Fragment {
                                         public void onSuccess(Location location) {
                                             // Got last known location. In some rare situations this can be null.
                                             if (location != null) {
-                                                String coord = location.getLongitude() + "," + location.getLatitude();
+                                                String coord = location.getLatitude() + "," + location.getLongitude();
                                                 locationEdit.setText(coord);
                                             }
                                         }
@@ -247,7 +243,7 @@ public class CropUpdateFragment extends Fragment {
                         } else if (coarseLocationGranted != null && coarseLocationGranted) {
                             // Only approximate location access granted.
                         } else {
-                            utility.generalDialog("please give the app location permission and enable location");
+                            utility.dialog("please give the app location permission and enable location");
                         }
                     });
 
