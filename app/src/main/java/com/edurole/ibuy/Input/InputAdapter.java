@@ -32,12 +32,9 @@ public class InputAdapter extends RecyclerView.Adapter<InputViewHolder> {
     public void onBindViewHolder(@NonNull InputViewHolder holder, int position) {
         Input input = inputList.get(position);
 
-        holder.tvGrowerId.setText("Grower ID: " + input.GrowerID);
-        holder.tvSeason.setText("Season: " + input.Season);
-        holder.tvInputName.setText("Input Name: " + input.InputName);
-        holder.tvQuantity.setText("Quantity: " + input.Quantity + " " + input.Unit);
-        holder.tvAssignedBy.setText("Assigned By: " + input.AssignedBy);
-        holder.tvDateAssigned.setText("Date Assigned: " + input.DateAssigned);
+        holder.tvSeason.setText(input.Season);
+        holder.tvInputName.setText(input.InputName);
+        holder.tvQuantity.setText("Quantity: " + input.Quantity + " " + (input.Unit == null ? "" : input.Unit));
 
         holder.inputCont.setOnClickListener(v -> inputSelectListener.onItemClicked(input));
     }
