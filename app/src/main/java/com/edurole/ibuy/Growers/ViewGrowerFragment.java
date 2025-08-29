@@ -1,5 +1,6 @@
 package com.edurole.ibuy.Growers;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.os.Bundle;
 
@@ -26,8 +27,13 @@ import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
+import com.google.android.gms.maps.CameraUpdateFactory;
+import com.google.android.gms.maps.GoogleMap;
+import com.google.android.gms.maps.OnMapReadyCallback;
+import com.google.android.gms.maps.SupportMapFragment;
+import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.MarkerOptions;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class ViewGrowerFragment extends Fragment {
@@ -36,8 +42,10 @@ public class ViewGrowerFragment extends Fragment {
             tvLocation, tvGender, tvAddress, tvDistrict, tvProvince, tvCountry,
             tvNrc, tvSyncStatus, tvDob, tvClub, accountBeneficiary ;
 
+    private View contractContainer, cropContainer, bankContainer;
+
     private View uGrower, uCrop, uContract, uBank, cropCont, bankCont, contractCont, aCrop, aContract,
-            aBank, cropNodata, bankNodata, contactNodata;
+            aBank, cropNodata, bankNodata, contactNodata, updateCrop, updateContract, updateBank, vbooking, uInspection;
 
     // Declare TextView variables
     private TextView cropYear;
@@ -50,7 +58,6 @@ public class ViewGrowerFragment extends Fragment {
     private TextView contractYear;
     private TextView tvContHectarage;
     private TextView tvContCrop;
-    private TextView tvContTbznumber;
     private TextView tvContTpin;
     private TextView tvContStatus;
     private TextView tvContSyncStatus;
@@ -61,9 +68,6 @@ public class ViewGrowerFragment extends Fragment {
     private TextView tvAccountNo;
     private TextView tvBtvsyncStatus;
 
-    // Declare views
-    private LinearLayout inputNoData, inputContent;
-    private TextView tvSeason, tvInputName, tvQuantity, tvUnit, tvAssignedBy, tvDateAssigned, add_input;
     View vInput;
 
 
@@ -80,6 +84,7 @@ public class ViewGrowerFragment extends Fragment {
     String userid;
 
     NavListener navListener;
+    private GoogleMap mMap;
 
     public ViewGrowerFragment() {
         // Required empty public constructor
@@ -116,6 +121,17 @@ public class ViewGrowerFragment extends Fragment {
         cropNodata  = view.findViewById(R.id.crop_no_data);
         bankNodata = view.findViewById(R.id.bank_no_data);
         contactNodata = view.findViewById(R.id.contact_no_data);;
+
+        contractContainer = view.findViewById(R.id.contract_container);
+        cropContainer = view.findViewById(R.id.crop_container);
+        bankContainer = view.findViewById(R.id.bank_container);
+
+
+        updateCrop = view.findViewById(R.id.updateCrop);
+        updateContract = view.findViewById(R.id.updateContract);
+        updateBank = view.findViewById(R.id.updateBank);
+        vbooking = view.findViewById(R.id.vbooking);
+        uInspection = view.findViewById(R.id.uInspection);
 
         contractCont.setVisibility(View.GONE);
         cropCont.setVisibility(View.GONE);
@@ -186,7 +202,6 @@ public class ViewGrowerFragment extends Fragment {
         contractYear = view.findViewById(R.id.contract_year);
         tvContHectarage = view.findViewById(R.id.tvContHectarage);
         tvContCrop = view.findViewById(R.id.tvContCrop);
-        tvContTbznumber = view.findViewById(R.id.tvContTbznumber);
         tvContTpin = view.findViewById(R.id.tvContTpin);
         tvContStatus = view.findViewById(R.id.tvContStatus);
         tvContSyncStatus = view.findViewById(R.id.tvContSyncStatus);
@@ -198,36 +213,52 @@ public class ViewGrowerFragment extends Fragment {
         tvBtvsyncStatus = view.findViewById(R.id.tvBtvsync_status);
         accountBeneficiary = view.findViewById(R.id.tvAccountBeneficiary);
 
-        // Initialize views
-        inputNoData = view.findViewById(R.id.input_no_data);
-        inputContent = view.findViewById(R.id.input_content);
-        tvSeason = view.findViewById(R.id.tvSeason);
-        tvInputName = view.findViewById(R.id.tvInputName);
-        tvQuantity = view.findViewById(R.id.tvQuantity);
-        tvUnit = view.findViewById(R.id.tvUnit);
-        tvAssignedBy = view.findViewById(R.id.tvAssignedBy);
-        tvDateAssigned = view.findViewById(R.id.tvDateAssigned);
 
         setViews(user);
 
         setCropView();
         setContractView();
         setBankView();
-        setInputView();
 
         uGrower = view.findViewById(R.id.ugrower);
         uCrop = view.findViewById(R.id.ucrop);
         uContract = view.findViewById(R.id.ucontract);
         uBank = view.findViewById(R.id.ubank);
 
+
         // textview buttons to add new record
         aCrop = view.findViewById(R.id.acrop);
-        aContract = view.findViewById(R.id.acontract);
         aBank = view.findViewById(R.id.abank);
-        add_input = view.findViewById(R.id.add_input);
+        aContract = view.findViewById(R.id.acontract);
         vInput = view.findViewById(R.id.vinput);
+//        add_input = view.findViewById(R.id.add_input);
+
+        if (user.status != null && user.status.equals("Suspended")) {
+            uContract.setVisibility(View.GONE);
+//            uBank.setVisibility(View.GONE);
+            vInput.setVisibility(View.GONE);
+            uInspection.setVisibility(View.GONE);
+            contractContainer.setVisibility(View.GONE);
+            bankContainer.setVisibility(View.GONE);
+        }
 
         uCrop.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (navListener != null){
+                    Utility.selectedCrop = crop;
+                    Utility.selectedGrower = user;
+
+                    if (crop == null){
+                        navListener.onButtonClicked(R.id.nav_crop_update);
+                    }else {
+                        navListener.onButtonClicked(R.id.nav_crop_edit);
+                    }
+                }
+            }
+        });
+
+        updateCrop.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 if (navListener != null){
@@ -258,7 +289,33 @@ public class ViewGrowerFragment extends Fragment {
             }
         });
 
+        updateContract.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (navListener != null){
+                    Utility.selectedGrower = user;
+                    Utility.selectedContract = contract;
+                    if (contract == null){
+                        navListener.onButtonClicked(R.id.nav_add_contract);
+                    }else {
+                        navListener.onButtonClicked(R.id.nav_contract_edit);
+                    }
+                }
+            }
+        });
+
         uBank.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (navListener != null){
+                    Utility.selectedGrower = user;
+                    Utility.selectedBank = bank;
+                    navListener.onButtonClicked(R.id.nav_bank_edit);
+                }
+            }
+        });
+
+        updateBank.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 if (navListener != null){
@@ -282,6 +339,26 @@ public class ViewGrowerFragment extends Fragment {
                     }else {
                         navListener.onButtonClicked(R.id.nav_crop_edit);
                     }
+                }
+            }
+        });
+
+        vbooking.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (navListener != null){
+                    Utility.selectedGrower = user;
+                    navListener.onButtonClicked(R.id.nav_add_booking);
+                }
+            }
+        });
+
+        uInspection.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (navListener != null){
+                    Utility.selectedGrower = user;
+                    navListener.onButtonClicked(R.id.nav_inspection);
                 }
             }
         });
@@ -313,17 +390,6 @@ public class ViewGrowerFragment extends Fragment {
             }
         });
 
-        add_input.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if (navListener != null){
-                    Utility.selectedGrower = user;
-                    Utility.selectedInput = input;
-                    navListener.onButtonClicked(R.id.nav_input_edit);
-                }
-            }
-        });
-
         vInput.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -343,25 +409,30 @@ public class ViewGrowerFragment extends Fragment {
                 }
             }
         });
+
+        SupportMapFragment mapFrag = (SupportMapFragment) getChildFragmentManager()
+                .findFragmentById(R.id.map);
+        assert mapFrag != null;
+        mapFrag.getMapAsync(callback);
     }
 
     public void setViews(User user){
         if (user != null) {
-            tvStatus.setText((user.getStatus() != null ? user.getStatus() : "N/A"));
-            tvName.setText((user.getName() != null ? user.getName() : "N/A"));
-            tvTown.setText((user.getTown() != null ? user.getTown() : "N/A"));
-            tvType.setText((user.getType() != null ? user.getType() : "N/A"));
-            tvLocation.setText((user.getLocation() != null ? user.getLocation() : "N/A"));
-            tvGender.setText((user.getGender() != null ? user.getGender() : "N/A"));
-            tvAddress.setText((user.getAddress() != null ? user.getAddress() : "N/A"));
-            tvDistrict.setText((user.getDistrict() != null ? user.getDistrict() : "N/A"));
-            tvProvince.setText((user.getProvince() != null ? user.getProvince() : "N/A"));
-            tvCountry.setText((user.getCountry() != null ? user.getCountry() : "N/A"));
-            tvNrc.setText((user.getNrc() != null ? user.getNrc().replace("-", "/") : "N/A"));
-            tvSyncStatus.setText((user.sync_status != null ? user.sync_status : "N/A"));
-            tvDob.setText((user.dob != null ? user.dob : "N/A"));
-            tvClub.setText((user.club != null ? user.club : "N/A"));
-            tvUid.setText((user.getUsername() != null ? user.getUsername() : "N/A"));
+            tvStatus.setText((user.getStatus() != null ? user.getStatus() : "-"));
+            tvName.setText((user.getName() != null ? user.getName() : "-"));
+            tvTown.setText((user.getTown() != null ? user.getTown() : "-"));
+            tvType.setText((user.getType() != null ? user.getType() : "-"));
+            tvLocation.setText((user.getLocation() != null ? user.getLocation() : "-"));
+            tvGender.setText((user.getGender() != null ? user.getGender() : "-"));
+            tvAddress.setText((user.getAddress() != null ? user.getAddress() : "-"));
+            tvDistrict.setText((user.getDistrict() != null ? user.getDistrict() : "-"));
+            tvProvince.setText((user.getProvince() != null ? user.getProvince() : "-"));
+            tvCountry.setText((user.getCountry() != null ? user.getCountry() : "-"));
+            tvNrc.setText((user.getNrc() != null ? user.getNrc().replace("-", "/") : "-"));
+            tvSyncStatus.setText((user.sync_status != null ? user.sync_status : "-"));
+            tvDob.setText((user.dob != null ? user.dob : "-"));
+            tvClub.setText((user.club != null ? user.club : "-"));
+            tvUid.setText((user.getUsername() != null ? user.getUsername() : "-"));
 
             phone2.setText((user.getPhone() != null ? user.getPhone() : "No phone"));
             email2.setText((user.getEmail() != null ? user.getEmail() : "No email"));
@@ -393,9 +464,8 @@ public class ViewGrowerFragment extends Fragment {
     public void setContractView(){
         if (contract != null) {
             contractYear.setText(contract.Season);
-            tvContHectarage.setText(contract.Hectarage + "H");
+            tvContHectarage.setText(contract.Hectarage + "Ha");
             tvContCrop.setText(contract.Crop);
-            tvContTbznumber.setText(contract.tbznumber);
             tvContTpin.setText(contract.tpin);
             tvContStatus.setText(contract.Status);
             tvContSyncStatus.setText(contract.sync_status);
@@ -417,28 +487,6 @@ public class ViewGrowerFragment extends Fragment {
         }
     }
 
-    // set Input view
-    public void setInputView(){
-        // Populate the Input section
-        if (input != null) {
-            // Hide "No Data" section and show content
-            inputNoData.setVisibility(View.GONE);
-            inputContent.setVisibility(View.VISIBLE);
-
-            // Set data to TextViews
-            tvSeason.setText(input.Season);
-            tvInputName.setText(input.InputName);
-            tvQuantity.setText(String.valueOf(input.Quantity));
-            tvUnit.setText(input.Unit);
-            tvAssignedBy.setText(input.AssignedBy);
-            tvDateAssigned.setText(input.DateAssigned);
-        } else {
-            // Show "No Data" section
-            inputNoData.setVisibility(View.VISIBLE);
-            inputContent.setVisibility(View.GONE);
-        }
-    }
-
     @Override
     public void onAttach(@NonNull Context context) {
         super.onAttach(context);
@@ -446,8 +494,66 @@ public class ViewGrowerFragment extends Fragment {
         if (context instanceof NavListener) {
             navListener = (NavListener) context;
         } else {
-            utility.generalDialog(context.toString()
+            utility.dialog(context.toString()
                     + " must implement OnFragmentInteractionListener");
         }
+    }
+
+    private OnMapReadyCallback callback = new OnMapReadyCallback() {
+        @SuppressLint("PotentialBehaviorOverride")
+        @Override
+        public void onMapReady(@NonNull GoogleMap googleMap) {
+            mMap = googleMap;
+//            enableMyLocation();
+            mMap.setMapType(3);  // 0 TO 4
+            mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(-15.414039823302584, 28.278973953534365), 5)); // lusaka
+            addMarkers();
+        }
+    };
+
+    private void addMarkers() {
+        try {
+            String loc = user.getLocation();  // -15.414039823302584,28.278973953534365
+            double lat = -15.414039823302584; // Default latitude if parsing fails or loc is null
+            double lng = 28.278973953534365;  // Default longitude if parsing fails or loc is null
+
+            // split location into lat and lng
+            if (loc != null && !loc.isEmpty()) {
+                String[] parts = loc.split(",");
+                if (parts.length == 2) {
+                    try {
+                        if (Double.parseDouble(parts[0].trim()) > 0) {
+                            lat = Double.parseDouble(parts[1].trim());
+                            lng = Double.parseDouble(parts[0].trim());
+                        }else {
+                            lat = Double.parseDouble(parts[0].trim());
+                            lng = Double.parseDouble(parts[1].trim());
+                        }
+                        Log.w("ViewGrowerFragment", "parsing location string: " + loc);
+                    } catch (NumberFormatException e) {
+                        Log.e("ViewGrowerFragment", "Error parsing location string: " + loc, e);
+                        // Keep default lat/lng values or handle error as appropriate
+                    }
+                }
+                mMap.addMarker(new MarkerOptions().position(new LatLng(lat, lng)).title(user.getName()));
+                mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(lat, lng), 11));
+            }
+
+
+        }catch (Exception e){
+            utility.dialog(e.getLocalizedMessage());
+        }
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        user = Utility.selectedGrower;
+        setViews(user);
+    }
+
+    public static boolean validateLatLng(double latitude, double longitude) {
+        return (latitude >= -90.0 && latitude <= 90.0) &&
+                (longitude >= -180.0 && longitude <= 180.0);
     }
 }
