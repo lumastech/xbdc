@@ -242,15 +242,15 @@ public class ArbitrationFragment extends Fragment {
                             popBack(R.id.nav_arbitration,true);
                         }else{
                             if (response.body().getMessage() != null){
-                                utility.generalDialog(response.body().getMessage());
+                                utility.dialog(response.body().getMessage());
                             } else {
-                                utility.generalDialog("We received Unexpected response! Please try again");
+                                utility.dialog("We received Unexpected response! Please try again");
                             }
                         }
                         dialog.dismiss();
                     }else {
                         dialog.dismiss();
-                        utility.generalDialog("We received Unexpected response! Please try again");
+                        utility.dialog("We received Unexpected response! Please try again");
                     }
                 }
 
@@ -260,7 +260,7 @@ public class ArbitrationFragment extends Fragment {
                     if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")){
                         message = "We are having trouble connecting to the internet! Please make sure you have a working Internet connection.";
                     }
-                    utility.generalDialog(message);
+                    utility.dialog(message);
                     dialog.dismiss();
                     builder.setMessage(message);
                     alertDialog.show();
@@ -268,7 +268,7 @@ public class ArbitrationFragment extends Fragment {
             });
         }else{
             dialog.dismiss();
-            utility.generalDialog("There is no Internet connection!");
+            utility.dialog("There is no Internet connection!");
         }
     }
 
@@ -400,15 +400,15 @@ public class ArbitrationFragment extends Fragment {
                             }
                         }else{
                             if (response.body().getMessage() != null){
-                                utility.generalDialog(response.body().getMessage());
+                                utility.dialog(response.body().getMessage());
                             } else {
-                                utility.generalDialog("We received Unexpected response! Please try again");
+                                utility.dialog("We received Unexpected response! Please try again");
                             }
                         }
                         dialog.dismiss();
                     }else {
                         dialog.dismiss();
-                        utility.generalDialog("We received Unexpected response! Please try again");
+                        utility.dialog("We received Unexpected response! Please try again");
                     }
                 }
 
@@ -419,7 +419,7 @@ public class ArbitrationFragment extends Fragment {
                     if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")){
                         message = "We are having trouble connecting to the internet! Please make sure you have a working Internet connection.";
                     }
-                    utility.generalDialog(message);
+                    utility.dialog(message);
                     dialog.dismiss();
                     builder.setMessage(message);
                     alertDialog.show();
@@ -427,7 +427,7 @@ public class ArbitrationFragment extends Fragment {
             });
         }else{
             dialog.dismiss();
-            utility.generalDialog("There is no Internet connection!");
+            utility.dialog("There is no Internet connection!");
         }
     }
 
