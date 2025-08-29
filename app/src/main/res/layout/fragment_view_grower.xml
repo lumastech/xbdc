@@ -1,638 +1,356 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Using CoordinatorLayout enables more advanced scrolling behaviors,
+     like a collapsing toolbar, which is great for profile screens. -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:fitsSystemWindows="true"
     tools:context=".Growers.ViewGrowerFragment">
 
-    <ScrollView
+    <!-- AppBarLayout acts as a container for the CollapsingToolbarLayout -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/app_bar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-        <LinearLayout
+        android:layout_height="wrap_content"
+        android:fitsSystemWindows="true"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
+
+        <!-- This layout provides the collapsing toolbar effect -->
+        <com.google.android.material.appbar.CollapsingToolbarLayout
+            android:id="@+id/toolbar_layout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:fitsSystemWindows="true"
+            app:contentScrim="@color/colorPrimary"
+            app:layout_scrollFlags="scroll|exitUntilCollapsed"
+            app:toolbarId="@+id/toolbar">
 
-            <!--    PROFILE        -->
-            <LinearLayout
+            <!-- Using ConstraintLayout for the header to create a flat and efficient view hierarchy -->
+            <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:paddingBottom="24dp"
+                app:layout_collapseMode="parallax">
 
-                <ImageView
+                <!-- Using ShapeableImageView for rounded corners on the profile image -->
+                <com.google.android.material.imageview.ShapeableImageView
                     android:id="@+id/pImage"
                     android:layout_width="100dp"
                     android:layout_height="100dp"
-                    android:layout_gravity="center"
-                    android:layout_marginVertical="16dp" />
+                    android:layout_marginTop="32dp"
+                    android:background="@color/material_dynamic_secondary90"
+                    android:scaleType="centerCrop"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full" />
 
                 <TextView
                     android:id="@+id/tvName"
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="16dp"
+                    android:layout_marginTop="16dp"
                     android:gravity="center"
-                    android:textStyle="bold"
-                    android:textSize="8pt"
-                    android:text="Name" />
+                    android:textColor="@color/colorPrimary"
+                    android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/pImage"
+                    tools:text="Grower Name" />
 
                 <TextView
                     android:id="@+id/tvUid"
-                    android:layout_width="match_parent"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="16dp"
-                    android:gravity="center"
-                    android:text="tvUid" />
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/colorPrimary"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvName"
+                    tools:text="UID: 123456789" />
 
-                <TextView
+                <!-- Using a Chip is a modern way to display status tags -->
+                <com.google.android.material.chip.Chip
                     android:id="@+id/tvStatus"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="16dp"
-                    android:layout_gravity="center"
-                    android:paddingHorizontal="16dp"
-                    android:paddingVertical="4dp"
-                    android:background="@drawable/bg_outline"
-                    android:gravity="center"
-                    android:text="Status" />
+                    android:layout_marginTop="8dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvUid"
+                    tools:text="Active" />
 
-                <androidx.cardview.widget.CardView
+
+
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_margin="16dp"
-                    app:cardCornerRadius="10dp">
+                    android:orientation="vertical"
+                    app:layout_constraintTop_toBottomOf="@id/tvStatus"
+                    android:paddingVertical="8dp">
 
+                    <!-- First Row of Buttons -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical">
+                        android:layout_marginVertical="8dp"
+                        android:orientation="horizontal"
+                        android:gravity="center"
+                        android:weightSum="3">
 
-                        <LinearLayout
-                            android:layout_width="match_parent"
+                        <!-- Crop Button -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/ucrop"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:paddingHorizontal="16dp"
-                            android:paddingVertical="24dp">
+                            android:layout_weight="1"
+                            android:layout_marginHorizontal="4dp"
+                            android:text="Crop"
+                            android:textAppearance="@style/TextAppearance.Material3.LabelSmall"
+                            app:icon="@drawable/outline_agriculture_24"
+                            app:iconTint="@color/green"
+                            app:strokeColor="@color/green"
+                            app:strokeWidth="1dp"
+                            android:paddingHorizontal="8dp"
+                            app:iconPadding="4dp"/>
 
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:orientation="horizontal">
-
-                                <ImageView
-                                    android:layout_width="30dp"
-                                    android:layout_height="30dp"
-                                    android:layout_gravity="center"
-                                    android:layout_marginRight="8dp"
-                                    android:src="@drawable/baseline_local_phone_24"
-                                    app:tint="@color/gold" />
-
-                                <LinearLayout
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_gravity="center"
-                                    android:layout_weight="1"
-                                    android:orientation="vertical">
-
-                                    <TextView
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:text="Phone" />
-
-                                    <TextView
-                                        android:id="@+id/tvPhones"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:text="No contact" />
-                                </LinearLayout>
-
-                                <ImageView
-                                    android:layout_width="30dp"
-                                    android:layout_height="30dp"
-                                    android:layout_gravity="center"
-                                    android:layout_marginHorizontal="8dp"
-                                    android:src="@drawable/baseline_email_24"
-                                    app:tint="@color/gold" />
-
-                                <LinearLayout
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_gravity="center"
-                                    android:layout_weight="1"
-                                    android:orientation="vertical">
-
-                                    <TextView
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:text="Email" />
-
-                                    <TextView
-                                        android:id="@+id/tvEmails"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:text="No email" />
-                                </LinearLayout>
-                            </LinearLayout>
-                        </LinearLayout>
-
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="1dp"
-                            android:background="@color/colorPrimary" />
-
-                        <TextView
-                            android:id="@+id/ugrower"
-                            android:layout_width="match_parent"
+                        <!-- Contract Button -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/ucontract"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:text="UPDATE GROWER INFO"
-                            android:textColor="@color/gold"
-                            android:gravity="center"
-                            android:padding="16dp"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:foreground="?android:attr/selectableItemBackground"/>
+                            android:layout_weight="1"
+                            android:layout_marginHorizontal="4dp"
+                            android:text="Contract"
+                            android:textAppearance="@style/TextAppearance.Material3.LabelSmall"
+                            app:icon="@drawable/outline_approval_delegation_24"
+                            app:iconTint="@color/green"
+                            app:strokeColor="@color/green"
+                            android:paddingHorizontal="6dp"
+                            app:strokeWidth="1dp"
+                            app:iconPadding="1dp"/>
+
+                        <!-- Bank Button -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/ubank"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginHorizontal="4dp"
+                            android:text="Bank"
+                            android:textAppearance="@style/TextAppearance.Material3.LabelSmall"
+                            app:icon="@drawable/outline_account_balance_24"
+                            app:iconTint="@color/green"
+                            app:strokeColor="@color/green"
+                            app:strokeWidth="1dp"
+                            android:paddingHorizontal="8dp"
+                            app:iconPadding="4dp"/>
                     </LinearLayout>
 
-                </androidx.cardview.widget.CardView>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_margin="16dp"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:id="@+id/ucrop"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/bg_outline"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:foreground="?android:attr/selectableItemBackground"
-                        android:drawableLeft="@drawable/baseline_edit_note_24"
-                        android:drawableTint="@color/green"
-                        android:paddingHorizontal="8dp"
-                        android:paddingVertical="4dp"
-                        android:gravity="center"
-                        android:layout_weight="1"
-                        android:text="Crop"
-                        android:textSize="4pt" />
+                    <!-- Second Row of Buttons -->
                     <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="match_parent"
-                        android:orientation="vertical"
-                        android:layout_weight="1"/>
-
-                    <TextView
-                        android:id="@+id/ucontract"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="8dp"
-                        android:background="@drawable/bg_outline"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:foreground="?android:attr/selectableItemBackground"
-                        android:drawableLeft="@drawable/baseline_edit_note_24"
-                        android:drawableTint="@color/green"
-                        android:paddingHorizontal="8dp"
-                        android:paddingVertical="4dp"
-                        android:layout_weight="1"
-                        android:gravity="center"
-                        android:text="Contract"
-                        android:textSize="4pt" />
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="match_parent"
-                        android:orientation="vertical"
-                        android:layout_weight="1"/>
+                        android:layout_marginVertical="8dp"
+                        android:orientation="horizontal"
+                        android:gravity="center">
 
-                    <TextView
-                        android:id="@+id/ubank"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/bg_outline"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:foreground="?android:attr/selectableItemBackground"
-                        android:drawableLeft="@drawable/baseline_edit_note_24"
-                        android:drawableTint="@color/green"
-                        android:gravity="center"
-                        android:layout_weight="1"
-                        android:paddingHorizontal="8dp"
-                        android:paddingVertical="4dp"
-                        android:text="Bank"
-                        android:textSize="4pt" />
+                        <!-- Input Button -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/vinput"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="4dp"
+                            android:text="Input"
+                            android:textAppearance="@style/TextAppearance.Material3.LabelSmall"
+                            app:icon="@drawable/outline_category_24"
+                            app:iconTint="@color/green"
+                            app:strokeColor="@color/green"
+                            android:paddingHorizontal="8dp"
+                            app:strokeWidth="1dp"
+                            app:iconPadding="4dp"/>
 
+                        <!-- Input Button -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/vbooking"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="4dp"
+                            android:text="Booking"
+                            android:textAppearance="@style/TextAppearance.Material3.LabelSmall"
+                            app:icon="@drawable/calendar_check"
+                            app:iconTint="@color/green"
+                            app:strokeColor="@color/green"
+                            android:paddingHorizontal="8dp"
+                            app:strokeWidth="1dp"
+                            app:iconPadding="4dp"/>
 
-
+                        <!-- Input Button -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/uInspection"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="4dp"
+                            android:text="Visitation"
+                            android:textAppearance="@style/TextAppearance.Material3.LabelSmall"
+                            app:icon="@drawable/outline_category_24"
+                            app:iconTint="@color/green"
+                            app:strokeColor="@color/green"
+                            android:paddingHorizontal="8dp"
+                            app:strokeWidth="1dp"
+                            app:iconPadding="4dp"/>
+                    </LinearLayout>
                 </LinearLayout>
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_margin="16dp"
-                    android:orientation="horizontal">
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
-                    <TextView
-                        android:id="@+id/vinput"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/bg_outline"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:foreground="?android:attr/selectableItemBackground"
-                        android:drawableLeft="@drawable/baseline_edit_note_24"
-                        android:drawableTint="@color/green"
-                        android:paddingHorizontal="8dp"
-                        android:paddingVertical="4dp"
-                        android:gravity="center"
-                        android:layout_weight="1"
-                        android:text="Input"
-                        android:textSize="4pt" />
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="match_parent"
-                        android:orientation="vertical"
-                        android:layout_weight="0"/>
+        </com.google.android.material.appbar.CollapsingToolbarLayout>
+    </com.google.android.material.appbar.AppBarLayout>
 
+    <!-- NestedScrollView is required when scrolling content within a CoordinatorLayout -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
 
-                </LinearLayout>
-            </LinearLayout>
-
-            <!--    USER DETAILS        -->
-            <androidx.cardview.widget.CardView
+            <!-- Contact & Actions Card -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="16dp">
+                app:cardCornerRadius="12dp">
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="GOWER INFORMATION"
-                        android:background="@color/colorPrimary"
-                        android:textColor="@color/white"
-                        android:padding="16dp"
-                        android:textSize="8pt"
-                        android:textStyle="bold"/>
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:padding="16dp"
-                        android:orientation="vertical">
+                        android:orientation="vertical"
+                        android:padding="16dp">
 
-                        <!-- NRC Label -->
+                        <!-- Phone Section -->
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:padding="8dp">
+                            android:layout_weight="1"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
 
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="NRC: "
-                                android:textSize="16sp"
-                                android:textStyle="bold" />
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_marginEnd="12dp"
+                                android:src="@drawable/baseline_local_phone_24"
+                                app:tint="@color/colorPrimary"
+                                android:contentDescription="Phone Icon" />
 
                             <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:orientation="vertical"
-                                android:layout_weight="1" />
-
-
-                            <TextView
-                                android:id="@+id/tvNrc"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textSize="16sp" />
+                                android:orientation="vertical">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:textColor="@color/colorPrimary"
+                                    android:text="Phone"
+                                    android:textAppearance="@style/TextAppearance.Material3.LabelMedium" />
+                                <TextView
+                                    android:id="@+id/tvPhones"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                                    tools:text="+1 234 567 890" />
+                            </LinearLayout>
                         </LinearLayout>
 
-                        <!-- Gender -->
+                        <!-- Email Section -->
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:padding="8dp">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Gender: "
-                                android:textSize="16sp" />
-
+                            android:layout_weight="1"
+                            android:layout_marginTop="16dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_marginEnd="12dp"
+                                android:src="@drawable/baseline_email_24"
+                                app:tint="@color/colorPrimary"
+                                android:contentDescription="Email Icon" />
                             <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:orientation="vertical"
-                                android:layout_weight="1" />
-
-                            <TextView
-                                android:id="@+id/tvGender"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textSize="16sp" />
-                        </LinearLayout>
-
-                        <!-- Date of Birth Label -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:padding="8dp">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Date of Birth: "
-                                android:textSize="16sp"
-                                android:textStyle="bold" />
-
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:orientation="vertical"
-                                android:layout_weight="1" />
-
-
-                            <TextView
-                                android:id="@+id/tvDob"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textSize="16sp" />
-                        </LinearLayout>
-
-                        <!--         Grower Type:        -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:padding="8dp">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Grower Type: "
-                                android:textSize="16sp" />
-
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:orientation="vertical"
-                                android:layout_weight="1" />
-
-                            <TextView
-                                android:id="@+id/tvType"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textSize="16sp" />
+                                android:orientation="vertical">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:textColor="@color/colorPrimary"
+                                    android:text="Email"
+                                    android:textAppearance="@style/TextAppearance.Material3.LabelMedium" />
+                                <TextView
+                                    android:id="@+id/tvEmails"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                                    tools:text="grower@email.com" />
+                            </LinearLayout>
                         </LinearLayout>
                     </LinearLayout>
 
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="@color/colorPrimary"
-                        android:layout_marginVertical="8dp" />
+                        android:background="?android:attr/listDivider" />
 
-                    <LinearLayout
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/ugrower"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:textColor="@color/colorPrimary"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:padding="16dp"
-                        android:orientation="vertical">
-
-                        <!-- Country -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:padding="8dp">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Country: "
-                                android:textSize="16sp" />
-
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:orientation="vertical"
-                                android:layout_weight="1" />
-
-                            <TextView
-                                android:id="@+id/tvCountry"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textSize="16sp" />
-                        </LinearLayout>
-
-                        <!-- Province -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:padding="8dp">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Province: "
-                                android:textSize="16sp" />
-
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:orientation="vertical"
-                                android:layout_weight="1" />
-
-                            <TextView
-                                android:id="@+id/tvProvince"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textSize="16sp" />
-                        </LinearLayout>
-
-                        <!-- District -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:padding="8dp">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="District: "
-                                android:textSize="16sp" />
-
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:orientation="vertical"
-                                android:layout_weight="1" />
-
-                            <TextView
-                                android:id="@+id/tvDistrict"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textSize="16sp" />
-                        </LinearLayout>
-
-                        <!--         town        -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:padding="8dp">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Town: "
-                                android:textSize="16sp" />
-
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:orientation="vertical"
-                                android:layout_weight="1" />
-
-                            <TextView
-                                android:id="@+id/tvTown"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textSize="16sp" />
-                        </LinearLayout>
-
-                        <!-- Address -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:padding="8dp">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Address: "
-                                android:textSize="16sp" />
-
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:orientation="vertical"
-                                android:layout_weight="1" />
-
-                            <TextView
-                                android:id="@+id/tvAddress"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textSize="16sp" />
-                        </LinearLayout>
-
-                        <!-- Coordinates -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:padding="8dp">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="COORDNATES: "
-                                android:textSize="16sp" />
-
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:orientation="vertical"
-                                android:layout_weight="1" />
-
-                            <TextView
-                                android:id="@+id/tvLocation"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textSize="16sp" />
-                        </LinearLayout>
-                    </LinearLayout>
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/colorPrimary"
-                        android:layout_marginVertical="8dp" />
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:padding="16dp"
-                        android:orientation="vertical">
-
-                        <!-- Club Label -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:padding="8dp">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Club: "
-                                android:textSize="16sp"
-                                android:textStyle="bold" />
-
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:orientation="vertical"
-                                android:layout_weight="1" />
-
-
-                            <TextView
-                                android:id="@+id/tvClub"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textSize="16sp" />
-                        </LinearLayout>
-
-                        <!-- Sync Status Label -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:padding="8dp">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Sync Status: "
-                                android:textSize="16sp"
-                                android:textStyle="bold" />
-
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:orientation="vertical"
-                                android:layout_weight="1" />
-
-
-                            <TextView
-                                android:id="@+id/tvSyncStatus"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textSize="16sp" />
-                        </LinearLayout>
-                    </LinearLayout>
+                        android:paddingVertical="12dp"
+                        android:text="UPDATE GROWER INFO" />
 
                 </LinearLayout>
-            </androidx.cardview.widget.CardView>
+            </com.google.android.material.card.MaterialCardView>
 
-            <!--    INPUT SECTION        -->
-            <androidx.cardview.widget.CardView
+            <!-- Map Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="12dp">
+
+                <androidx.fragment.app.FragmentContainerView
+                    android:id="@+id/map"
+                    android:name="com.google.android.gms.maps.SupportMapFragment"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/info_container"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="16dp">
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="12dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -643,641 +361,1331 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="INPUT INFORMATION"
                         android:background="@color/colorPrimary"
-                        android:textColor="@color/white"
                         android:padding="16dp"
-                        android:textSize="8pt"
-                        android:textStyle="bold"/>
+                        android:text="GROWER INFORMATION"
+                        android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                        android:textColor="?attr/colorOnPrimary" />
 
-                    <!-- No Data Section -->
+                    <!-- Personal Information Section -->
                     <LinearLayout
-                        android:id="@+id/input_no_data"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical">
+                        android:orientation="horizontal"
+                        android:padding="16dp">
 
-                        <TextView
-                            android:layout_width="wrap_content"
+                        <LinearLayout
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:text="No Information"
-                            android:layout_gravity="center"
-                            android:padding="16dp"/>
+                            android:orientation="vertical"
+                            android:layout_weight="1"
+                            android:paddingVertical="8dp" >
+                            <!-- NRC -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:paddingVertical="8dp">
 
-                        <TextView
-                            android:id="@+id/add_input"
-                            android:layout_width="wrap_content"
+                                <ImageView
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:layout_marginEnd="12dp"
+                                    android:src="@drawable/outline_badge_24"
+                                    app:tint="@color/colorPrimary"
+                                    android:contentDescription="NRC Icon" />
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="NRC"
+                                        android:textColor="@color/colorPrimary"
+                                        android:textAppearance="@style/TextAppearance.Material3.LabelMedium" />
+
+                                    <TextView
+                                        android:id="@+id/tvNrc"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <!-- Gender -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:paddingVertical="8dp">
+
+                                <ImageView
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:layout_marginEnd="12dp"
+                                    android:src="@drawable/outline_article_person_24"
+                                    app:tint="@color/colorPrimary"
+                                    android:contentDescription="Gender Icon" />
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="Gender"
+                                        android:textColor="@color/colorPrimary"
+                                        android:textAppearance="@style/TextAppearance.Material3.LabelMedium" />
+
+                                    <TextView
+                                        android:id="@+id/tvGender"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
+                                </LinearLayout>
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:drawableLeft="@drawable/baseline_add_24"
-                            android:text="Add New"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:foreground="?android:attr/selectableItemBackground"
-                            android:padding="16dp"/>
+                            android:orientation="vertical"
+                            android:layout_weight="1"
+                            android:paddingVertical="8dp" >
+                            <!-- Date of Birth -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:paddingVertical="8dp">
+
+                                <ImageView
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:layout_marginEnd="12dp"
+                                    android:src="@drawable/outline_cake_24"
+                                    app:tint="@color/colorPrimary"
+                                    android:contentDescription="DOB Icon" />
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="Date of Birth"
+                                        android:textColor="@color/colorPrimary"
+                                        android:textAppearance="@style/TextAppearance.Material3.LabelMedium" />
+
+                                    <TextView
+                                        android:id="@+id/tvDob"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <!-- Grower Type -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:paddingVertical="8dp">
+
+                                <ImageView
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:layout_marginEnd="12dp"
+                                    android:src="@drawable/outline_category_24"
+                                    app:tint="@color/colorPrimary"
+                                    android:contentDescription="Type Icon" />
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="Grower Type"
+                                        android:textColor="@color/colorPrimary"
+                                        android:textAppearance="@style/TextAppearance.Material3.LabelMedium" />
+
+                                    <TextView
+                                        android:id="@+id/tvType"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
+                                </LinearLayout>
+                            </LinearLayout>
+                        </LinearLayout>
+
+
                     </LinearLayout>
 
-                    <!-- Content Section -->
+                    <com.google.android.material.divider.MaterialDivider
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginHorizontal="16dp"/>
+
+                    <!-- Address Section -->
                     <LinearLayout
-                        android:id="@+id/input_content"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:padding="16dp"
-                        android:orientation="vertical">
+                        android:orientation="vertical"
+                        android:padding="16dp">
 
-                        <!-- Season -->
+                        <!-- Country -->
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="horizontal"
-                            android:padding="8dp">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Season: "
-                                android:layout_weight="1"
-                                android:textSize="16sp" />
+                            android:paddingVertical="8dp">
 
-                            <TextView
-                                android:id="@+id/tvSeason"
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_marginEnd="12dp"
+                                android:src="@drawable/outline_card_membership_24"
+                                app:tint="@color/colorPrimary"
+                                android:contentDescription="Country Icon" />
+
+                            <LinearLayout
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textSize="16sp" />
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Country"
+                                    android:textColor="@color/colorPrimary"
+                                    android:textAppearance="@style/TextAppearance.Material3.LabelMedium" />
+
+                                <TextView
+                                    android:id="@+id/tvCountry"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
+                            </LinearLayout>
                         </LinearLayout>
 
-                        <!-- Input Name -->
+                        <!-- Province -->
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="horizontal"
-                            android:padding="8dp">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Input Name: "
-                                android:layout_weight="1"
-                                android:textSize="16sp" />
+                            android:paddingVertical="8dp">
 
-                            <TextView
-                                android:id="@+id/tvInputName"
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_marginEnd="12dp"
+                                android:src="@drawable/baseline_map_24"
+                                app:tint="@color/colorPrimary"
+                                android:contentDescription="Province Icon" />
+
+                            <LinearLayout
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textSize="16sp" />
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Province"
+                                    android:textColor="@color/colorPrimary"
+                                    android:textAppearance="@style/TextAppearance.Material3.LabelMedium" />
+
+                                <TextView
+                                    android:id="@+id/tvProvince"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
+                            </LinearLayout>
                         </LinearLayout>
 
-                        <!-- Quantity -->
+                        <!-- District -->
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="horizontal"
-                            android:padding="8dp">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Quantity: "
-                                android:layout_weight="1"
-                                android:textSize="16sp" />
+                            android:paddingVertical="8dp">
 
-                            <TextView
-                                android:id="@+id/tvQuantity"
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_marginEnd="12dp"
+                                android:src="@drawable/outline_card_membership_24"
+                                app:tint="@color/colorPrimary"
+                                android:contentDescription="District Icon" />
+
+                            <LinearLayout
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textSize="16sp" />
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="District"
+                                    android:textColor="@color/colorPrimary"
+                                    android:textAppearance="@style/TextAppearance.Material3.LabelMedium" />
+
+                                <TextView
+                                    android:id="@+id/tvDistrict"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
+                            </LinearLayout>
                         </LinearLayout>
 
-                        <!-- Unit -->
+                        <!-- Town -->
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="horizontal"
-                            android:padding="8dp">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Unit: "
-                                android:layout_weight="1"
-                                android:textSize="16sp" />
+                            android:paddingVertical="8dp">
 
-                            <TextView
-                                android:id="@+id/tvUnit"
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_marginEnd="12dp"
+                                android:src="@drawable/baseline_location_city_24"
+                                app:tint="@color/colorPrimary"
+                                android:contentDescription="Town Icon" />
+
+                            <LinearLayout
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textSize="16sp" />
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Town"
+                                    android:textColor="@color/colorPrimary"
+                                    android:textAppearance="@style/TextAppearance.Material3.LabelMedium" />
+
+                                <TextView
+                                    android:id="@+id/tvTown"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
+                            </LinearLayout>
                         </LinearLayout>
 
-                        <!-- Assigned By -->
+                        <!-- Address -->
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="horizontal"
-                            android:padding="8dp">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Assigned By: "
-                                android:layout_weight="1"
-                                android:textSize="16sp" />
+                            android:paddingVertical="8dp">
 
-                            <TextView
-                                android:id="@+id/tvAssignedBy"
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_marginEnd="12dp"
+                                android:src="@drawable/baseline_home_24"
+                                app:tint="@color/colorPrimary"
+                                android:contentDescription="Address Icon" />
+
+                            <LinearLayout
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textSize="16sp" />
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Address"
+                                    android:textColor="@color/colorPrimary"
+                                    android:textAppearance="@style/TextAppearance.Material3.LabelMedium" />
+
+                                <TextView
+                                    android:id="@+id/tvAddress"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
+                            </LinearLayout>
                         </LinearLayout>
 
-                        <!-- Date Assigned -->
+                        <!-- Coordinates -->
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="horizontal"
-                            android:padding="8dp">
-                            <TextView
+                            android:paddingVertical="8dp">
+
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_marginEnd="12dp"
+                                android:src="@drawable/baseline_gps_fixed_24"
+                                app:tint="@color/colorPrimary"
+                                android:contentDescription="Coordinates Icon" />
+
+                            <LinearLayout
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Date Assigned: "
-                                android:layout_weight="1"
-                                android:textSize="16sp" />
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Coordinates"
+                                    android:textColor="@color/colorPrimary"
+                                    android:textAppearance="@style/TextAppearance.Material3.LabelMedium" />
+
+                                <TextView
+                                    android:id="@+id/tvLocation"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <com.google.android.material.divider.MaterialDivider
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginHorizontal="16dp"/>
+
+                    <!-- Group / Club -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:padding="16dp">
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_marginEnd="12dp"
+                            android:src="@drawable/baseline_sync_24"
+                            app:tint="@color/colorPrimary"
+                            android:contentDescription="Sync Icon" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
 
                             <TextView
-                                android:id="@+id/tvDateAssigned"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textSize="16sp" />
+                                android:text="Group"
+                                android:textColor="@color/colorPrimary"
+                                android:textAppearance="@style/TextAppearance.Material3.LabelMedium" />
+
+                            <TextView
+                                android:id="@+id/tvClub"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Sync Status -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:padding="16dp">
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_marginEnd="12dp"
+                            android:src="@drawable/baseline_sync_24"
+                            app:tint="@color/colorPrimary"
+                            android:contentDescription="Sync Icon" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Sync Status"
+                                android:textColor="@color/colorPrimary"
+                                android:textAppearance="@style/TextAppearance.Material3.LabelMedium" />
+
+                            <TextView
+                                android:id="@+id/tvSyncStatus"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
                         </LinearLayout>
                     </LinearLayout>
                 </LinearLayout>
-            </androidx.cardview.widget.CardView>
+            </com.google.android.material.card.MaterialCardView>
 
-            <!--    CROPS        -->
-            <androidx.cardview.widget.CardView
+            <!-- Crop Information Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/crop_container"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="16dp">
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="12dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
-                    <TextView
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="CROP INFORMATION"
-                        android:background="@color/colorPrimary"
-                        android:textColor="@color/white"
-                        android:padding="16dp"
-                        android:textSize="8pt"
-                        android:textStyle="bold"/>
+                        android:background="@color/colorPrimary">
 
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:padding="16dp"
+                            android:text="CROP INFORMATION"
+                            android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                            android:textColor="?attr/colorOnPrimary"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <!-- Layout to show when there is no crop data -->
                     <LinearLayout
                         android:id="@+id/crop_no_data"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical">
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="16dp"
+                        android:visibility="visible"
+                        tools:visibility="visible">
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="No Information"
-                            android:layout_gravity="center"
-                            android:padding="16dp"/>
+                            android:text="No Crop Information Available"
+                            android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
 
-                        <TextView
+                        <com.google.android.material.button.MaterialButton
                             android:id="@+id/acrop"
+                            style="@style/Widget.Material3.Button.TextButton"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:drawableLeft="@drawable/baseline_add_24"
+                            android:layout_marginTop="8dp"
                             android:text="Add New"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:foreground="?android:attr/selectableItemBackground"
-                            android:padding="16dp"/>
+                            app:icon="@drawable/baseline_add_24" />
                     </LinearLayout>
 
+                    <!-- Layout to show when crop data exists -->
                     <LinearLayout
                         android:id="@+id/crop_content"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:padding="16dp"
-                        android:orientation="vertical">
+                        android:orientation="vertical"
+                        android:background="?attr/selectableItemBackgroundBorderless">
 
+                        <!-- Year indicator -->
                         <TextView
                             android:id="@+id/cropyear"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text=""
-                            android:gravity="end"/>
+                            android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
+                            android:gravity="end"
+                            android:drawableEnd="@drawable/outline_calendar_month_24"
+                            android:drawablePadding="8dp"
+                            android:paddingBottom="8dp"/>
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:padding="8dp">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Hectarage: "
-                                android:layout_weight="1"
-                                android:textSize="16sp" />
-
-                            <TextView
-                                android:id="@+id/tvHectarage"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textSize="16sp" />
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:padding="8dp">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Yield: "
-                                android:layout_weight="1"
-                                android:textSize="16sp" />
-
-                            <TextView
-                                android:id="@+id/tvYield"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textSize="16sp" />
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:padding="8dp">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Crop: "
-                                android:layout_weight="1"
-                                android:textSize="16sp" />
-
-                            <TextView
-                                android:id="@+id/tvCrop"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textSize="16sp" />
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:padding="8dp">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Variety: "
-                                android:layout_weight="1"
-                                android:textSize="16sp" />
-
-                            <TextView
-                                android:id="@+id/tvVariety"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textSize="16sp" />
-                        </LinearLayout>
-                    </LinearLayout>
-
-
-
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
-
-            <!--    CONTRACTS        -->
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="16dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="CONTRACT INFORMATION"
-                        android:background="@color/colorPrimary"
-                        android:textColor="@color/white"
-                        android:padding="16dp"
-                        android:textSize="8pt"
-                        android:textStyle="bold"/>
-
-                    <LinearLayout
-                        android:id="@+id/contact_no_data"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="No Information"
-                            android:layout_gravity="center"
-                            android:padding="16dp"/>
-
-                        <TextView
-                            android:id="@+id/acontract"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:drawableLeft="@drawable/baseline_add_24"
-                            android:text="Add New"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:foreground="?android:attr/selectableItemBackground"
-                            android:padding="16dp"/>
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/contract_content"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:padding="16dp"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/contract_year"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text=""
-                            android:gravity="end"/>
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:padding="8dp">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Hectarage: "
-                                android:layout_weight="1"
-                                android:textSize="16sp" />
+                            android:orientation="horizontal">
 
                             <LinearLayout
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:orientation="vertical"
-                                android:layout_weight="1" />
-
-                            <TextView
-                                android:id="@+id/tvContHectarage"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textSize="16sp" />
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:padding="8dp">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Crop: "
                                 android:layout_weight="1"
-                                android:textSize="16sp" />
+                                android:paddingVertical="8dp" >
+                                <!-- Hectarage -->
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal"
+                                    android:gravity="center_vertical">
 
-                            <TextView
-                                android:id="@+id/tvContCrop"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textSize="16sp" />
-                        </LinearLayout>
+                                    <ImageView
+                                        android:layout_width="24dp"
+                                        android:layout_height="24dp"
+                                        android:src="@drawable/outline_bid_landscape_24"
+                                        app:tint="@color/colorPrimary"
+                                        android:contentDescription="Hectarage icon"
+                                        android:layout_marginEnd="12dp"/>
 
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:padding="8dp">
-                            <TextView
-                                android:layout_width="wrap_content"
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:orientation="vertical">
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:text="Hectarage"
+                                            android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
+                                            android:textColor="@color/colorPrimary"/>
+
+                                        <TextView
+                                            android:id="@+id/tvHectarage"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:textAppearance="@style/TextAppearance.Material3.BodyMedium"/>
+                                    </LinearLayout>
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:text="TBZ NUMBER: "
+                                android:orientation="vertical"
                                 android:layout_weight="1"
-                                android:textSize="16sp" />
+                                android:paddingVertical="8dp" >
+                                <!-- Yield -->
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal"
+                                    android:gravity="center_vertical">
 
-                            <TextView
-                                android:id="@+id/tvContTbznumber"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textSize="16sp" />
+                                    <ImageView
+                                        android:layout_width="24dp"
+                                        android:layout_height="24dp"
+                                        android:src="@drawable/outline_agriculture_24"
+                                        app:tint="@color/colorPrimary"
+                                        android:contentDescription="Yield icon"
+                                        android:layout_marginEnd="12dp"/>
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:orientation="vertical">
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:text="Yield"
+                                            android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
+                                            android:textColor="@color/colorPrimary"/>
+
+                                        <TextView
+                                            android:id="@+id/tvYield"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:textAppearance="@style/TextAppearance.Material3.BodyMedium"/>
+                                    </LinearLayout>
+                                </LinearLayout>
+                            </LinearLayout>
+
                         </LinearLayout>
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:padding="8dp">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="T-PIN: "
-                                android:layout_weight="1"
-                                android:textSize="16sp" />
+                            android:orientation="horizontal" >
 
-                            <TextView
-                                android:id="@+id/tvContTpin"
-                                android:layout_width="wrap_content"
+                            <LinearLayout
+                                android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:textSize="16sp" />
+                                android:orientation="vertical"
+                                android:layout_weight="1" >
+                                <!-- Crop -->
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal"
+                                    android:paddingVertical="8dp"
+                                    android:gravity="center_vertical">
+
+                                    <ImageView
+                                        android:layout_width="24dp"
+                                        android:layout_height="24dp"
+                                        android:src="@drawable/outline_category_24"
+                                        app:tint="@color/colorPrimary"
+                                        android:contentDescription="Crop icon"
+                                        android:layout_marginEnd="12dp"/>
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:orientation="vertical">
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:text="Crop"
+                                            android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
+                                            android:textColor="@color/colorPrimary"/>
+
+                                        <TextView
+                                            android:id="@+id/tvCrop"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:textAppearance="@style/TextAppearance.Material3.BodyMedium"/>
+                                    </LinearLayout>
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:layout_weight="1" >
+                                <!-- Variety -->
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal"
+                                    android:paddingVertical="8dp"
+                                    android:gravity="center_vertical">
+
+                                    <ImageView
+                                        android:layout_width="24dp"
+                                        android:layout_height="24dp"
+                                        android:src="@drawable/outline_category_24"
+                                        app:tint="@color/colorPrimary"
+                                        android:contentDescription="Variety icon"
+                                        android:layout_marginEnd="12dp"/>
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:orientation="vertical">
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:text="Variety"
+                                            android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
+                                            android:textColor="@color/colorPrimary"/>
+
+                                        <TextView
+                                            android:id="@+id/tvVariety"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:textAppearance="@style/TextAppearance.Material3.BodyMedium"/>
+                                    </LinearLayout>
+                                </LinearLayout>
+                            </LinearLayout>
                         </LinearLayout>
-
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:padding="8dp">
-                            <TextView
-                                android:id="@+id/tvContStatus"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_gravity="center"
-                                android:paddingHorizontal="16dp"
-                                android:paddingVertical="4dp"
-                                android:background="@drawable/bg_outline"
-                                android:gravity="center"
-                                android:textSize="16sp" />
+                            android:orientation="horizontal" >
 
-                            <TextView
-                                android:id="@+id/tvContSyncStatus"
-                                android:layout_width="wrap_content"
+                            <LinearLayout
+                                android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:layout_marginLeft="8dp"
-                                android:layout_gravity="center"
-                                android:paddingHorizontal="16dp"
-                                android:paddingVertical="4dp"
-                                android:background="@drawable/bg_outline"
-                                android:gravity="center"
-                                android:textSize="16sp" />
+                                android:orientation="vertical"
+                                android:layout_weight="1" >
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:layout_weight="1" >
+                            </LinearLayout>
                         </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="?android:attr/listDivider" />
+
+                        <!-- Update Button -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/updateCrop"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="16dp"
+                            android:text="Update Crop"
+                            app:icon="@drawable/baseline_edit_note_24"
+                            app:iconTint="@color/colorPrimary"
+                            app:strokeColor="@color/colorPrimary"
+                            app:strokeWidth="1dp"
+                            app:iconPadding="8dp"/>
                     </LinearLayout>
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
 
-            <!--    BANK DETAILS        -->
-            <androidx.cardview.widget.CardView
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- CONTRACTS SECTION -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/contract_container"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="16dp">
+                android:layout_marginVertical="8dp"
+                app:cardCornerRadius="12dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
-                    <TextView
+
+                    <!-- Header -->
+                    <androidx.constraintlayout.widget.ConstraintLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="BANK INFORMATION"
-                        android:background="@color/colorPrimary"
-                        android:textColor="@color/white"
+                        android:background="@color/colorPrimary">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:padding="16dp"
+                            android:text="CONTRACT INFORMATION"
+                            android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                            android:textColor="?attr/colorOnPrimary"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <!-- No Data Section -->
+                    <LinearLayout
+                        android:id="@+id/contact_no_data"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="32dp"
+                        android:visibility="visible">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="No Contract Information Available"
+                            android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                            android:textColor="?attr/colorOnSurfaceVariant" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/acontract"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:text="Add New Contract"
+                            app:icon="@drawable/baseline_add_24"
+                            app:iconTint="@color/colorPrimary" />
+                    </LinearLayout>
+
+                    <!-- Content Section -->
+                    <LinearLayout
+                        android:id="@+id/contract_content"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
                         android:padding="16dp"
-                        android:textSize="8pt"
-                        android:textStyle="bold"/>
+                        android:visibility="gone">
 
-                   <LinearLayout
-                       android:id="@+id/bank_no_data"
-                       android:layout_width="match_parent"
-                       android:layout_height="wrap_content"
-                       android:orientation="vertical">
+                        <!-- Year indicator -->
+                        <TextView
+                            android:id="@+id/contract_year"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
+                            android:gravity="end"
+                            android:drawableEnd="@drawable/outline_calendar_month_24"
+                            android:drawablePadding="8dp"
+                            android:paddingBottom="8dp"/>
 
-                       <TextView
-                           android:layout_width="wrap_content"
-                           android:layout_height="wrap_content"
-                           android:text="No Information"
-                           android:layout_gravity="center"
-                           android:padding="16dp"/>
+                        <!-- Hectarage -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:paddingVertical="8dp">
 
-                       <TextView
-                           android:id="@+id/abank"
-                           android:layout_width="wrap_content"
-                           android:layout_height="wrap_content"
-                           android:layout_gravity="center"
-                           android:drawableLeft="@drawable/baseline_add_24"
-                           android:text="Add New"
-                           android:clickable="true"
-                           android:focusable="true"
-                           android:foreground="?android:attr/selectableItemBackground"
-                           android:padding="16dp"/>
-                   </LinearLayout>
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:src="@drawable/outline_bid_landscape_24"
+                                app:tint="@color/colorPrimary"
+                                android:contentDescription="Hectarage icon"
+                                android:layout_marginEnd="12dp"/>
 
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Hectarage"
+                                    android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
+                                    android:textColor="@color/colorPrimary"/>
+
+                                <TextView
+                                    android:id="@+id/tvContHectarage"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium"/>
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- Crop -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:paddingVertical="8dp">
+
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:src="@drawable/outline_bid_landscape_24"
+                                app:tint="@color/colorPrimary"
+                                android:contentDescription="Crop icon"
+                                android:layout_marginEnd="12dp"/>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Crop"
+                                    android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
+                                    android:textColor="@color/colorPrimary"/>
+
+                                <TextView
+                                    android:id="@+id/tvContCrop"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium"/>
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- T-PIN -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:paddingVertical="8dp">
+
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:src="@drawable/outline_file_present_24"
+                                app:tint="@color/colorPrimary"
+                                android:contentDescription="T-PIN icon"
+                                android:layout_marginEnd="12dp"/>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="T-PIN"
+                                    android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
+                                    android:textColor="@color/colorPrimary"/>
+
+                                <TextView
+                                    android:id="@+id/tvContTpin"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium"/>
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- Divider -->
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginVertical="8dp"
+                            android:background="?android:attr/listDivider" />
+
+                        <!-- Status and Sync Status -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:paddingVertical="8dp">
+
+                            <!-- Contract Status -->
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="horizontal"
+                                android:gravity="center_vertical">
+
+                                <TextView
+                                    android:id="@+id/tvContStatus"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:paddingHorizontal="12dp"
+                                    android:paddingVertical="6dp"
+                                    android:background="@drawable/bg_status_chip"
+                                    android:textAppearance="@style/TextAppearance.Material3.LabelSmall"
+                                    android:textColor="@color/white"
+                                    android:gravity="center"/>
+                            </LinearLayout>
+
+                            <!-- Sync Status -->
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="horizontal"
+                                android:gravity="center_vertical"
+                                android:layout_marginStart="8dp">
+
+                                <TextView
+                                    android:id="@+id/tvContSyncStatus"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:paddingHorizontal="12dp"
+                                    android:paddingVertical="6dp"
+                                    android:background="@drawable/bg_sync_chip"
+                                    android:textAppearance="@style/TextAppearance.Material3.LabelSmall"
+                                    android:textColor="@color/white"
+                                    android:gravity="center"/>
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- Update Button -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/updateContract"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="16dp"
+                            android:text="Update Contract"
+                            app:icon="@drawable/baseline_edit_note_24"
+                            app:iconTint="@color/colorPrimary"
+                            app:strokeColor="@color/colorPrimary"
+                            app:strokeWidth="1dp"
+                            app:iconPadding="8dp"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- BANK DETAILS SECTION -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/bank_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="8dp"
+                app:cardCornerRadius="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- Header -->
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/colorPrimary">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:padding="16dp"
+                            android:text="BANK INFORMATION"
+                            android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                            android:textColor="?attr/colorOnPrimary"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <!-- No Data Section -->
+                    <LinearLayout
+                        android:id="@+id/bank_no_data"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="32dp"
+                        android:visibility="visible">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="No Bank Information Available"
+                            android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                            android:textColor="?attr/colorOnSurfaceVariant" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/abank"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:text="Add Bank Details"
+                            app:icon="@drawable/baseline_add_24"
+                            app:iconTint="@color/colorPrimary" />
+                    </LinearLayout>
+
+                    <!-- Content Section -->
                     <LinearLayout
                         android:id="@+id/bank_content"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:orientation="vertical"
                         android:padding="16dp"
-                        android:orientation="vertical">
+                        android:visibility="gone">
 
+                        <!-- Bank Name -->
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="horizontal"
-                            android:padding="8dp">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Bank Name: "
-                                android:layout_weight="1"
-                                android:textSize="16sp" />
+                            android:gravity="center_vertical"
+                            android:paddingVertical="8dp">
 
-                            <TextView
-                                android:id="@+id/tvBankName"
-                                android:layout_width="wrap_content"
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:src="@drawable/outline_account_balance_24"
+                                app:tint="@color/colorPrimary"
+                                android:contentDescription="Bank name icon"
+                                android:layout_marginEnd="12dp"/>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:textSize="16sp" />
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Bank Name"
+                                    android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
+                                    android:textColor="@color/colorPrimary"/>
+
+                                <TextView
+                                    android:id="@+id/tvBankName"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium"/>
+                            </LinearLayout>
                         </LinearLayout>
 
+                        <!-- Branch Code -->
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="horizontal"
-                            android:padding="8dp">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Branch Code: "
-                                android:layout_weight="1"
-                                android:textSize="16sp" />
+                            android:gravity="center_vertical"
+                            android:paddingVertical="8dp">
 
-                            <TextView
-                                android:id="@+id/tvBranchCode"
-                                android:layout_width="wrap_content"
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:src="@drawable/baseline_location_city_24"
+                                app:tint="@color/colorPrimary"
+                                android:contentDescription="Branch code icon"
+                                android:layout_marginEnd="12dp"/>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:textSize="16sp" />
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Branch Code"
+                                    android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
+                                    android:textColor="@color/colorPrimary"/>
+
+                                <TextView
+                                    android:id="@+id/tvBranchCode"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium"/>
+                            </LinearLayout>
                         </LinearLayout>
 
+                        <!-- Account Number -->
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="horizontal"
-                            android:padding="8dp">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="AccountNo: "
-                                android:layout_weight="1"
-                                android:textSize="16sp" />
+                            android:gravity="center_vertical"
+                            android:paddingVertical="8dp">
 
-                            <TextView
-                                android:id="@+id/tvAccountNo"
-                                android:layout_width="wrap_content"
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:src="@drawable/outline_card_membership_24"
+                                app:tint="@color/colorPrimary"
+                                android:contentDescription="Account number icon"
+                                android:layout_marginEnd="12dp"/>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:textSize="16sp" />
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Account Number"
+                                    android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
+                                    android:textColor="@color/colorPrimary"/>
+
+                                <TextView
+                                    android:id="@+id/tvAccountNo"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium"/>
+                            </LinearLayout>
                         </LinearLayout>
 
+                        <!-- Account Beneficiary -->
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="horizontal"
-                            android:padding="8dp">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Account Beneficiary: "
-                                android:layout_weight="1"
-                                android:textSize="16sp" />
+                            android:gravity="center_vertical"
+                            android:paddingVertical="8dp">
 
-                            <TextView
-                                android:id="@+id/tvAccountBeneficiary"
-                                android:layout_width="wrap_content"
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:src="@drawable/outline_article_person_24"
+                                app:tint="@color/colorPrimary"
+                                android:contentDescription="Beneficiary icon"
+                                android:layout_marginEnd="12dp"/>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:textSize="16sp" />
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Account Beneficiary"
+                                    android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
+                                    android:textColor="@color/colorPrimary"/>
+
+                                <TextView
+                                    android:id="@+id/tvAccountBeneficiary"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium"/>
+                            </LinearLayout>
                         </LinearLayout>
 
+                        <!-- Divider -->
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginVertical="8dp"
+                            android:background="?android:attr/listDivider" />
+
+                        <!-- Sync Status -->
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="horizontal"
-                            android:padding="8dp">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Sync Status: "
-                                android:layout_weight="1"
-                                android:textSize="16sp" />
+                            android:gravity="center_vertical"
+                            android:paddingVertical="8dp">
 
-                            <TextView
-                                android:id="@+id/tvBtvsync_status"
-                                android:layout_width="wrap_content"
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:src="@drawable/baseline_sync_24"
+                                app:tint="@color/colorPrimary"
+                                android:contentDescription="Sync status icon"
+                                android:layout_marginEnd="12dp"/>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:textSize="16sp" />
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Sync Status"
+                                    android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
+                                    android:textColor="@color/colorPrimary"/>
+
+                                <TextView
+                                    android:id="@+id/tvBtvsync_status"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:paddingHorizontal="12dp"
+                                    android:paddingVertical="6dp"
+                                    android:background="@drawable/bg_sync_chip"
+                                    android:textAppearance="@style/TextAppearance.Material3.LabelSmall"
+                                    android:textColor="@color/white"
+                                    android:gravity="center"/>
+                            </LinearLayout>
                         </LinearLayout>
 
+                        <!-- Update Button -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/updateBank"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="16dp"
+                            android:text="Update Bank Details"
+                            app:icon="@drawable/baseline_edit_note_24"
+                            app:iconTint="@color/colorPrimary"
+                            app:strokeColor="@color/colorPrimary"
+                            app:strokeWidth="1dp"
+                            app:iconPadding="8dp"/>
                     </LinearLayout>
                 </LinearLayout>
-            </androidx.cardview.widget.CardView>
-
-
+            </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
-    </ScrollView>
-
-</FrameLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
