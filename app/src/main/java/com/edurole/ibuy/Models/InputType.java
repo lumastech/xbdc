@@ -15,4 +15,5 @@ public class InputType {
     public String AdditionalInfo;
     public String ItemGroup;
     public String ItemCategory;
+    public int quantity = 0;
 }
