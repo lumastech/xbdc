@@ -41,6 +41,7 @@ public class GrowersFragment extends Fragment {
     Button addGrowertBtn;
     NavListener navListener;
     DataSync dataSync;
+    private Button newCaseBtn,  updatedCaseBtn, allCaseBtn;
 
     public GrowersFragment() {
         // Required empty public constructor
@@ -68,14 +69,23 @@ public class GrowersFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         context = getContext();
         utility = new Utility(context);
+        dataSync = new DataSync(context);
         ObjectBox.init(context);
         usersListView = view.findViewById(R.id.growers_recycler_view);
         searchEdit = view.findViewById(R.id.searchEdit);
         noData = view.findViewById(R.id.no_data);
         addGrowertBtn = view.findViewById(R.id.add_contract_btn);
 
-        dataSync = new DataSync(context);
-        updateGrowerList(dataSync.getGrowers(null));
+        newCaseBtn = view.findViewById(R.id.new_case_btn);
+        updatedCaseBtn = view.findViewById(R.id.updated_case_btn);
+        allCaseBtn = view.findViewById(R.id.all_case_btn);
+
+        newCaseBtn.setText("Local " + dataSync.countGrowers("Local"));
+        updatedCaseBtn.setText("Synced " + dataSync.countGrowers("Synced"));
+        allCaseBtn.setText("All " + dataSync.countGrowers(null));
+
+
+        updateGrowerList(dataSync.getGrowers("Local"));
         dataSync.syncGrowers();
 
         addGrowertBtn.setOnClickListener(new View.OnClickListener() {
@@ -103,12 +113,31 @@ public class GrowersFragment extends Fragment {
                 if (!filter.isEmpty()){
                     users = dataSync.getGrowers(filter);
                 }else {
-                    users = new ArrayList<>();
+                    users = dataSync.getGrowers(null);
                 }
                 noData.setText("No grower matches your search term!");
                 noData.setTextSize(16);
                 updateGrowerList(users);
             }
+        });
+
+        newCaseBtn.setOnClickListener(v->{
+            users = dataSync.getGrowers("Local");
+            noData.setText("No growers pending for uploading");
+            noData.setTextSize(16);
+            updateGrowerList(users);
+        });
+        updatedCaseBtn.setOnClickListener(v->{
+            users = dataSync.getGrowers("Synced");
+            noData.setText("No data yet!");
+            noData.setTextSize(16);
+            updateGrowerList(users);
+        });
+        allCaseBtn.setOnClickListener(v->{
+            users = dataSync.getGrowers(null);
+            noData.setText("No grower currently saved locally");
+            noData.setTextSize(16);
+            updateGrowerList(users);
         });
     }
 
@@ -139,7 +168,7 @@ public class GrowersFragment extends Fragment {
         if (context instanceof NavListener) {
             navListener = (NavListener) context;
         } else {
-            utility.generalDialog(context.toString()
+            utility.dialog(context.toString()
                     + " must implement OnFragmentInteractionListener");
         }
     }
