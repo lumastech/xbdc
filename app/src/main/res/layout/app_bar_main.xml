@@ -16,7 +16,7 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:background="@color/colorAccent"
-            app:popupTheme="@style/Theme.ibuy.PopupOverlay" />
+            app:popupTheme="@style/Theme.ibuy.AppBarOverlay" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
