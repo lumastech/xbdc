@@ -31,6 +31,7 @@ import com.edurole.ibuy.Utility;
 import java.time.Year;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 import io.objectbox.Box;
@@ -101,7 +102,7 @@ public class AddContractFragment extends Fragment {
             curreYear  = String.valueOf(Year.now().getValue());
         }
 
-        seasonsList = new ArrayList<>(Arrays.asList(curreYear, "2024", "2025", "2026", "2027", "2028", "2029", "2030", "2031"));
+        seasonsList = new ArrayList<>(Collections.singletonList(curreYear));
         yearSpinner = view.findViewById(R.id.yearSpinner);
         listAdapter = new ArrayAdapter<String>(requireContext(), android.R.layout.simple_spinner_item, seasonsList);
         listAdapter.setDropDownViewResource(android.R.layout.simple_dropdown_item_1line);
@@ -111,8 +112,13 @@ public class AddContractFragment extends Fragment {
         cropTypeEdit.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int pos, long id) {
-                String[] cropTypeList = context.getResources().getStringArray(R.array.tobaccoTypes);
-                contract.Crop = cropTypeList[pos];
+                if (pos != 0){
+                    String[] cropTypeList = context.getResources().getStringArray(R.array.tobaccoTypes);
+                    contract.Crop = cropTypeList[pos];
+                    utility.removeError(cropTypeEdit);
+                }else {
+                    utility.setError(cropTypeEdit);
+                }
             }
 
             @Override
@@ -146,6 +152,11 @@ public class AddContractFragment extends Fragment {
                     growerId.setText("");
                     hectaresEdit.setText("");
                     Toast.makeText(context, "Contract added.", Toast.LENGTH_SHORT).show();
+                    User user = Utility.selectedGrower;
+                    if (user != null){
+                        user.sync_status = "Local";
+                        dataSync.putData(user);
+                    }
                     popBack(R.id.nav_add_contract);
                 }
             }
@@ -171,20 +182,11 @@ public class AddContractFragment extends Fragment {
             hectaresEdit.setError(null);
         }
 
-        // Check if tbs number is empty
-        if (tbzidEdit.getText().toString().trim().isEmpty()) {
-            tbzidEdit.setError("TBZ Number is required");
+        if (contract.Crop == null || cropTypeEdit.getSelectedItemPosition() == 0) {
+            utility.setError(cropTypeEdit);
             valid = false;
         } else {
-            tbzidEdit.setError(null);
-        }
-
-        // Check if T-PIN is empty
-        if (tpinEdit.getText().toString().trim().isEmpty()) {
-            tpinEdit.setError("T-PIN is required");
-            valid = false;
-        } else {
-            tpinEdit.setError(null);
+            utility.removeError(cropTypeEdit);
         }
 
         return valid;
