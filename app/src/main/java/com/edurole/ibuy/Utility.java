@@ -13,6 +13,8 @@ import android.os.Vibrator;
 import android.view.View;
 import android.widget.EditText;
 
+import androidx.cardview.widget.CardView;
+
 import com.edurole.ibuy.Models.Bank;
 import com.edurole.ibuy.Models.Contract;
 import com.edurole.ibuy.Models.Crop;
@@ -20,6 +22,7 @@ import com.edurole.ibuy.Models.Dispatch;
 import com.edurole.ibuy.Models.FloorBooking;
 import com.edurole.ibuy.Models.Grade;
 import com.edurole.ibuy.Models.Input;
+import com.edurole.ibuy.Models.SortCode;
 import com.edurole.ibuy.Models.User;
 
 import org.json.JSONObject;
@@ -35,6 +38,7 @@ public class Utility {
     public static String TEST_URL = "https://ibuytest.bltc.co.zm/api/"; // TEST ENV
     public static String PROD_URL = "https://ibuyerp.bltc.co.zm/api/"; // PROD ENV
     public static String BASE_URL = PROD_URL;
+    public static CardView cardView;
 
     private final Context context;
 
@@ -52,6 +56,16 @@ public class Utility {
     public Utility(Context context) {
         this.context = context;
         BASE_URL = getBaseUrl();
+    }
+
+    public void progressBar(boolean show){
+        if (cardView != null){
+            if (show){
+                cardView.setVisibility(View.VISIBLE);
+            }else {
+                cardView.setVisibility(View.GONE);
+            }
+        }
     }
 
     public String getBaseUrl(){
@@ -85,7 +99,7 @@ public class Utility {
 
 
 
-    public void generalDialog(String message){
+    public void dialog(String message){
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
         builder.setPositiveButton(R.string.ok, new DialogInterface.OnClickListener() {
             @Override
@@ -188,6 +202,27 @@ public class Utility {
 
     public void showToast(String message) {
         android.widget.Toast.makeText(context, message, android.widget.Toast.LENGTH_SHORT).show();
+    }
+
+    // bank to list
+    public ArrayList<String> bankToList(List<SortCode> banks) {
+        ArrayList<String> list = new ArrayList<>();
+        list.add("Select Bank");
+        for (SortCode bank : banks) {
+            if(!list.contains(bank.Bank)) {
+                list.add(bank.Bank);
+            }
+        }
+        return list;
+    }
+
+    public ArrayList<String> branchToList(List<SortCode> banks) {
+        ArrayList<String> list = new ArrayList<>();
+        list.add("Select Branch");
+        for (SortCode bank : banks) {
+            list.add(bank.Branch);
+        }
+        return list;
     }
 
 }
