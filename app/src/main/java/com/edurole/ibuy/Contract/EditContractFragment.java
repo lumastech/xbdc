@@ -103,7 +103,9 @@ public class EditContractFragment extends Fragment {
         // Handle submit button click
         Button submitButton = view.findViewById(R.id.submitButton);
         submitButton.setOnClickListener(v -> {
-            updateContractObject();
+            if (validateForm()) {
+                updateContractObject();
+            }
         });
 
         cropTypeList = context.getResources().getStringArray(R.array.tobaccoTypes);
@@ -115,8 +117,13 @@ public class EditContractFragment extends Fragment {
         cropTypeEdit.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int pos, long id) {
-                String[] cropTypeList = context.getResources().getStringArray(R.array.tobaccoTypes);
-                contract.Crop = cropTypeList[pos];
+                if (pos != 0){
+                    String[] cropTypeList = context.getResources().getStringArray(R.array.tobaccoTypes);
+                    contract.Crop = cropTypeList[pos];
+                    utility.removeError(cropTypeEdit);
+                }else {
+                    utility.setError(cropTypeEdit);
+                }
             }
 
             @Override
@@ -155,7 +162,37 @@ public class EditContractFragment extends Fragment {
         // Update sync status if needed
         contract.sync_status = "Local";
         dataSync.putData(contract);
+        dataSync.updateGrowerStatus(contract.nrc);
         popBack(R.id.nav_contract_edit);
+    }
+
+    private boolean validateForm() {
+        boolean valid = true;
+
+        // Check if nrcField is empty
+        if (nrcField.getText().toString().trim().isEmpty()) {
+            nrcField.setError("Grower ID is required");
+            valid = false;
+        } else {
+            nrcField.setError(null);
+        }
+
+        // Check if hectarage is empty
+        if (hectarageField.getText().toString().trim().isEmpty()) {
+            hectarageField.setError("Hectarage is required");
+            valid = false;
+        } else {
+            hectarageField.setError(null);
+        }
+
+        if (contract.Crop == null || cropTypeEdit.getSelectedItemPosition() == 0) {
+            utility.setError(cropTypeEdit);
+            valid = false;
+        } else {
+            utility.removeError(cropTypeEdit);
+        }
+
+        return valid;
     }
 
     private void popBack(int id) {
