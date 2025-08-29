@@ -49,7 +49,6 @@ import android.widget.Toast;
 
 import com.edurole.ibuy.Api;
 import com.edurole.ibuy.DataSync;
-import com.edurole.ibuy.LoginActivity;
 import com.edurole.ibuy.Models.ApiResponse;
 import com.edurole.ibuy.Models.Bale;
 import com.edurole.ibuy.NavListener;
@@ -189,7 +188,7 @@ public class MoistureFragment extends Fragment {
                     }
                     post(bale);
                 } catch (Exception e) {
-                    utility.generalDialog("Error :" + e.getMessage());
+                    utility.dialog("Error :" + e.getMessage());
                 }
             }
         });
@@ -218,7 +217,7 @@ public class MoistureFragment extends Fragment {
 
             @Override
             public void onDeviceDisconnected() {
-                utility.generalDialog("Protimeter device disconnected.");
+                utility.dialog("Protimeter device disconnected.");
             }
 
             @Override
@@ -228,7 +227,7 @@ public class MoistureFragment extends Fragment {
 
             @Override
             public void onError(String message) {
-                utility.generalDialog(message);
+                utility.dialog(message);
             }
 
 
@@ -242,7 +241,7 @@ public class MoistureFragment extends Fragment {
     private void initializeBluetooth(Context context) {
         BluetoothAdapter bluetoothAdapter = BluetoothAdapter.getDefaultAdapter();
         if (bluetoothAdapter == null) {
-            utility.generalDialog("Device does not support Bluetooth");
+            utility.dialog("Device does not support Bluetooth");
             return;
         }
 
@@ -270,7 +269,7 @@ public class MoistureFragment extends Fragment {
 
     private void proceedWithBluetooth() {
         // Your Bluetooth initialization code here
-        utility.generalDialog("Bluetooth ready");
+        utility.dialog("Bluetooth ready");
         Toast.makeText(context, "Bluetooth ready", Toast.LENGTH_SHORT).show();
     }
 
@@ -327,9 +326,9 @@ public class MoistureFragment extends Fragment {
                             popBack(R.id.nav_moisture_check, true);
                         } else {
                             if (response.body().getMessage() != null) {
-                                utility.generalDialog(response.body().getMessage());
+                                utility.dialog(response.body().getMessage());
                             } else {
-                                utility.generalDialog("We received Unexpected response! Please try again");
+                                utility.dialog("We received Unexpected response! Please try again");
                             }
                         }
                         dialog.dismiss();
@@ -338,7 +337,7 @@ public class MoistureFragment extends Fragment {
                         if (response.code() == 401){
                             utility.logout();
                         }else {
-                            utility.generalDialog("We received Unexpected response! Please try again");
+                            utility.dialog("We received Unexpected response! Please try again");
                         }
                     }
                 }
@@ -349,7 +348,7 @@ public class MoistureFragment extends Fragment {
                     if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")) {
                         message = "We are having trouble connecting to the internet! Please make sure you have a working Internet connection.";
                     }
-                    utility.generalDialog(message);
+                    utility.dialog(message);
                     dialog.dismiss();
                     builder.setMessage(message);
                     alertDialog.show();
@@ -357,7 +356,7 @@ public class MoistureFragment extends Fragment {
             });
         } else {
             dialog.dismiss();
-            utility.generalDialog("There is no Internet connection!");
+            utility.dialog("There is no Internet connection!");
         }
     }
 
