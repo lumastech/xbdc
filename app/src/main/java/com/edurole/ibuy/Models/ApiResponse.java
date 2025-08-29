@@ -2,6 +2,7 @@ package com.edurole.ibuy.Models;
 
 import java.lang.reflect.Array;
 import java.util.ArrayList;
+import java.util.List;
 
 public class ApiResponse {
     String message = "", token= "null", status = null;
@@ -26,6 +27,7 @@ public class ApiResponse {
     ArrayList<BaleDispatch> baleDispatches;
     ArrayList<Bale> bales;
     public ArrayList<InputType> inputTypes;
+    public List<SortCode> sortCodes;
 
     Array errors;
     ArrayList<Club> clubs;
