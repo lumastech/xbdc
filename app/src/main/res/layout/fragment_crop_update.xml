@@ -9,8 +9,7 @@
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/colorPrimary">
+        android:layout_height="match_parent">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -34,10 +33,6 @@
                     android:padding="8dp"
                     android:orientation="vertical">
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="NRC" />
                     <EditText
                         android:id="@+id/editUID"
                         android:layout_width="fill_parent"
@@ -48,6 +43,7 @@
                         android:ems="10"
                         android:gravity="center"
                         android:hint="NRC"
+                        android:visibility="gone"
                         android:inputType="textPersonName" />
 
 
@@ -82,39 +78,6 @@
                         android:ems="10"
                         android:layout_marginBottom="10dp"
                         android:id="@+id/editHectarage1" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="VARIETY" />
-
-                    <EditText
-                        android:layout_width="fill_parent"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/bg_outline"
-                        android:padding="8dp"
-                        android:inputType="textPersonName"
-                        android:gravity="center"
-                        android:hint="Variety"
-                        android:ems="10"
-                        android:layout_marginBottom="10dp"
-                        android:id="@+id/editVariety1" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="YIELD" />
-                    <EditText
-                        android:layout_width="fill_parent"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/bg_outline"
-                        android:padding="8dp"
-                        android:inputType="textPersonName"
-                        android:gravity="center"
-                        android:hint="Yield"
-                        android:ems="10"
-                        android:layout_marginBottom="10dp"
-                        android:id="@+id/editYield1" />
 
                     <TextView
                         android:layout_width="wrap_content"
