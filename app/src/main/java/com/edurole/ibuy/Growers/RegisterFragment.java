@@ -10,16 +10,20 @@ import android.content.pm.PackageManager;
 import android.content.res.Resources;
 import android.location.Location;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.NavController;
+import androidx.navigation.Navigation;
 
 import android.provider.MediaStore;
 import android.util.Log;
@@ -49,6 +53,10 @@ import com.google.android.gms.tasks.OnSuccessListener;
 import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Field;
+import java.time.LocalDate;
+import java.time.Period;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -59,12 +67,15 @@ public class RegisterFragment extends Fragment {
 
     Button BSelectImage;
     Button BSelectImage2;
+    Button BSelectImage3;
     ImageView IVPreviewImage;
     ImageView idImage;
+    ImageView idImageFront;
     int SELECT_PICTURE = 200;
     private Uri photoURI;
     String imageType = null;
     private String profilePhotoPath = "";
+    private String idBackPhotoPath = "";
     private String idPhotoPath = "";
 
     private EditText nrcEdit;
@@ -157,8 +168,10 @@ public class RegisterFragment extends Fragment {
         registerBtn = view.findViewById(R.id.buttonSubmitRegistration);
         BSelectImage = view.findViewById(R.id.BSelectImage);
         BSelectImage2 = view.findViewById(R.id.BSelectImage2);
+        BSelectImage3 = view.findViewById(R.id.BSelectImageCard);
         IVPreviewImage = view.findViewById(R.id.IVPreviewImage);
         idImage = view.findViewById(R.id.id_image_preview);
+        idImageFront = view.findViewById(R.id.IVPreviewImageCard);
 
         // PROVINCE SPINNER
         adapter = ArrayAdapter.createFromResource(context, R.array.provinceArray,
@@ -253,7 +266,7 @@ public class RegisterFragment extends Fragment {
         BSelectImage.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                imageType = "PROFILE_";
+                imageType = "profile";
                 imageChooser();
             }
         });
@@ -261,7 +274,15 @@ public class RegisterFragment extends Fragment {
         BSelectImage2.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                imageType = "ID_";
+                imageType = "nrc-back";
+                imageChooser();
+            }
+        });
+
+        BSelectImage3.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                imageType = "nrc";
                 imageChooser();
             }
         });
@@ -269,26 +290,33 @@ public class RegisterFragment extends Fragment {
         registerBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (validateForm()) {
-                    user.setNrc(nrcEdit.getText().toString());
-                    user.setName(growerNameEdit.getText().toString());
-                    user.setPhone(phoneEdit.getText().toString());
-                    user.setEmail(emailEdit.getText().toString());
-                    user.setAddress(addressEdit.getText().toString());
-                    user.setTown(townEdit.getText().toString());
-                    user.setLocation(locationEdit.getText().toString());
-                    user.setCountry(countryEdit.getText().toString());
-                    user.setGender(gender);
-                    user.setType(acounttype);
-                    user.dob = dobEdit.getText().toString();
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    if (validateForm()) {
+                        String[] part = growerNameEdit.getText().toString().trim().split(" ");
+                        user.setNrc(nrcEdit.getText().toString().replace("/", "-"));
+                        user.setName(growerNameEdit.getText().toString());
+                        user.FirstName = part[0];
+                        user.MiddleName = part.length > 2? part[1] : "";
+                        user.Surname = part[part.length - 1];
+                        user.setPhone(phoneEdit.getText().toString());
+                        user.setEmail(emailEdit.getText().toString());
+                        user.setAddress(addressEdit.getText().toString());
+                        user.setTown(townEdit.getText().toString());
+                        user.setLocation(locationEdit.getText().toString());
+                        user.setCountry(countryEdit.getText().toString());
+                        user.setGender(gender);
+                        user.setType(acounttype);
+                        user.dob = dobEdit.getText().toString();
 
-                    dataSync.putData(user);
-                    utility.writeToFile("updateid", user.nrc);
-                    dataSync.syncGrowers();
-                    if(listener != null){
+                        dataSync.putData(user);
+                        utility.writeToFile("updateid", user.nrc);
                         Utility.selectedGrower = user;
-                        listener.onButtonClicked(R.id.nav_grower);
+                        dataSync.fileUpload();
+                        popBack(R.id.nav_grower);
+
                     }
+                } else {
+                    utility.dialog("Your device does not support date format! Supported: "+Build.VERSION_CODES.O);
                 }
             }
         });
@@ -305,6 +333,8 @@ public class RegisterFragment extends Fragment {
         }
     }
 
+
+    @RequiresApi(api = Build.VERSION_CODES.O)
     private boolean validateForm() {
         boolean isValid = true;
         utility.removeError(nrcEdit);
@@ -315,24 +345,26 @@ public class RegisterFragment extends Fragment {
         utility.removeError(townEdit);
         utility.removeError(locationEdit);
         utility.removeError(countryEdit);
+        dobEdit.setError(null);
 
         if (nrcEdit.getText().toString().isEmpty()) {
             isValid = false;
             utility.setError(nrcEdit);
         }
 
-        if (growerNameEdit.getText().toString().isEmpty()) {
+        if (growerNameEdit.getText().toString().isEmpty() && growerNameEdit.getText().toString().split(" ").length > 1) {
             isValid = false;
+            growerNameEdit.setError("Enter grower full name!");
             utility.setError(growerNameEdit);
         }
-        if (phoneEdit.getText().toString().isEmpty()) {
+        if (phoneEdit.getText().toString().isEmpty() && phoneEdit.getText().toString().trim().length() == 10) {
             isValid = false;
+            phoneEdit.setError("Please enter a valid phone number");
+            phoneEdit.requestFocus();
             utility.setError(phoneEdit);
         }
-         if (emailEdit.getText().toString().isEmpty()){
-             isValid = false;
-             utility.setError(emailEdit);
-         }
+
+
         if (addressEdit.getText().toString().isEmpty()) {
             isValid = false;
             utility.setError(addressEdit);
@@ -368,17 +400,50 @@ public class RegisterFragment extends Fragment {
             utility.setError(districtSpinner);
         }
 
-        if (profilePhotoPath.isEmpty() || idPhotoPath.isEmpty()) {
+        if (profilePhotoPath.isEmpty() || idBackPhotoPath.isEmpty() || idPhotoPath.isEmpty()) {
             isValid = false;
-            utility.generalDialog("please capture profile and NRC Image!");
+            utility.dialog("please capture profile and NRC Image!");
         }
+
+        if (dobEdit.getText().toString().isEmpty()) {
+            isValid = false;
+            utility.setError(dobEdit);
+            dobEdit.setError("Date of birth is required");
+        }else {
+            // if age is < 18 from dobEdit field, show error
+            try {
+                // Parse the date string (adjust the format based on your input)
+                DateTimeFormatter formatter = null; // Adjust pattern
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+                    LocalDate birthDate = LocalDate.parse(dobEdit.getText().toString(), formatter);
+                    LocalDate today = LocalDate.now();
+
+                    // Calculate age
+                    Period age = Period.between(birthDate, today);
+
+                    if (age.getYears() < 18) {
+                        dobEdit.setError("You must be at least 18 years old");
+                        isValid = false;
+                    }
+                }
+
+            } catch (DateTimeParseException e) {
+                dobEdit.setError("Invalid date format");
+                isValid =  false;
+            }
+        }
+
+
+
+
         return isValid;
     }
 
     private void imageChooser() {
         if (nrcEdit.getText().toString().isEmpty()) {
             nrcEdit.setError("Enter (NRC or Passport Number or PACRA Number) first!");
-            utility.generalDialog("Enter (NRC or Passport Number or PACRA Number) first!");
+            utility.dialog("Enter (NRC or Passport Number or PACRA Number) first!");
             return;
         }
         if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.CAMERA)
@@ -396,7 +461,7 @@ public class RegisterFragment extends Fragment {
                     photoFile = createImageFile();
                     photoFile.getAbsolutePath();
                 } catch (IOException ex) {
-                    utility.generalDialog(ex.getLocalizedMessage());
+                    utility.dialog(ex.getLocalizedMessage());
                 }
                 // Continue only if the File was successfully created
                 if (photoFile != null) {
@@ -430,6 +495,8 @@ public class RegisterFragment extends Fragment {
             profilePhotoPath = image.getAbsolutePath();
         } else if (Objects.equals(imageType, "nrc")) {
             idPhotoPath = image.getAbsolutePath();
+        }else if (Objects.equals(imageType, "nrc-back")) {
+            idBackPhotoPath = image.getAbsolutePath();
         }
         return image;
     }
@@ -444,6 +511,9 @@ public class RegisterFragment extends Fragment {
                     IVPreviewImage.setImageURI(photoURI);
                 }
                 if (Objects.equals(imageType, "nrc")) {
+                    idImageFront.setImageURI(photoURI);
+                }
+                if (Objects.equals(imageType, "nrc-back")) {
                     idImage.setImageURI(photoURI);
                 }
             }
@@ -470,7 +540,7 @@ public class RegisterFragment extends Fragment {
                                         public void onSuccess(Location location) {
                                             // Got last known location. In some rare situations this can be null.
                                             if (location != null) {
-                                                String coord = location.getLongitude() + "," + location.getLatitude();
+                                                String coord = location.getLatitude() + "," + location.getLongitude();
                                                 locationEdit.setText(coord);
                                             }
                                         }
@@ -478,7 +548,7 @@ public class RegisterFragment extends Fragment {
                         } else if (coarseLocationGranted != null && coarseLocationGranted) {
                             // Only approximate location access granted.
                         } else {
-                            utility.generalDialog("please give the app location permission and enable location");
+                            utility.dialog("please give the app location permission and enable location");
                         }
                     });
 
@@ -511,6 +581,14 @@ public class RegisterFragment extends Fragment {
         } else {
             throw new RuntimeException(context.toString()
                     + " must implement OnFragmentInteractionListener");
+        }
+    }
+
+    private void popBack(int id) {
+        NavController navController = Navigation.findNavController(requireView());
+        navController.popBackStack(id, true);
+        if (listener != null) {
+            listener.onButtonClicked(id);
         }
     }
 }
