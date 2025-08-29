@@ -29,10 +29,8 @@
 
     <string-array name="tobaccoTypes">
         <item>Tobacco Type</item>
-        <item>FCV CC35</item>
-        <item>Virginia</item>
+        <item>FCV</item>
         <item>Burly</item>
-        <item>Flue Cured</item>
     </string-array>
 
     <string-array name="provinceArray">
@@ -255,6 +253,34 @@
         <item>Tobacco Paper</item>
         <item>Watering Can</item>
         <item>Seeding</item>
+    </string-array>
+
+    <string-array name="inspection_stages">
+        <item>SELECT</item>
+        <item>Field</item>
+        <item>Nursery</item>
+        <item>Harvest</item>
+        <item>Storage</item>
+    </string-array>
+
+    <string-array name="yes_no_options">
+        <item>No</item>
+        <item>Yes</item>
+    </string-array>
+
+    <string-array name="weeds_status_options">
+        <item>SELECT</item>
+        <item>Low</item>
+        <item>Medium</item>
+        <item>High</item>
+    </string-array>
+
+    <string-array name="chemicals_used_options">
+        <item>SELECT</item>
+        <item>Fertilizers</item>
+        <item>Pesticides</item>
+        <item>Herbicides</item>
+        <item>All</item>
     </string-array>
 
 </resources>
