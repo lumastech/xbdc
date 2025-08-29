@@ -13,6 +13,7 @@ import com.edurole.ibuy.Models.User;
 import com.google.android.material.navigation.NavigationView;
 
 import androidx.annotation.NonNull;
+import androidx.cardview.widget.CardView;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
@@ -35,6 +36,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     DataSync dataSync;
     User user;
     TextView testEnv;
+    public static CardView cardView;
 
     private static final ExecutorService executorService = Executors.newSingleThreadExecutor();
 
@@ -46,6 +48,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         setContentView(binding.getRoot());
         context = getApplicationContext();
         utility = new Utility(context);
+        Utility.cardView = findViewById(R.id.cardView);
         dataSync = new DataSync(context);
         dataSync.syncData();
 
