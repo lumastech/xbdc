@@ -9,8 +9,10 @@ public class Input {
     public String nrc;
     public String GrowerID;
     public String Season;
+    public String InventoryCode;
+    public String SellingPrice;
     public String InputName;
-    public double Quantity;
+    public int Quantity = 0;
     public String Unit;
     public String AssignedBy;
     public String DateAssigned;
