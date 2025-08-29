@@ -5,7 +5,6 @@ import static androidx.core.content.ContextCompat.getSystemService;
 import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.DialogInterface;
-import android.graphics.drawable.Drawable;
 import android.net.ConnectivityManager;
 import android.os.Bundle;
 
@@ -21,7 +20,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
-import android.widget.AutoCompleteTextView;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
@@ -30,7 +28,6 @@ import android.widget.Toast;
 import com.edurole.ibuy.Api;
 import com.edurole.ibuy.Models.ApiResponse;
 import com.edurole.ibuy.Models.Dispatch;
-import com.edurole.ibuy.Models.FloorBooking;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
 
@@ -239,12 +236,12 @@ public class EditDispatchFragment extends Fragment {
                             popBack();
                             Toast.makeText(context, "DISPATCH saved!", Toast.LENGTH_SHORT).show();
                         } else {
-                            utility.generalDialog("We received Unexpected response! Please try again");
+                            utility.dialog("We received Unexpected response! Please try again");
                         }
                         dialog.dismiss();
                     } else {
                         dialog.dismiss();
-                        utility.generalDialog("We received Unexpected response! Please try again");
+                        utility.dialog("We received Unexpected response! Please try again");
                     }
                 }
 
@@ -254,7 +251,7 @@ public class EditDispatchFragment extends Fragment {
                     if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")) {
                         message = "We are having trouble connecting to the internet! Please make sure you have a working Internet connection.";
                     }
-                    utility.generalDialog(message);
+                    utility.dialog(message);
                     dialog.dismiss();
                     builder.setMessage(message);
                     alertDialog.show();
@@ -262,7 +259,7 @@ public class EditDispatchFragment extends Fragment {
             });
         } else {
             dialog.dismiss();
-            utility.generalDialog("There is no Internet connection!");
+            utility.dialog("There is no Internet connection!");
         }
     }
 
