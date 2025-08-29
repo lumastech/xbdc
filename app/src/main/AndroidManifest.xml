@@ -43,7 +43,11 @@
         android:roundIcon="@drawable/ibuylogo"
         android:supportsRtl="true"
         android:theme="@style/Theme.ibuy"
-        tools:targetApi="31">
+        tools:targetApi="35">
+
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyAr-b-HLC_6qSIx4GvQJkQTgR3Rr_CbPF8" />
 
         <provider
             android:name="androidx.core.content.FileProvider"
