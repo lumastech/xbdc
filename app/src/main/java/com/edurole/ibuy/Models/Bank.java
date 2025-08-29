@@ -10,6 +10,8 @@ public class Bank {
     public String GrowerID;
     public String BankName;
     public String BranchCode;
+    public String Branch;
+    public String BankCodeID;
     public String AccountNo;
     public String AccountBeneficiary;
     public String sync_status;
