@@ -6,7 +6,6 @@ import android.Manifest;
 import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.DialogInterface;
-import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
 import android.os.Bundle;
@@ -44,7 +43,6 @@ import android.widget.Toast;
 
 import com.edurole.ibuy.Api;
 import com.edurole.ibuy.DataSync;
-import com.edurole.ibuy.LoginActivity;
 import com.edurole.ibuy.Models.ApiResponse;
 import com.edurole.ibuy.Models.Bale;
 import com.edurole.ibuy.NavListener;
@@ -225,9 +223,9 @@ public class NtrmFragment extends Fragment {
                             popBack(R.id.nav_ntrm_check, true);
                         } else {
                             if (response.body().getMessage() != null) {
-                                utility.generalDialog(response.body().getMessage());
+                                utility.dialog(response.body().getMessage());
                             } else {
-                                utility.generalDialog("We received Unexpected response! Please try again");
+                                utility.dialog("We received Unexpected response! Please try again");
                             }
                         }
                         dialog.dismiss();
@@ -236,7 +234,7 @@ public class NtrmFragment extends Fragment {
                         if (response.code() == 401){
                             utility.logout();
                         }else {
-                            utility.generalDialog("We received Unexpected response! Please try again");
+                            utility.dialog("We received Unexpected response! Please try again");
                         }
                     }
                 }
@@ -247,7 +245,7 @@ public class NtrmFragment extends Fragment {
                     if (Objects.equals(t.getLocalizedMessage(), "End of input at line 1 column 1 path $")) {
                         message = "We are having trouble connecting to the internet! Please make sure you have a working Internet connection.";
                     }
-                    utility.generalDialog(message);
+                    utility.dialog(message);
                     dialog.dismiss();
                     builder.setMessage(message);
                     alertDialog.show();
@@ -255,7 +253,7 @@ public class NtrmFragment extends Fragment {
             });
         } else {
             dialog.dismiss();
-            utility.generalDialog("There is no Internet connection!");
+            utility.dialog("There is no Internet connection!");
         }
     }
 
