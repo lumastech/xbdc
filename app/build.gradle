@@ -6,14 +6,14 @@ plugins {
 
 android {
     namespace 'com.edurole.ibuy'
-    compileSdk 34
+    compileSdk 35
 
     defaultConfig {
         applicationId "com.edurole.ibuy"
         minSdk 24
-        targetSdk 34
-        versionCode 120
-        versionName "1.2.0"
+        targetSdk 35
+        versionCode 126
+        versionName "1.2.6"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -57,4 +57,7 @@ dependencies {
     implementation libs.camera.camera2
     implementation libs.camera.lifecycle
     implementation libs.camera.view
+    implementation(libs.maps.utils.ktx)
+    implementation(libs.play.services.maps)
+    implementation(libs.android.maps.utils.v3100)
 }
