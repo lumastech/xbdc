@@ -1,7 +1,5 @@
 package com.edurole.ibuy.Models;
 
-import java.util.ArrayList;
-
 import io.objectbox.annotation.Entity;
 import io.objectbox.annotation.Id;
 
@@ -12,20 +10,20 @@ public class User {
     public String FirstName = null;
     public String MiddleName = null;
     public String Surname = null;
-    private String role = null;
-    private String status = null;
-    private String Name = null;
-    private String Town = null;
-    private String Type = null;
-    private String Phone = null;
-    private String Location = null;
-    private String Email = null;
-    private String Gender = null;
-    private String Address = null;
-    private String District = null;
-    private String Province = null;
-    private String Country = null;
-    private String Username = null;
+    public String role = null;
+    public String status = null;
+    public String Name = null;
+    public String Town = null;
+    public String Type = null;
+    public String Phone = null;
+    public String Location = null;
+    public String Email = null;
+    public String Gender = null;
+    public String Address = null;
+    public String District = null;
+    public String Province = null;
+    public String Country = null;
+    public String Username = null;
     public String uid = null;
     public String nrc = null;
     public String sync_status;
@@ -39,25 +37,25 @@ public class User {
         this.sync_status = "Local";
     }
     public User(Grower grower) {
-        this.status = grower.getStatus();
-        this.FirstName = grower.getFirstName();
-        this.MiddleName = grower.getMiddleName();
-        this.Surname = grower.getSurname();
-        this.Name = grower.getFirstName() + " " + grower.getMiddleName() + " " + grower.getSurname() ;
-        this.Town = grower.getTown() ;
-        this.Type = grower.getAccountType() ;
-        this.Phone = grower.getMobilePhone() ;
-        this.Email = grower.getPrivateEmail();
-        this.Gender = grower.getSex();
-        this.Address = grower.getStreetName();
-        this.District = grower.getDistrict();
-        this.Province = grower.getProvince();
-        this.Country = grower.getCountry();
-        this.Username = grower.getID();
-        this.uid = grower.getID();
-        this.nrc = grower.getGovernmentID();
+        this.status = grower.Status;
+        this.FirstName = grower.FirstName;
+        this.MiddleName = grower.MiddleName;
+        this.Surname = grower.Surname;
+        this.Name = grower.FirstName + " " + grower.MiddleName + " " + grower.Surname;
+        this.Town = grower.Town;
+        this.Type = grower.AccountType;
+        this.Phone = grower.MobilePhone;
+        this.Email = grower.PrivateEmail;
+        this.Gender = grower.Sex;
+        this.Address = grower.StreetName;
+        this.District = grower.District;
+        this.Province = grower.Province;
+        this.Country = grower.Country;
+        this.Username = grower.ID;
+        this.uid = grower.ID;
+        this.nrc = grower.GovernmentID;
         this.sync_status = "Synced";
-        this.dob = grower.getDateOfBirth();
+        this.dob = grower.DateOfBirth;
         this.club = grower.club;
     }
 
