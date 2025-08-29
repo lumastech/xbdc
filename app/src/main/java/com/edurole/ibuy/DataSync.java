@@ -4,6 +4,7 @@ import static androidx.core.content.ContextCompat.getSystemService;
 
 import android.content.Context;
 import android.net.ConnectivityManager;
+import android.os.Build;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
@@ -21,13 +22,16 @@ import com.edurole.ibuy.Models.Grower;
 import com.edurole.ibuy.Models.Input;
 import com.edurole.ibuy.Models.InputType;
 import com.edurole.ibuy.Models.Input_;
+import com.edurole.ibuy.Models.Inspection;
+import com.edurole.ibuy.Models.Inspection_;
 import com.edurole.ibuy.Models.ResponseData;
+import com.edurole.ibuy.Models.SortCode;
+import com.edurole.ibuy.Models.SortCode_;
 import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.Models.User_;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
 
@@ -62,20 +66,23 @@ public class DataSync {
     Box<Input> inputBox;
     Box<Grade> gradeBox;
     Box<InputType> inputTypeBox;
+    Box<SortCode> sortCodeBox;
+    Box<Inspection> inspectionBox;
 
     public void refresh() {
         ConnectivityManager cm = (ConnectivityManager) getSystemService(context, ConnectivityManager.class);
         assert cm != null;
         if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()) {
+            utility.progressBar(true);
             syncGrowers();
-            syncCrops();
-            syncContracts();
-            syncBanks();
+            syncClubs();
             getData();
             syncInputType();
+            syncGrades();
             fileUpload();
+            utility.progressBar(false);
         }else {
-            utility.generalDialog("You have no internet connection!");
+//            utility.dialog("You have no internet connection!");
         }
     }
 
@@ -84,10 +91,6 @@ public class DataSync {
         assert cm != null;
         if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()) {
             syncGrowers();
-            syncCrops();
-            syncContracts();
-            syncBanks();
-            fileUpload();
             if (clubBox.isEmpty()) {
                 syncClubs();
             }
@@ -95,11 +98,14 @@ public class DataSync {
                 syncInputType();
             }
 
-            syncGrades();
+            if (gradeBox.isEmpty()) {
+                syncGrades();
+            }
 
             if (userBox.isEmpty()) {
                 getData();
             }
+            fileUpload();
         }
     }
 
@@ -119,6 +125,8 @@ public class DataSync {
         inputBox = boxStore.boxFor(Input.class);
         gradeBox = boxStore.boxFor(Grade.class);
         inputTypeBox = boxStore.boxFor(InputType.class);
+        sortCodeBox = boxStore.boxFor(SortCode.class);
+        inspectionBox = boxStore.boxFor(Inspection.class);
     }
 
     public void syncGrowers() {
@@ -213,30 +221,87 @@ public class DataSync {
 
     public void registerUser(User request){
         try {
-            Call<ApiResponse> ticketResponseCall = Api.apiCall().register(request, utility.token());
+            Grower grower = new Grower(request);
+            grower.contracts = getContracts(request.nrc);
+            grower.inputs = getInput(request.nrc);
+            grower.banks = getBank(request.nrc);
+            grower.crops = getAllCrops(request.nrc);
+            grower.inspections = getInspections(request.nrc);
 
-            ticketResponseCall.enqueue(new Callback<ApiResponse>() {
+            Call<ResponseData<Grower>> ticketResponseCall = Api.apiCall().register(grower, utility.token());
+
+            ticketResponseCall.enqueue(new Callback<ResponseData<Grower>>() {
                 @Override
-                public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
+                public void onResponse(@NonNull Call<ResponseData<Grower>> call, @NonNull Response<ResponseData<Grower>> response) {
                     if (response.isSuccessful()){
-                        if (response.body() != null && Objects.equals(response.body().getMessage(), "Unauthorized")) {
+                        if (response.body() != null && Objects.equals(response.body().message, "Unauthorized")) {
                             utility.logout();
                             return;
                         }
                         if (response.body() != null) {
-                            String s = "Synced";
-                            if (response.body().getStatus() != null){
-                                s = response.body().getStatus();
+                            if(response.body().errors != null && !response.body().errors.isEmpty()) {
+                                if (!response.body().errors.contains("Contract")) {
+                                    for (Contract c: grower.contracts){
+                                        c.sync_status = "Synced";
+                                        contractBox.put(c);
+                                    }
+                                }
+
+                                if (!response.body().errors.contains("Input")) {
+                                    for (Input i: grower.inputs){
+                                        i.sync_status = "Synced";
+                                        inputBox.put(i);
+                                    }
+                                }
+
+                                if (!response.body().errors.contains("Crop")) {
+                                    for (Crop c: grower.crops){
+                                        c.sync_status = "Synced";
+                                        cropBox.put(c);
+                                    }
+                                }
+
+                                if (!response.body().errors.contains("Bank")) {
+                                    if (grower.banks != null){
+                                        grower.banks.sync_status = "Synced";
+                                        bankBox.put(grower.banks);
+                                    }
+                                }
+                            } else {
+                                String s = "Synced";
+                                if (response.body().success){
+                                    s = response.body().message;
+                                }
+                                // on success, update local data status to online
+                                request.sync_status = s;  // Update sync status
+                                userBox.put(request);  // Save updated user
+
+                                for (Contract c: grower.contracts){
+                                    c.sync_status = s;
+                                    contractBox.put(c);
+                                }
+
+                                for (Input i: grower.inputs){
+                                    i.sync_status = s;
+                                    inputBox.put(i);
+                                }
+
+                                for (Crop c: grower.crops){
+                                    c.sync_status = s;
+                                    cropBox.put(c);
+                                }
+
+                                if (grower.banks != null){
+                                    grower.banks.sync_status = s;
+                                    bankBox.put(grower.banks);
+                                }
                             }
-                            // on success, update local data status to online
-                            request.sync_status = s;  // Update sync status
-                            userBox.put(request);  // Save updated user
                         }
                     }
                 }
 
                 @Override
-                public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {}
+                public void onFailure(@NonNull Call<ResponseData<Grower>> call, @NonNull Throwable t) {}
             });
         } catch (Exception ignored) {}
     }
@@ -369,18 +434,17 @@ public class DataSync {
 
             File[] jpgFiles = appDir.listFiles((d, name) -> name.toLowerCase().endsWith(".jpg"));
             if (jpgFiles == null || jpgFiles.length == 0) {
-                utility.showToast("No .jpg files found");
                 return;
             }
 
             for (File file : jpgFiles) {
                 MultipartBody.Part imagePart = prepareFilePart(file);
 
-                Call<ApiResponse> call = Api.apiCall().uploadImage(imagePart, utility.token());
-                call.enqueue(new Callback<ApiResponse>() {
+                Call<ResponseData> call = Api.apiCall().uploadImage(imagePart, utility.token());
+                call.enqueue(new Callback<ResponseData>() {
                     @Override
-                    public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
-                        if (response.isSuccessful() && response.body() != null && response.body().isSuccess()) {
+                    public void onResponse(@NonNull Call<ResponseData> call, @NonNull Response<ResponseData> response) {
+                        if (response.isSuccessful() && response.body() != null && response.body().success) {
                             utility.showToast("Uploaded: " + file.getName());
                             file.delete();
                         } else {
@@ -390,7 +454,7 @@ public class DataSync {
                     }
 
                     @Override
-                    public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {
+                    public void onFailure(@NonNull Call<ResponseData> call, @NonNull Throwable t) {
                         utility.showToast("Error uploading " + file.getName() + ": " + t.getMessage());
                     }
                 });
@@ -423,15 +487,15 @@ public class DataSync {
                                 .or(User_.sync_status.equal(filter))
                                 .or(User_.Phone.contains(filter))
                 ).build();
+                list = query.find();
+                query.close();
             }else {
-                query = userBox.query(User_.sync_status.equal("Local")).build();
+                list = userBox.getAll();
             }
-            list = query.find();
-            query.close();
         } catch (Exception e) {
             Log.e("DB", "Error querying user", e);
         }
-        return userBox.getAll();
+        return list;
     }
 
     // get all crops
@@ -457,6 +521,32 @@ public class DataSync {
             assert query != null;
             list = query.find();
             query.close();
+        } catch (Exception e) {
+            Log.e("DB", "Error querying user", e);
+        }
+        return list;
+    }
+
+    // GET ALL INSPECTIONS
+    public List<Inspection> getInspections(String filter){
+        List<Inspection> list = new ArrayList<>();
+        Query<Inspection> query = null;
+        try {
+            if (filter != null && !filter.isEmpty()) {
+                String nrc = filter.replace("/", "-");
+                query = inspectionBox.query(
+                        Inspection_.nrc.equal(nrc)
+                                .or(Inspection_.InspectionDate.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                                .or(Inspection_.Hectarage.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                                .or(Inspection_.Stage.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                                .or(Inspection_.Crop.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                ).build();
+                list = query.find();
+                query.close();
+
+            } else {
+                list = inspectionBox.getAll();
+            }
         } catch (Exception e) {
             Log.e("DB", "Error querying user", e);
         }
@@ -494,7 +584,7 @@ public class DataSync {
     }
 
     public List<Input> getInput(String filter) {
-        List<Input> list = null;
+        List<Input> list = new ArrayList<>();
         Query<Input> query = null;
         try {
             if (filter != null && !filter.isEmpty()) {
@@ -503,7 +593,6 @@ public class DataSync {
                         Input_.nrc.equal(nrc)
                                 .or(Input_.GrowerID.equal(filter))
                                 .or(Input_.InputName.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
-                                .or(Input_.Quantity.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
                                 .or(Input_.Season.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
                                 .or(Input_.Unit.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
                                 .or(Input_.Status.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
@@ -513,13 +602,55 @@ public class DataSync {
             } else {
                 query = inputBox.query(Input_.sync_status.equal("Local")).build();
             }
-            assert query != null;
+
             list = query.find();
             query.close();
         } catch (Exception e) {
             Log.e("DB", "Error querying user", e);
         }
         return list;
+    }
+
+    public Input getInputByName(String nrcFilter, String filter) {
+        Log.w("dwdwd", "filter : " + nrcFilter);
+        Log.w("dwdwd", "filter : " + filter);
+        Input list = new Input();
+        Query<Input> query = null;
+        try {
+            if (filter != null && !filter.isEmpty() && nrcFilter != null && !nrcFilter.isEmpty()) {
+                String nrc = nrcFilter.replace("/", "-");
+                query = inputBox.query(
+                        Input_.nrc.equal(nrc).and(Input_.InputName.equal(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                ).build();
+
+                list = query.findFirst();
+                query.close();
+            }else {
+                list = new Input();
+            }
+
+        } catch (Exception e) {
+            Log.e("DB", "Error querying user", e);
+            list = new Input();
+        }
+        return list;
+    }
+
+    public void removeInput(String filter) {
+        Query<Input> query = null;
+        try {
+            if (filter != null && !filter.isEmpty()) {
+                String nrc = filter.replace("/", "-");
+                query = inputBox.query(
+                        Input_.nrc.equal(nrc)
+                ).build();
+                query.remove();
+                query.close();
+            }
+
+        } catch (Exception e) {
+            Log.e("DB", "Error querying user", e);
+        }
     }
 
     public ArrayList<CharSequence> getClubs(){
@@ -546,53 +677,57 @@ public class DataSync {
         return s;
     }
 
+    public List<InputType> getInventory(){
+        List<InputType> list = new ArrayList<>();
+        List<InputType> s = new ArrayList<>();
+        list = inputTypeBox.getAll();
+        return list;
+    }
+
     // store user
     public void putData(User item){
         userBox.put(item);
-        this.syncGrowers();
-
-        // debug
-        List<User> users = userBox.getAll();
-        for (User u : users) {
-            System.out.println("User: " + u.getFirstName() + ", ID: " + u.id);
+        if (item.sync_status.equals("Local")){
+            this.syncGrowers();
         }
     }
 
     // store Contract
     public void putData(Contract item){
         contractBox.put(item);
-        this.syncContracts();
     }
 
     // store crop
     public void putData(Crop item){
         cropBox.put(item);
-        this.syncCrops();
-    }
-
-    public void putData(Club item){
-        clubBox.put(item);
-        this.syncCrops();
     }
 
     public void putData(Bank item) {
         bankBox.put(item);
-        this.syncBanks();
+    }
+
+    public void putData(Club item){
+        clubBox.put(item);
     }
 
     public void putData(Input item) {
         inputBox.put(item);
-        this.syncInput();
     }
 
     public void putData(Grade item) {
         gradeBox.put(item);
-        this.syncInput();
     }
 
     public void putData(InputType item) {
         inputTypeBox.put(item);
-        this.syncInput();
+    }
+
+    public void putData(SortCode item) {
+        sortCodeBox.put(item);
+    }
+
+    public void putData(Inspection item) {
+        inspectionBox.put(item);
     }
 
 
@@ -660,7 +795,7 @@ public class DataSync {
                             return;
                         }
                         if (response.body() != null && response.body().data !=null && !response.body().data.isEmpty()) {
-                            inputBox.removeAll();
+                            inputTypeBox.removeAll();
                             for (InputType item: response.body().data){
                                 putData(item);
                             }
@@ -694,9 +829,12 @@ public class DataSync {
                             } catch (Exception ignored){}
 
                             for (Grower grower: response.body().getGrowers()){
-                                User user = new User(grower);
-                                user.sync_status = "Synced";
-                                putData(user);
+                                User query = userBox.query(User_.nrc.equal(grower.GovernmentID)).build().findFirst();
+                                if (query == null) {  // Skill local data pending update.
+                                    User user = new User(grower);
+                                    user.sync_status = "Synced";
+                                    putData(user);
+                                }
                             }
                         }
 
@@ -704,7 +842,7 @@ public class DataSync {
                         if (response.body() != null && response.body().getCrops() !=null && !response.body().getCrops().isEmpty()){
                             // cropBox.removeAll(); // remove all Crop local data so that we don't have duplicates
                             try {
-                                Query<User> query = userBox.query(User_.sync_status.equal("Synced")).build();
+                                Query<Crop> query = cropBox.query(Crop_.sync_status.equal("Synced")).build();
                                 query.remove();
                                 query.close();
                             } catch (Exception ignored){}
@@ -718,7 +856,7 @@ public class DataSync {
                         if (response.body() != null && response.body().getContracts() !=null && !response.body().getContracts().isEmpty()){
                             // contractBox.removeAll(); // remove all Contracts local data so that we don't have duplicates
                             try {
-                                Query<User> query = userBox.query(User_.sync_status.equal("Synced")).build();
+                                Query<Contract> query = contractBox.query(Contract_.sync_status.equal("Synced")).build();
                                 query.remove();
                                 query.close();
                             } catch (Exception ignored){}
@@ -756,6 +894,14 @@ public class DataSync {
                             for (Input input: response.body().getInputs()){
                                 input.sync_status = "Synced";
                                 putData(input);
+                            }
+                        }
+
+                        //update local inputs
+                        if (response.body() != null && response.body().sortCodes !=null && !response.body().sortCodes.isEmpty()){
+                             sortCodeBox.removeAll(); // remove all Banks local data so that we don't have duplicates
+                            for (SortCode code: response.body().sortCodes){
+                                putData(code);
                             }
                         }
 
@@ -877,13 +1023,48 @@ public class DataSync {
         return res;
     }
 
+    public List<String> getBankList() {
+        return utility.bankToList(sortCodeBox.getAll());
+    }
+
+    public List<String> getBranchList(String filter) {
+        List<String> list = new ArrayList<>();
+        Query<SortCode> query = null;
+        try {
+            query = sortCodeBox.query(SortCode_.Bank.equal(filter)).build();
+
+            list = utility.branchToList(query.find());
+            query.close();
+        } catch (Exception e) {
+            Log.e("DB", "Error querying Sort codes", e);
+        }
+        return list;
+    }
+
+    public SortCode getSortCode(String bank, String branch) {
+        SortCode list = null;
+        Query<SortCode> query = null;
+        try {
+            query = sortCodeBox.query(SortCode_.Bank.equal(bank).and(SortCode_.Branch.equal(branch))).build();
+            list = query.findFirst();
+            query.close();
+        } catch (Exception e) {
+            Log.e("DB", "Error querying Sort codes", e);
+        }
+        return list;
+    }
+
     // DB UTILITIES
     public long countGrowers(String filter) {
         long count = 0;
         Query<User> query = null;
         try {
             if (filter != null && !filter.isEmpty()) {
-                query = userBox.query(User_.sync_status.equal(filter).or(User_.status.equal("Approved"))).build();
+                if (filter.equals("Local")) {
+                    query = userBox.query(User_.sync_status.equal(filter)).build();
+                }else {
+                    query = userBox.query(User_.sync_status.notEqual("Local")).build();
+                }
                 count = query.count();
                 query.close();
             }else {
@@ -945,5 +1126,13 @@ public class DataSync {
         }
         return count;
     }
+
+    public void updateGrowerStatus(String nrc) {
+        User user = userBox.query(User_.nrc.equal(nrc)).build().findFirst();
+        if (user != null && !user.sync_status.equals("Local")) {
+            user.sync_status = "Local";
+        }
+    }
+
 
 }
