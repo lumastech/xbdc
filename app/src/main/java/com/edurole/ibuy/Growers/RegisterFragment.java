@@ -380,9 +380,9 @@ public class RegisterFragment extends Fragment {
         }
 
         if (male.isChecked()) {
-            gender = "male";
+            gender = "Male";
         } else {
-            gender = "female";
+            gender = "Female";
         }
 
         if (company.isChecked()) {
