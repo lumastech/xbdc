@@ -183,42 +183,6 @@ public class DataSync {
         } catch (Exception ignored) {}
     }
 
-    public void syncBanks() {
-        try {
-            ConnectivityManager cm = (ConnectivityManager) getSystemService(context, ConnectivityManager.class);
-            assert cm != null;
-            if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()) {
-                Query<Bank> query = bankBox.query(Bank_.sync_status.equal("Local")).build();
-                banks = query.find();
-                query.close();
-
-                if (!banks.isEmpty()) {
-                    for (Bank bk : banks) {
-                        postBank(bk);
-                    }
-                }
-            }
-        } catch (Exception ignored) {}
-    }
-
-    public void syncInput() {
-        try {
-            ConnectivityManager cm = (ConnectivityManager) getSystemService(context, ConnectivityManager.class);
-            assert cm != null;
-            if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()) {
-                Query<Input> query = inputBox.query(Input_.sync_status.equal("Local")).build();
-                inputs = query.find();
-                query.close();
-
-                if (!inputs.isEmpty()) {
-                    for (Input item : inputs) {
-                        postInput(item);
-                    }
-                }
-            }
-        } catch (Exception ignored) {}
-    }
-
     public void registerUser(User request){
         try {
             Grower grower = new Grower(request);
@@ -269,9 +233,9 @@ public class DataSync {
                                 }
                             } else {
                                 String s = "Synced";
-                                if (response.body().success){
-                                    s = response.body().message;
-                                }
+//                                if (response.body().success){
+//                                    s = response.body().message;
+//                                }
                                 // on success, update local data status to online
                                 request.sync_status = s;  // Update sync status
                                 userBox.put(request);  // Save updated user
@@ -1131,7 +1095,13 @@ public class DataSync {
         User user = userBox.query(User_.nrc.equal(nrc)).build().findFirst();
         if (user != null && !user.sync_status.equals("Local")) {
             user.sync_status = "Local";
+            userBox.put(user);
         }
+    }
+
+    public User getGrower(String nrc) {
+        if (nrc == null) return null;
+        return userBox.query(User_.nrc.equal(nrc)).build().findFirst();
     }
 
 
