@@ -152,11 +152,7 @@ public class AddContractFragment extends Fragment {
                     growerId.setText("");
                     hectaresEdit.setText("");
                     Toast.makeText(context, "Contract added.", Toast.LENGTH_SHORT).show();
-                    User user = Utility.selectedGrower;
-                    if (user != null){
-                        user.sync_status = "Local";
-                        dataSync.putData(user);
-                    }
+                    dataSync.updateGrowerStatus(contract.nrc);
                     popBack(R.id.nav_add_contract);
                 }
             }
