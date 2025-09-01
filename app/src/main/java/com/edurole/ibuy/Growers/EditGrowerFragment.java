@@ -335,7 +335,7 @@ public class EditGrowerFragment extends Fragment {
             locationEdit.setText(user.getLocation());
             countryEdit.setText(user.getCountry());
             dobEdit.setText(user.dob);
-            if (user.getGender().equals("male")) {
+            if (user.getGender().equals("Male")) {
                 male.setChecked(true);
             } else {
                 female.setChecked(true);
@@ -350,12 +350,12 @@ public class EditGrowerFragment extends Fragment {
             }else {
                 provinceSpinner.setSelection(0);
             }
-            if (user.getDistrict() != null && user.getProvince() != null && !user.getProvince().isEmpty()) {
-                districtAdapter = ArrayAdapter.createFromResource(context, getResId(user.getProvince(), R.array.class), android.R.layout.simple_spinner_item);
-                districtAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-                districtSpinner.setAdapter(districtAdapter);
-                districtSpinner.setSelection(districtAdapter.getPosition(user.getDistrict()));
-            }
+//            if (user.getDistrict() != null && user.getProvince() != null && !user.getProvince().isEmpty()) {
+//                districtAdapter = ArrayAdapter.createFromResource(context, getResId(user.getProvince(), R.array.class), android.R.layout.simple_spinner_item);
+//                districtAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+//                districtSpinner.setAdapter(districtAdapter);
+//                districtSpinner.setSelection(districtAdapter.getPosition(user.getDistrict()));
+//            }
             if (user.club != null) {
                 clubSpinner.setSelection(clubsAdapter.getPosition(user.club));
             }
