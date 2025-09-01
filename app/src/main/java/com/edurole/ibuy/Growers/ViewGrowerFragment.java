@@ -113,7 +113,13 @@ public class ViewGrowerFragment extends Fragment {
         context = getContext();
         utility = new Utility(context);
         dataSync = new DataSync(context);
-        user = Utility.selectedGrower;
+
+        user = dataSync.getGrower(Utility.selectedGrower.nrc);
+        if (user == null){
+            user = Utility.selectedGrower;
+        }else {
+            Utility.selectedGrower = user;
+        }
 
         contractCont = view.findViewById(R.id.contract_content);
         cropCont = view.findViewById(R.id.crop_content);
@@ -548,7 +554,13 @@ public class ViewGrowerFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-        user = Utility.selectedGrower;
+
+        user = dataSync.getGrower(Utility.selectedGrower.nrc);
+        if (user == null){
+            user = Utility.selectedGrower;
+        }else {
+            Utility.selectedGrower = user;
+        }
         setViews(user);
     }
 
