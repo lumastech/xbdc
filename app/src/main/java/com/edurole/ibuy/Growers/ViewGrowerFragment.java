@@ -2,10 +2,13 @@ package com.edurole.ibuy.Growers;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.content.res.ColorStateList;
+import android.os.Build;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 import android.util.Log;
@@ -33,7 +36,9 @@ import com.google.android.gms.maps.OnMapReadyCallback;
 import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.MarkerOptions;
+import com.google.android.material.button.MaterialButton;
 
+import java.time.Year;
 import java.util.List;
 
 public class ViewGrowerFragment extends Fragment {
@@ -44,8 +49,9 @@ public class ViewGrowerFragment extends Fragment {
 
     private View contractContainer, cropContainer, bankContainer;
 
-    private View uGrower, uCrop, uContract, uBank, cropCont, bankCont, contractCont, aCrop, aContract,
+    private View uGrower, cropCont, bankCont, contractCont, aCrop, aContract,
             aBank, cropNodata, bankNodata, contactNodata, updateCrop, updateContract, updateBank, vbooking, uInspection;
+    private MaterialButton uCrop, uContract, uBank;
 
     // Declare TextView variables
     private TextView cropYear;
@@ -70,7 +76,6 @@ public class ViewGrowerFragment extends Fragment {
 
     View vInput;
 
-
     ImageView tvProfileImage;
     private User user;
     public Bank bank;
@@ -82,6 +87,7 @@ public class ViewGrowerFragment extends Fragment {
     private DataSync dataSync;
     Context context;
     String userid;
+    String curreYear = "2025";
 
     NavListener navListener;
     private GoogleMap mMap;
@@ -132,7 +138,6 @@ public class ViewGrowerFragment extends Fragment {
         cropContainer = view.findViewById(R.id.crop_container);
         bankContainer = view.findViewById(R.id.bank_container);
 
-
         updateCrop = view.findViewById(R.id.updateCrop);
         updateContract = view.findViewById(R.id.updateContract);
         updateBank = view.findViewById(R.id.updateBank);
@@ -176,8 +181,6 @@ public class ViewGrowerFragment extends Fragment {
             }
         }
 
-
-
         tvUid = view.findViewById(R.id.tvUid);
         tvStatus = view.findViewById(R.id.tvStatus);
         tvName = view.findViewById(R.id.tvName);
@@ -219,7 +222,6 @@ public class ViewGrowerFragment extends Fragment {
         tvBtvsyncStatus = view.findViewById(R.id.tvBtvsync_status);
         accountBeneficiary = view.findViewById(R.id.tvAccountBeneficiary);
 
-
         setViews(user);
 
         setCropView();
@@ -231,13 +233,34 @@ public class ViewGrowerFragment extends Fragment {
         uContract = view.findViewById(R.id.ucontract);
         uBank = view.findViewById(R.id.ubank);
 
-
         // textview buttons to add new record
         aCrop = view.findViewById(R.id.acrop);
         aBank = view.findViewById(R.id.abank);
         aContract = view.findViewById(R.id.acontract);
         vInput = view.findViewById(R.id.vinput);
 //        add_input = view.findViewById(R.id.add_input);
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            curreYear  = String.valueOf(Year.now().getValue());
+        }
+
+        ColorStateList colorStateList = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.green));
+
+        // if crop is not empty and crop.Season=2025, set ucrop button outline and icon green
+        if (crop != null && crop.Season.equals(curreYear)) {
+            uCrop.setIconTint(colorStateList);
+            uCrop.setStrokeColor(colorStateList);
+        }
+
+        if (contract != null && contract.Season.equals(curreYear)) {
+            uContract.setIconTint(colorStateList);
+            uContract.setStrokeColor(colorStateList);
+        }
+
+        if (bank != null) {
+            uBank.setIconTint(colorStateList);
+            uBank.setStrokeColor(colorStateList);
+        }
 
         if (user.status != null && user.status.equals("Suspended")) {
             uContract.setVisibility(View.GONE);
@@ -545,7 +568,6 @@ public class ViewGrowerFragment extends Fragment {
                 mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(lat, lng), 11));
             }
 
-
         }catch (Exception e){
             utility.dialog(e.getLocalizedMessage());
         }
@@ -554,7 +576,6 @@ public class ViewGrowerFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-
         user = dataSync.getGrower(Utility.selectedGrower.nrc);
         if (user == null){
             user = Utility.selectedGrower;
