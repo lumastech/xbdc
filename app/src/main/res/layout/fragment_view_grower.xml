@@ -112,8 +112,8 @@
                             android:text="Crop"
                             android:textAppearance="@style/TextAppearance.Material3.LabelSmall"
                             app:icon="@drawable/outline_agriculture_24"
-                            app:iconTint="@color/green"
-                            app:strokeColor="@color/green"
+                            app:iconTint="@color/red"
+                            app:strokeColor="@color/red"
                             app:strokeWidth="1dp"
                             android:paddingHorizontal="8dp"
                             app:iconPadding="4dp"/>
@@ -129,8 +129,8 @@
                             android:text="Contract"
                             android:textAppearance="@style/TextAppearance.Material3.LabelSmall"
                             app:icon="@drawable/outline_approval_delegation_24"
-                            app:iconTint="@color/green"
-                            app:strokeColor="@color/green"
+                            app:iconTint="@color/red"
+                            app:strokeColor="@color/red"
                             android:paddingHorizontal="6dp"
                             app:strokeWidth="1dp"
                             app:iconPadding="1dp"/>
@@ -146,8 +146,8 @@
                             android:text="Bank"
                             android:textAppearance="@style/TextAppearance.Material3.LabelSmall"
                             app:icon="@drawable/outline_account_balance_24"
-                            app:iconTint="@color/green"
-                            app:strokeColor="@color/green"
+                            app:iconTint="@color/red"
+                            app:strokeColor="@color/red"
                             app:strokeWidth="1dp"
                             android:paddingHorizontal="8dp"
                             app:iconPadding="4dp"/>
