@@ -32,6 +32,7 @@ public class Grower {
     public String sync_status = "Local";
     public String role = "0";
     public String club = "";
+    public String updated = null;
     
     public List<Contract> contracts = new ArrayList<>();
     public List<Input> inputs = new ArrayList<>();
