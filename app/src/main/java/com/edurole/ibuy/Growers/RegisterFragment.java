@@ -267,7 +267,9 @@ public class RegisterFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 imageType = "profile";
-                imageChooser();
+                try {
+                    imageChooser();
+                } catch (Exception ignored){}
             }
         });
 
@@ -460,16 +462,14 @@ public class RegisterFragment extends Fragment {
                 try {
                     photoFile = createImageFile();
                     photoFile.getAbsolutePath();
-                } catch (IOException ex) {
-                    utility.dialog(ex.getLocalizedMessage());
-                }
-                // Continue only if the File was successfully created
-                if (photoFile != null) {
+                    // Continue only if the File was successfully created
                     photoURI = FileProvider.getUriForFile(context,
                             "com.edurole.ibuy.fileprovider",
                             photoFile);
                     takePictureIntent.putExtra(MediaStore.EXTRA_OUTPUT, photoURI);
                     startActivityForResult(takePictureIntent, SELECT_PICTURE);
+                } catch (IOException ex) {
+                    utility.dialog(ex.getLocalizedMessage());
                 }
             } else {
                 Toast.makeText(context, "Failed to open camera", Toast.LENGTH_SHORT).show();
