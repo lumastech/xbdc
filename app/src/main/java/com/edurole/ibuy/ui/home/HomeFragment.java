@@ -30,6 +30,7 @@ public class HomeFragment extends Fragment {
     Utility utility;
     Context context;
     DataSync dataSync;
+    View rowOne, rowTwo;
     private NavListener listener;
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
@@ -60,6 +61,8 @@ public class HomeFragment extends Fragment {
         banksSyncBtn = view.findViewById(R.id.banks_sync);
         dispatchBtn = view.findViewById(R.id.dispatch_btn);
         dispatchReceiveBtn = view.findViewById(R.id.dispatch_receive_btn);
+        rowOne = view.findViewById(R.id.row_one);
+        rowTwo = view.findViewById(R.id.row_two);
 
         /*
          *  statistics tet views
@@ -76,6 +79,16 @@ public class HomeFragment extends Fragment {
         ntrmCheckBtn = view.findViewById(R.id.ntrm_check_btn);
         baleGradingBtn = view.findViewById(R.id.bale_grading_btn);
         baleArbitrationBtn = view.findViewById(R.id.bale_arbitration_btn);
+
+        if (utility.readFile("role").equals("1000")){
+            rowOne.setVisibility(View.VISIBLE);
+            rowTwo.setVisibility(View.VISIBLE);
+            rowOne.setVisibility(View.VISIBLE);
+            rowTwo.setVisibility(View.VISIBLE);
+        } else {
+            rowOne.setVisibility(View.GONE);
+            rowTwo.setVisibility(View.GONE);
+        }
 
         setViews();
 
