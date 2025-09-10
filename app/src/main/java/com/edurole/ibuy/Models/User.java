@@ -32,6 +32,7 @@ public class User {
     public String created_by = null;
     public String dob = null;
     public String club = null;
+    public String updated = null;
 
     public User() {
         this.sync_status = "Local";
@@ -57,6 +58,7 @@ public class User {
         this.sync_status = "Synced";
         this.dob = grower.DateOfBirth;
         this.club = grower.club;
+        this.updated = grower.updated;
     }
 
     public String getSync_status() {
