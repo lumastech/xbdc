@@ -449,7 +449,8 @@ public class DataSync {
                                 .or(User_.Surname.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
                                 .or(User_.MiddleName.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
                                 .or(User_.sync_status.equal(filter))
-                                .or(User_.Phone.contains(filter))
+                                .or(User_.Phone.equal(filter))
+                                .or(User_.updated.equal(filter))
                 ).build();
                 list = query.find();
                 query.close();
@@ -1033,6 +1034,21 @@ public class DataSync {
                 query.close();
             }else {
                 count = userBox.count();
+            }
+        } catch (Exception e) {
+            Log.e("DB", "Error querying user", e);
+        }
+        return count;
+    }
+
+    public long countGrowersCurrent(String filter) {
+        long count = 0;
+        Query<User> query = null;
+        try {
+            if (filter != null && !filter.isEmpty()) {
+                query = userBox.query(User_.updated.equal(filter)).build();
+                count = query.count();
+                query.close();
             }
         } catch (Exception e) {
             Log.e("DB", "Error querying user", e);
