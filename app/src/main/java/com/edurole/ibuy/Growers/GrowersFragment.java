@@ -1,10 +1,13 @@
 package com.edurole.ibuy.Growers;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
+import android.os.Build;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -25,6 +28,7 @@ import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
 import com.edurole.ibuy.ObjectBox;
 
+import java.time.Year;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -41,6 +45,7 @@ public class GrowersFragment extends Fragment {
     Button addGrowertBtn;
     NavListener navListener;
     DataSync dataSync;
+    String curreYear = "2025";
     private Button newCaseBtn,  updatedCaseBtn, allCaseBtn;
 
     public GrowersFragment() {
@@ -71,6 +76,7 @@ public class GrowersFragment extends Fragment {
         utility = new Utility(context);
         dataSync = new DataSync(context);
         ObjectBox.init(context);
+        ColorStateList colorStateList = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.green));
         usersListView = view.findViewById(R.id.growers_recycler_view);
         searchEdit = view.findViewById(R.id.searchEdit);
         noData = view.findViewById(R.id.no_data);
@@ -80,12 +86,28 @@ public class GrowersFragment extends Fragment {
         updatedCaseBtn = view.findViewById(R.id.updated_case_btn);
         allCaseBtn = view.findViewById(R.id.all_case_btn);
 
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            curreYear  = String.valueOf(Year.now().getValue());
+        }
+
         newCaseBtn.setText("Local " + dataSync.countGrowers("Local"));
         updatedCaseBtn.setText("Synced " + dataSync.countGrowers("Synced"));
-        allCaseBtn.setText("All " + dataSync.countGrowers(null));
+        allCaseBtn.setText("All " + dataSync.countGrowersCurrent(curreYear));
+
+        if (utility.readFile("utab").equals("Local")){
+            updateBtnColor(newCaseBtn);
+        }
+
+        if (utility.readFile("utab").equals("Synced")){
+            updateBtnColor(updatedCaseBtn);
+        }
+
+        if (utility.readFile("utab").equals(curreYear)){
+            updateBtnColor(allCaseBtn);
+        }
 
 
-        updateGrowerList(dataSync.getGrowers("Local"));
+        updateGrowerList(dataSync.getGrowers(utility.readFile("utab")));
         dataSync.syncGrowers();
 
         addGrowertBtn.setOnClickListener(new View.OnClickListener() {
@@ -99,13 +121,10 @@ public class GrowersFragment extends Fragment {
 
         searchEdit.addTextChangedListener(new TextWatcher() {
             @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-
-            }
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
 
             @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-            }
+            public void onTextChanged(CharSequence s, int start, int before, int count) {}
 
             @Override
             public void afterTextChanged(Editable s) {
@@ -113,7 +132,7 @@ public class GrowersFragment extends Fragment {
                 if (!filter.isEmpty()){
                     users = dataSync.getGrowers(filter);
                 }else {
-                    users = dataSync.getGrowers(null);
+                    users = dataSync.getGrowers(utility.readFile("utab"));
                 }
                 noData.setText("No grower matches your search term!");
                 noData.setTextSize(16);
@@ -122,22 +141,28 @@ public class GrowersFragment extends Fragment {
         });
 
         newCaseBtn.setOnClickListener(v->{
+            updateBtnColor(newCaseBtn);
             users = dataSync.getGrowers("Local");
             noData.setText("No growers pending for uploading");
             noData.setTextSize(16);
             updateGrowerList(users);
+            utility.writeToFile("utab", "Local");
         });
         updatedCaseBtn.setOnClickListener(v->{
+            updateBtnColor(updatedCaseBtn);
             users = dataSync.getGrowers("Synced");
             noData.setText("No data yet!");
             noData.setTextSize(16);
             updateGrowerList(users);
+            utility.writeToFile("utab", "Synced");
         });
         allCaseBtn.setOnClickListener(v->{
-            users = dataSync.getGrowers(null);
+            updateBtnColor(allCaseBtn);
+            users = dataSync.getGrowers(curreYear);
             noData.setText("No grower currently saved locally");
             noData.setTextSize(16);
             updateGrowerList(users);
+            utility.writeToFile("utab", curreYear);
         });
     }
 
@@ -148,6 +173,9 @@ public class GrowersFragment extends Fragment {
             noData.setVisibility(View.VISIBLE);
             users = new ArrayList<>();
         }
+        newCaseBtn.setText("Local " + dataSync.countGrowers("Local"));
+        updatedCaseBtn.setText("Synced " + dataSync.countGrowers("Synced"));
+        allCaseBtn.setText("Updated " + dataSync.countGrowersCurrent(curreYear));
 
         usersListView.setLayoutManager(new LinearLayoutManager(context));
         usersListView.setAdapter(new UserAdapter(context, users, new SelectGrowerInterface() {
@@ -171,5 +199,12 @@ public class GrowersFragment extends Fragment {
             utility.dialog(context.toString()
                     + " must implement OnFragmentInteractionListener");
         }
+    }
+
+    private void updateBtnColor(View view){
+        newCaseBtn.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(context, R.color.colorAccent)));
+        updatedCaseBtn.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(context, R.color.colorAccent)));
+        allCaseBtn.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(context, R.color.colorAccent)));
+        view.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(context, R.color.green)));
     }
 }
