@@ -26,6 +26,8 @@ import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 
 import android.provider.MediaStore;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -104,7 +106,8 @@ public class RegisterFragment extends Fragment {
     ArrayList<CharSequence> clubs;
     String gender = "", province = "", district = "", acounttype = "";
 
-    private Button buttonCapture;
+    private Button buttonCapture, modalClose, modalYes;
+    View modalView;
     private Button registerBtn;
     private FusedLocationProviderClient fusedLocationClient;
 
@@ -172,6 +175,27 @@ public class RegisterFragment extends Fragment {
         IVPreviewImage = view.findViewById(R.id.IVPreviewImage);
         idImage = view.findViewById(R.id.id_image_preview);
         idImageFront = view.findViewById(R.id.IVPreviewImageCard);
+
+        modalClose = view.findViewById(R.id.modalClose);
+        modalYes = view.findViewById(R.id.modalYes);
+        modalView = view.findViewById(R.id.modalView);
+
+        modalClose.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                modalView.setVisibility(View.GONE);
+            }
+        });
+
+        modalYes.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (dataSync.getGrower(nrcEdit.getText().toString()) != null){
+                    Utility.selectedGrower = dataSync.getGrower(nrcEdit.getText().toString());
+                    popBack(R.id.nav_grower);
+                }
+            }
+        });
 
         // PROVINCE SPINNER
         adapter = ArrayAdapter.createFromResource(context, R.array.provinceArray,
@@ -289,39 +313,60 @@ public class RegisterFragment extends Fragment {
             }
         });
 
-        registerBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    if (validateForm()) {
-                        String[] part = growerNameEdit.getText().toString().trim().split(" ");
-                        user.setNrc(nrcEdit.getText().toString().replace("/", "-"));
-                        user.setName(growerNameEdit.getText().toString());
-                        user.FirstName = part[0];
-                        user.MiddleName = part.length > 2? part[1] : "";
-                        user.Surname = part[part.length - 1];
-                        user.setPhone(phoneEdit.getText().toString());
-                        user.setEmail(emailEdit.getText().toString());
-                        user.setAddress(addressEdit.getText().toString());
-                        user.setTown(townEdit.getText().toString());
-                        user.setLocation(locationEdit.getText().toString());
-                        user.setCountry(countryEdit.getText().toString());
-                        user.setGender(gender);
-                        user.setType(acounttype);
-                        user.dob = dobEdit.getText().toString();
 
-                        dataSync.putData(user);
-                        utility.writeToFile("updateid", user.nrc);
-                        Utility.selectedGrower = user;
-                        dataSync.fileUpload();
-                        popBack(R.id.nav_grower);
+        // on nrc input validate
+        nrcEdit.addTextChangedListener(new TextWatcher() {
+               @Override
+               public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
 
+               }
+
+               @Override
+               public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+                    if(dataSync.getGrower(String.valueOf(charSequence)) != null){
+                        modalView.setVisibility(View.VISIBLE);
                     }
-                } else {
-                    utility.dialog("Your device does not support date format! Supported: "+Build.VERSION_CODES.O);
+               }
+
+               @Override
+               public void afterTextChanged(Editable editable) {
+
+               }
+           });
+
+            registerBtn.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        if (validateForm()) {
+                            String[] part = growerNameEdit.getText().toString().trim().split(" ");
+                            user.setNrc(nrcEdit.getText().toString().replace("/", "-"));
+                            user.setName(growerNameEdit.getText().toString());
+                            user.FirstName = part[0];
+                            user.MiddleName = part.length > 2 ? part[1] : "";
+                            user.Surname = part[part.length - 1];
+                            user.setPhone(phoneEdit.getText().toString());
+                            user.setEmail(emailEdit.getText().toString());
+                            user.setAddress(addressEdit.getText().toString());
+                            user.setTown(townEdit.getText().toString());
+                            user.setLocation(locationEdit.getText().toString());
+                            user.setCountry(countryEdit.getText().toString());
+                            user.setGender(gender);
+                            user.setType(acounttype);
+                            user.dob = dobEdit.getText().toString();
+
+                            dataSync.putData(user);
+                            utility.writeToFile("updateid", user.nrc);
+                            Utility.selectedGrower = user;
+                            dataSync.fileUpload();
+                            popBack(R.id.nav_register);
+
+                        }
+                    } else {
+                        utility.dialog("Your device does not support date format! Supported: " + Build.VERSION_CODES.O);
+                    }
                 }
-            }
-        });
+            });
     }
 
     public static int getResId(String resName, Class<?> c) {
@@ -436,7 +481,10 @@ public class RegisterFragment extends Fragment {
             }
         }
 
-
+        if (dataSync.getGrower(nrcEdit.getText().toString()) != null){
+            modalView.setVisibility(View.VISIBLE);
+            isValid =  false;
+        }
 
 
         return isValid;
@@ -586,7 +634,7 @@ public class RegisterFragment extends Fragment {
 
     private void popBack(int id) {
         NavController navController = Navigation.findNavController(requireView());
-        navController.popBackStack(id, true);
+        navController.popBackStack(R.id.nav_register, true);
         if (listener != null) {
             listener.onButtonClicked(id);
         }
