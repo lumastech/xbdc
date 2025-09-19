@@ -1116,8 +1116,9 @@ public class DataSync {
     }
 
     public User getGrower(String nrc) {
+        String str = nrc.replace("/", "-");
         if (nrc == null) return null;
-        return userBox.query(User_.nrc.equal(nrc)).build().findFirst();
+        return userBox.query(User_.nrc.equal(nrc).or(User_.nrc.equal(str))).build().findFirst();
     }
 
 
