@@ -94,15 +94,15 @@ public class GrowersFragment extends Fragment {
         updatedCaseBtn.setText("Synced " + dataSync.countGrowers("Synced"));
         allCaseBtn.setText("All " + dataSync.countGrowersCurrent(curreYear));
 
-        if (utility.readFile("utab").equals("Local")){
+        if (utility.readFile("utab") != null && utility.readFile("utab").equals("Local")){
             updateBtnColor(newCaseBtn);
         }
 
-        if (utility.readFile("utab").equals("Synced")){
+        if (utility.readFile("utab") != null && utility.readFile("utab").equals("Synced")){
             updateBtnColor(updatedCaseBtn);
         }
 
-        if (utility.readFile("utab").equals(curreYear)){
+        if (utility.readFile("utab") != null && utility.readFile("utab").equals(curreYear)){
             updateBtnColor(allCaseBtn);
         }
 
