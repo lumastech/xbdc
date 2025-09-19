@@ -4,13 +4,12 @@ barcodeScanning = "17.3.0"
 cameraCore = "1.4.1"
 glide = "4.16.0"
 gradle = "8.1.4"
-gradleVersion = "8.12.1"
 junit = "4.13.2"
 junitVersion = "1.1.5"
 espressoCore = "3.5.1"
 appcompat = "1.6.1"
 loggingInterceptor = "4.9.2"
-material = "1.12.0"
+material = "1.13.0"
 activity = "1.8.0"
 constraintlayout = "2.1.4"
 objectboxAndroid = "4.3.1"
@@ -37,7 +36,7 @@ camera-lifecycle = { module = "androidx.camera:camera-lifecycle", version.ref = 
 camera-view = { module = "androidx.camera:camera-view", version.ref = "cameraCore" }
 converter-gson = { module = "com.squareup.retrofit2:converter-gson", version.ref = "retrofit" }
 glide = { module = "com.github.bumptech.glide:glide", version.ref = "glide" }
-gradle-v810 = { module = "com.android.tools.build:gradle", version.ref = "gradleVersion" }
+gradle = { module = "com.android.tools.build:gradle", version.ref = "gradle" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
 espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
