@@ -12,7 +12,7 @@ import com.edurole.ibuy.R;
 
 public class UserViewHolder extends RecyclerView.ViewHolder {
     TextView name, status;
-    ImageView imageView;
+    ImageView imageView, icon;
     CardView cont;
     public UserViewHolder(@NonNull View itemView) {
         super(itemView);
@@ -21,5 +21,6 @@ public class UserViewHolder extends RecyclerView.ViewHolder {
         status = itemView.findViewById(R.id.statusView);
         imageView = itemView.findViewById(R.id.pImage);
         cont = itemView.findViewById(R.id.gcard);
+        icon = itemView.findViewById(R.id.icon);
     }
 }
