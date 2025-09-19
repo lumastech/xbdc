@@ -283,4 +283,17 @@
         <item>All</item>
     </string-array>
 
+    <string-array name="allow_roles">
+        <item>Administrator</item>
+        <item>ICT department</item>
+        <item>Financial administrator</item>
+        <item>Data Spacialist</item>
+        <item>Operations Manager</item>
+        <item>Warehouse Supervisor</item>
+        <item>Receiving Clerk</item>
+        <item>Dispatch Clerk</item>
+        <item>Warehouse Associate</item>
+        <item>Buyer</item>
+    </string-array>
+
 </resources>
