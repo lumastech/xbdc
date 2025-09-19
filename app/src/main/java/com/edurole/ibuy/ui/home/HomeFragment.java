@@ -19,6 +19,9 @@ import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
 
+import java.util.Arrays;
+import java.util.List;
+
 public class HomeFragment extends Fragment {
     View growersBtn, bookingsBtn, baleWarehouseReclassifyBtn;
     View cropsSyncBtn, contractSyncBtn, banksSyncBtn, dispatchBtn, dispatchReceiveBtn;
@@ -80,7 +83,9 @@ public class HomeFragment extends Fragment {
         baleGradingBtn = view.findViewById(R.id.bale_grading_btn);
         baleArbitrationBtn = view.findViewById(R.id.bale_arbitration_btn);
 
-        if (utility.readFile("role").equals("1000")){
+        List<String> allowRoles = Arrays.asList(getResources().getStringArray(R.array.allow_roles));
+
+        if (allowRoles.contains(utility.readFile("role"))){
             rowOne.setVisibility(View.VISIBLE);
             rowTwo.setVisibility(View.VISIBLE);
             rowOne.setVisibility(View.VISIBLE);
