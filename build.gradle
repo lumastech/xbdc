@@ -15,9 +15,8 @@ buildscript {
 
     dependencies {
         // Android Gradle Plugin 4.1.0 or later supported
-        classpath(libs.gradle.v810)
+        classpath(libs.gradle)
         classpath(libs.objectbox.processor)
         classpath("io.objectbox:objectbox-gradle-plugin:$objectboxVersion")
-
     }
 }
