@@ -247,12 +247,12 @@ public class ViewGrowerFragment extends Fragment {
         ColorStateList colorStateList = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.green));
 
         // if crop is not empty and crop.Season=2025, set ucrop button outline and icon green
-        if (crop != null && crop.Season.equals(curreYear)) {
+        if (crop != null && crop.Season != null && crop.Season.equals(curreYear)) {
             uCrop.setIconTint(colorStateList);
             uCrop.setStrokeColor(colorStateList);
         }
 
-        if (contract != null && contract.Season.equals(curreYear)) {
+        if (contract != null && contract.Season != null && contract.Season.equals(curreYear)) {
             uContract.setIconTint(colorStateList);
             uContract.setStrokeColor(colorStateList);
         }
