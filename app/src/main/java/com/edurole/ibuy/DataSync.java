@@ -31,6 +31,7 @@ import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.Models.User_;
 
 import java.io.File;
+import java.time.Year;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -651,6 +652,27 @@ public class DataSync {
 
     // store user
     public void putData(User item){
+
+        String qr = "";
+        if (item.uid != null){
+            qr = item.uid;
+        }else {
+            qr = item.nrc;
+        }
+
+        Crop crop = getCrop(qr);
+        Contract contract = getContract(qr);
+
+        String curreYear = "2025";
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            curreYear  = String.valueOf(Year.now().getValue());
+        }
+
+        if ((crop != null && crop.Season != null && crop.Season.equals(curreYear)) && (contract != null && contract.Season != null && contract.Season.equals(curreYear))) {
+            item.updated = curreYear;
+        }else {
+            item.updated = "0";
+        }
         userBox.put(item);
         if (item.sync_status.equals("Local")){
             this.syncGrowers();
@@ -785,23 +807,7 @@ public class DataSync {
                             utility.logout();
                             return;
                         }
-                        if (response.body() != null && response.body().getGrowers() !=null && !response.body().getGrowers().isEmpty()) {
-                            // userBox.removeAll(); // remove all growers local data so that we don't have duplicates
-                            try {
-                                Query<User> query = userBox.query(User_.sync_status.equal("Synced")).build();
-                                query.remove();
-                                query.close();
-                            } catch (Exception ignored){}
 
-                            for (Grower grower: response.body().getGrowers()){
-                                User query = userBox.query(User_.nrc.equal(grower.GovernmentID)).build().findFirst();
-                                if (query == null) {  // Skill local data pending update.
-                                    User user = new User(grower);
-                                    user.sync_status = "Synced";
-                                    putData(user);
-                                }
-                            }
-                        }
 
                         // update local crops
                         if (response.body() != null && response.body().getCrops() !=null && !response.body().getCrops().isEmpty()){
@@ -876,6 +882,24 @@ public class DataSync {
                                 putData(club);
                             }
                         }
+
+                        if (response.body() != null && response.body().getGrowers() !=null && !response.body().getGrowers().isEmpty()) {
+                            // userBox.removeAll(); // remove all growers local data so that we don't have duplicates
+                            try {
+                                Query<User> query = userBox.query(User_.sync_status.equal("Synced")).build();
+                                query.remove();
+                                query.close();
+                            } catch (Exception ignored){}
+
+                            for (Grower grower: response.body().getGrowers()){
+                                User query = userBox.query(User_.nrc.equal(grower.GovernmentID)).build().findFirst();
+                                if (query == null) {  // Skill local data pending update.
+                                    User user = new User(grower);
+                                    user.sync_status = "Synced";
+                                    putData(user);
+                                }
+                            }
+                        }
                     }
                 }
 
@@ -922,11 +946,17 @@ public class DataSync {
     }
 
     public Crop getCrop(String item) {
+
+        User user = getGrower(item);
+        if(user != null && user.uid != null){
+            item = user.uid;
+        }
+
         Crop res = null;
         try {
-            item = item.replace("/", "-");
+            String nrc = item.replace("/", "-");
             // Query for the Crop with the specified ID
-            Query<Crop> query = cropBox.query(Crop_.UID.equal(item).or(Crop_.nrc.equal(item))).build();
+            Query<Crop> query = cropBox.query(Crop_.nrc.equal(item).or(Crop_.nrc.equal(nrc)).or(Crop_.UID.equal(item))).build();
             List<Crop> results = query.find();
             query.close();
 
@@ -946,11 +976,17 @@ public class DataSync {
     }
 
     public Contract getContract(String item) {
+
+        User user = getGrower(item);
+        if(user != null && user.uid != null){
+            item = user.uid;
+        }
+
         Contract res = null;
         try {
-            item = item.replace("/", "-");
+            String nrc = item.replace("/", "-");
             // Query for the Contract with the specified ID
-            Query<Contract> query = contractBox.query(Contract_.GrowerID.equal(item).or(Contract_.nrc.equal(item))).build();
+            Query<Contract> query = contractBox.query(Contract_.nrc.equal(item).or(Contract_.nrc.equal(nrc)).or(Contract_.GrowerID.equal(item))).build();
             List<Contract> results = query.find();
             query.close();
 
@@ -1118,7 +1154,7 @@ public class DataSync {
     public User getGrower(String nrc) {
         String str = nrc.replace("/", "-");
         if (nrc == null) return null;
-        return userBox.query(User_.nrc.equal(nrc).or(User_.nrc.equal(str))).build().findFirst();
+        return userBox.query(User_.nrc.equal(nrc).or(User_.nrc.equal(str)).or(User_.uid.equal(nrc))).build().findFirst();
     }
 
 
