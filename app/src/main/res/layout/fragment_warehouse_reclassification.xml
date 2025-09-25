@@ -92,7 +92,7 @@
                             android:layout_marginBottom="10dp"
                             android:background="@drawable/bg_outline"
                             android:hint="BaleID"
-                            android:enabled="true"
+                            android:enabled="false"
                             android:inputType="text"
                             android:padding="10dp"
                             android:textColorHint="@color/input_login_hint" />
