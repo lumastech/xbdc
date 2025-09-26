@@ -11,16 +11,21 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.edurole.ibuy.R;
 
 public class UserViewHolder extends RecyclerView.ViewHolder {
-    TextView name, status;
+    TextView name, contract, crop, input, bank, profile, nrc;
     ImageView imageView, icon;
     CardView cont;
     public UserViewHolder(@NonNull View itemView) {
         super(itemView);
 
         name = itemView.findViewById(R.id.nameView);
-        status = itemView.findViewById(R.id.statusView);
         imageView = itemView.findViewById(R.id.pImage);
         cont = itemView.findViewById(R.id.gcard);
         icon = itemView.findViewById(R.id.icon);
+        contract = itemView.findViewById(R.id.contractView);
+        crop = itemView.findViewById(R.id.cropView);
+        input = itemView.findViewById(R.id.inputView);
+        bank = itemView.findViewById(R.id.bankView);
+        profile = itemView.findViewById(R.id.profileView);
+        nrc = itemView.findViewById(R.id.nrcView);
     }
 }
