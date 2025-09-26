@@ -162,22 +162,23 @@
                         android:gravity="center">
 
                         <!-- Input Button -->
+
+                        <!-- Input Button -->
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/vinput"
                             style="@style/Widget.Material3.Button.OutlinedButton"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginHorizontal="4dp"
+                            android:paddingHorizontal="8dp"
                             android:text="Input"
                             android:textAppearance="@style/TextAppearance.Material3.LabelSmall"
                             app:icon="@drawable/outline_category_24"
-                            app:iconTint="@color/green"
+                            app:iconPadding="4dp"
+                            app:iconTint="@color/red"
                             app:strokeColor="@color/red"
-                            android:paddingHorizontal="8dp"
-                            app:strokeWidth="1dp"
-                            app:iconPadding="4dp"/>
+                            app:strokeWidth="1dp" />
 
-                        <!-- Input Button -->
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/vbooking"
                             style="@style/Widget.Material3.Button.OutlinedButton"
@@ -187,8 +188,8 @@
                             android:text="Booking"
                             android:textAppearance="@style/TextAppearance.Material3.LabelSmall"
                             app:icon="@drawable/calendar_check"
-                            app:iconTint="@color/green"
-                            app:strokeColor="@color/green"
+                            app:iconTint="@color/colorAccent"
+                            app:strokeColor="@color/colorAccent"
                             android:paddingHorizontal="8dp"
                             app:strokeWidth="1dp"
                             app:iconPadding="4dp"/>
@@ -203,8 +204,8 @@
                             android:text="Visitation"
                             android:textAppearance="@style/TextAppearance.Material3.LabelSmall"
                             app:icon="@drawable/outline_category_24"
-                            app:iconTint="@color/green"
-                            app:strokeColor="@color/green"
+                            app:iconTint="@color/colorAccent"
+                            app:strokeColor="@color/colorAccent"
                             android:paddingHorizontal="8dp"
                             app:strokeWidth="1dp"
                             app:iconPadding="4dp"/>
