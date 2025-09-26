@@ -172,7 +172,7 @@
                             android:textAppearance="@style/TextAppearance.Material3.LabelSmall"
                             app:icon="@drawable/outline_category_24"
                             app:iconTint="@color/green"
-                            app:strokeColor="@color/green"
+                            app:strokeColor="@color/red"
                             android:paddingHorizontal="8dp"
                             app:strokeWidth="1dp"
                             app:iconPadding="4dp"/>
