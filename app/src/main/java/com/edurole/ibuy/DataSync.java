@@ -78,7 +78,7 @@ public class DataSync {
             syncGrowers();
             syncClubs();
             getData();
-            syncInputType();
+//            syncInputType();
             syncGrades();
             fileUpload();
             utility.progressBar(false);
@@ -95,9 +95,9 @@ public class DataSync {
             if (clubBox.isEmpty()) {
                 syncClubs();
             }
-            if (inputTypeBox.isEmpty()) {
-                syncInputType();
-            }
+//            if (inputTypeBox.isEmpty()) {
+//                syncInputType();
+//            }
 
             if (gradeBox.isEmpty()) {
                 syncGrades();
@@ -578,8 +578,6 @@ public class DataSync {
     }
 
     public Input getInputByName(String nrcFilter, String filter) {
-        Log.w("dwdwd", "filter : " + nrcFilter);
-        Log.w("dwdwd", "filter : " + filter);
         Input list = new Input();
         Query<Input> query = null;
         try {
@@ -598,6 +596,34 @@ public class DataSync {
         } catch (Exception e) {
             Log.e("DB", "Error querying user", e);
             list = new Input();
+        }
+        return list;
+    }
+
+    public Input validateInput(String item) {
+        User user = getGrower(item);
+        if(user != null && user.uid != null){
+            item = user.uid;
+        }
+
+        String curreYear = "2025";
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            curreYear  = String.valueOf(Year.now().getValue());
+        }
+
+        Input list = null;
+        Query<Input> query = null;
+        try {
+            String nrc = item.replace("/", "-");
+            query = inputBox.query(
+                    Input_.nrc.equal(nrc).or(Input_.nrc.equal(item).or(Input_.GrowerID.equal(item).and(Input_.Season.equal(curreYear))))
+            ).build();
+
+            list = query.findFirst();
+            query.close();
+
+        } catch (Exception e) {
+            Log.e("DB", "Error querying user", e);
         }
         return list;
     }
@@ -662,13 +688,17 @@ public class DataSync {
 
         Crop crop = getCrop(qr);
         Contract contract = getContract(qr);
+        Bank bank = getBank(qr);
 
         String curreYear = "2025";
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             curreYear  = String.valueOf(Year.now().getValue());
         }
 
-        if ((crop != null && crop.Season != null && crop.Season.equals(curreYear)) && (contract != null && contract.Season != null && contract.Season.equals(curreYear))) {
+        if ((crop != null && crop.Season != null && crop.Season.equals(curreYear))
+                && (contract != null && contract.Season != null && contract.Season.equals(curreYear))
+                && (bank != null)
+                && validateInput(qr) != null) {
             item.updated = curreYear;
         }else {
             item.updated = "0";
@@ -1006,11 +1036,17 @@ public class DataSync {
     }
 
     public Bank getBank(String item) {
+        User user = getGrower(item);
+        if(user != null && user.uid != null){
+            item = user.uid;
+        }
+
+
         Bank res = null;
         try {
-            item = item.replace("/", "-");
+            String nrc = item.replace("/", "-");
             // Query for the bank with the specified ID
-            Query<Bank> query = bankBox.query(Bank_.GrowerID.equal(item).or(Bank_.nrc.equal(item))).build();
+            Query<Bank> query = bankBox.query(Bank_.GrowerID.equal(item).or(Bank_.nrc.equal(item)).or(Bank_.nrc.equal(nrc))).build();
             List<Bank> results = query.find();
             query.close();
 
