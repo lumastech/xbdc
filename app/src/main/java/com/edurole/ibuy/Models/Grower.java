@@ -33,6 +33,9 @@ public class Grower {
     public String role = "0";
     public String club = "";
     public String updated = null;
+    public String profile = null;
+    public String nrcImage = null;
+    public String nrcBackImage = null;
     
     public List<Contract> contracts = new ArrayList<>();
     public List<Input> inputs = new ArrayList<>();
