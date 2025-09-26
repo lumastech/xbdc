@@ -42,6 +42,7 @@ import android.widget.RadioGroup;
 import android.widget.Spinner;
 import android.widget.Toast;
 
+import com.bumptech.glide.Glide;
 import com.edurole.ibuy.DataSync;
 import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.NavListener;
@@ -358,6 +359,18 @@ public class EditGrowerFragment extends Fragment {
 //            }
             if (user.club != null) {
                 clubSpinner.setSelection(clubsAdapter.getPosition(user.club));
+            }
+
+            if (user.profile != null){
+                Glide.with(context).load(user.profile).into(IVPreviewImage);
+            }
+
+            if (user.nrcBackImage != null){
+                Glide.with(context).load(user.nrcBackImage).into(idImage);
+            }
+
+            if (user.nrcImage != null){
+                Glide.with(context).load(user.nrcImage).into(idImageFront);
             }
 
             loadUserImages();
