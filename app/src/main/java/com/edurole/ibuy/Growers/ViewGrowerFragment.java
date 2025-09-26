@@ -51,7 +51,7 @@ public class ViewGrowerFragment extends Fragment {
 
     private View uGrower, cropCont, bankCont, contractCont, aCrop, aContract,
             aBank, cropNodata, bankNodata, contactNodata, updateCrop, updateContract, updateBank, vbooking, uInspection;
-    private MaterialButton uCrop, uContract, uBank;
+    private MaterialButton uCrop, uContract, uBank, vInput;
 
     // Declare TextView variables
     private TextView cropYear;
@@ -73,8 +73,6 @@ public class ViewGrowerFragment extends Fragment {
     private TextView tvBranchCode;
     private TextView tvAccountNo;
     private TextView tvBtvsyncStatus;
-
-    View vInput;
 
     ImageView tvProfileImage;
     private User user;
@@ -260,6 +258,11 @@ public class ViewGrowerFragment extends Fragment {
         if (bank != null) {
             uBank.setIconTint(colorStateList);
             uBank.setStrokeColor(colorStateList);
+        }
+
+        if (dataSync.validateInput(user.uid == null ? user.nrc : user.uid) != null) {
+            vInput.setIconTint(colorStateList);
+            vInput.setStrokeColor(colorStateList);
         }
 
         if (user.status != null && user.status.equals("Suspended")) {
