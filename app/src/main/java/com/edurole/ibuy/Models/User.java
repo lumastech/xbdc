@@ -33,6 +33,10 @@ public class User {
     public String dob = null;
     public String club = null;
     public String updated = null;
+    public String profile = null;
+    public String nrcImage = null;
+    public String nrcBackImage = null;
+
 
     public User() {
         this.sync_status = "Local";
@@ -59,6 +63,9 @@ public class User {
         this.dob = grower.DateOfBirth;
         this.club = grower.club;
         this.updated = grower.updated;
+        this.profile = grower.profile;
+        this.nrcImage = grower.nrcImage;
+        this.nrcBackImage = grower.nrcBackImage;
     }
 
     public String getSync_status() {
