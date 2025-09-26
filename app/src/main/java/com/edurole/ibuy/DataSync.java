@@ -584,7 +584,7 @@ public class DataSync {
             if (filter != null && !filter.isEmpty() && nrcFilter != null && !nrcFilter.isEmpty()) {
                 String nrc = nrcFilter.replace("/", "-");
                 query = inputBox.query(
-                        Input_.nrc.equal(nrc).and(Input_.InputName.equal(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                        Input_.nrc.equal(nrc).or(Input_.GrowerID.equal(nrc)).and(Input_.InputName.equal(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
                 ).build();
 
                 list = query.findFirst();
@@ -602,6 +602,7 @@ public class DataSync {
 
     public Input validateInput(String item) {
         User user = getGrower(item);
+        String nrc = item.replace("/", "-");;
         if(user != null && user.uid != null){
             item = user.uid;
         }
@@ -614,7 +615,6 @@ public class DataSync {
         Input list = null;
         Query<Input> query = null;
         try {
-            String nrc = item.replace("/", "-");
             query = inputBox.query(
                     Input_.nrc.equal(nrc).or(Input_.nrc.equal(item).or(Input_.GrowerID.equal(item).and(Input_.Season.equal(curreYear))))
             ).build();
@@ -679,26 +679,45 @@ public class DataSync {
     // store user
     public void putData(User item){
 
-        String qr = "";
-        if (item.uid != null){
-            qr = item.uid;
-        }else {
-            qr = item.nrc;
+        String nrc = item.uid;
+        boolean valid = true;
+        if (nrc == null){
+            nrc = item.nrc;
         }
-
-        Crop crop = getCrop(qr);
-        Contract contract = getContract(qr);
-        Bank bank = getBank(qr);
 
         String curreYear = "2025";
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             curreYear  = String.valueOf(Year.now().getValue());
         }
 
-        if ((crop != null && crop.Season != null && crop.Season.equals(curreYear))
-                && (contract != null && contract.Season != null && contract.Season.equals(curreYear))
-                && (bank != null)
-                && validateInput(qr) != null) {
+        Crop crop = getCrop(nrc);
+        if (!(crop != null && crop.Season != null && crop.Season.equals(curreYear))){
+            valid = false;
+        }
+
+        if (validateInput(nrc) == null){
+            valid = false;
+        }
+
+        Contract contract = getContract(nrc);
+        if (!(contract != null && contract.Season != null && contract.Season.equals(curreYear))){
+            valid = false;
+        }
+
+        Bank bank = getBank(nrc);
+        if (bank == null){
+            valid = false;
+        }
+
+        if (item.profile == null){
+            valid = false;
+        }
+
+        if (item.nrcImage == null || item.nrcBackImage == null){
+            valid = false;
+        }
+
+        if (valid){
             item.updated = curreYear;
         }else {
             item.updated = "0";
@@ -833,6 +852,7 @@ public class DataSync {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
                     if (response.isSuccessful()){
+
                         if (response.body() != null && Objects.equals(response.body().getMessage(), "Unauthorized")) {
                             utility.logout();
                             return;
@@ -841,7 +861,6 @@ public class DataSync {
 
                         // update local crops
                         if (response.body() != null && response.body().getCrops() !=null && !response.body().getCrops().isEmpty()){
-                            // cropBox.removeAll(); // remove all Crop local data so that we don't have duplicates
                             try {
                                 Query<Crop> query = cropBox.query(Crop_.sync_status.equal("Synced")).build();
                                 query.remove();
@@ -855,7 +874,6 @@ public class DataSync {
 
                         //update local Contracts
                         if (response.body() != null && response.body().getContracts() !=null && !response.body().getContracts().isEmpty()){
-                            // contractBox.removeAll(); // remove all Contracts local data so that we don't have duplicates
                             try {
                                 Query<Contract> query = contractBox.query(Contract_.sync_status.equal("Synced")).build();
                                 query.remove();
@@ -870,7 +888,6 @@ public class DataSync {
 
                         //update local banks
                         if (response.body() != null && response.body().getBanks() !=null && !response.body().getBanks().isEmpty()){
-                            // bankBox.removeAll(); // remove all Banks local data so that we don't have duplicates
                             try {
                                 Query<Bank> query = bankBox.query(Bank_.sync_status.equal("Synced")).build();
                                 query.remove();
@@ -885,7 +902,6 @@ public class DataSync {
 
                         //update local inputs
                         if (response.body() != null && response.body().getInputs() !=null && !response.body().getInputs().isEmpty()){
-                            // inputBox.removeAll(); // remove all Banks local data so that we don't have duplicates
                             try {
                                 Query<Input> query = inputBox.query(Input_.sync_status.equal("Synced")).build();
                                 query.remove();
@@ -914,7 +930,6 @@ public class DataSync {
                         }
 
                         if (response.body() != null && response.body().getGrowers() !=null && !response.body().getGrowers().isEmpty()) {
-                            // userBox.removeAll(); // remove all growers local data so that we don't have duplicates
                             try {
                                 Query<User> query = userBox.query(User_.sync_status.equal("Synced")).build();
                                 query.remove();
@@ -976,6 +991,7 @@ public class DataSync {
     }
 
     public Crop getCrop(String item) {
+        String nrc = item.replace("/", "-");
 
         User user = getGrower(item);
         if(user != null && user.uid != null){
@@ -984,7 +1000,6 @@ public class DataSync {
 
         Crop res = null;
         try {
-            String nrc = item.replace("/", "-");
             // Query for the Crop with the specified ID
             Query<Crop> query = cropBox.query(Crop_.nrc.equal(item).or(Crop_.nrc.equal(nrc)).or(Crop_.UID.equal(item))).build();
             List<Crop> results = query.find();
@@ -1006,6 +1021,7 @@ public class DataSync {
     }
 
     public Contract getContract(String item) {
+        String nrc = item.replace("/", "-");
 
         User user = getGrower(item);
         if(user != null && user.uid != null){
@@ -1014,7 +1030,6 @@ public class DataSync {
 
         Contract res = null;
         try {
-            String nrc = item.replace("/", "-");
             // Query for the Contract with the specified ID
             Query<Contract> query = contractBox.query(Contract_.nrc.equal(item).or(Contract_.nrc.equal(nrc)).or(Contract_.GrowerID.equal(item))).build();
             List<Contract> results = query.find();
@@ -1036,6 +1051,7 @@ public class DataSync {
     }
 
     public Bank getBank(String item) {
+        String nrc = item.replace("/", "-");
         User user = getGrower(item);
         if(user != null && user.uid != null){
             item = user.uid;
@@ -1044,7 +1060,6 @@ public class DataSync {
 
         Bank res = null;
         try {
-            String nrc = item.replace("/", "-");
             // Query for the bank with the specified ID
             Query<Bank> query = bankBox.query(Bank_.GrowerID.equal(item).or(Bank_.nrc.equal(item)).or(Bank_.nrc.equal(nrc))).build();
             List<Bank> results = query.find();
@@ -1189,7 +1204,6 @@ public class DataSync {
 
     public User getGrower(String nrc) {
         String str = nrc.replace("/", "-");
-        if (nrc == null) return null;
         return userBox.query(User_.nrc.equal(nrc).or(User_.nrc.equal(str)).or(User_.uid.equal(nrc))).build().findFirst();
     }
 
