@@ -466,9 +466,14 @@ public class ViewGrowerFragment extends Fragment {
             phone2.setText((user.getPhone() != null ? user.getPhone() : "No phone"));
             email2.setText((user.getEmail() != null ? user.getEmail() : "No email"));
 
-            String initial = user.getName().replace(" ", "+");
-            initial = initial.replace("++", "+");
-            Glide.with(context).load("https://ui-avatars.com/api/?name="+initial+"&background=random&length=2&rounded=true&font-size=0.33").into(tvProfileImage);
+            if(user.profile != null){
+                Glide.with(context).load(user.profile).into(tvProfileImage);
+            } else {
+                String initial = user.getName().replace(" ", "+");
+                initial = initial.replace("++", "+");
+                Glide.with(context).load("https://ui-avatars.com/api/?name="+initial+"&background=random&length=2&rounded=true&font-size=0.33").into(tvProfileImage);
+            }
+
 
         }else {
             Toast.makeText(context, "no user found!", Toast.LENGTH_SHORT).show();
