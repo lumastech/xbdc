@@ -2,6 +2,7 @@ package com.edurole.ibuy.Growers;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -46,14 +47,24 @@ public class UserAdapter extends RecyclerView.Adapter<UserViewHolder> {
     @Override
     public void onBindViewHolder(@NonNull UserViewHolder holder, int position) {
         User user = users.get(position);
-        String nrc = user.nrc;
+        String nrc = user.uid;
+        boolean valid = true;
         if (nrc == null){
-            nrc = user.uid;
+            nrc = user.nrc;
         }
-        String initial = users.get(position).getName().replace(" ", "+");
-        initial = initial.replace("++", "+");
-        holder.name.setText(users.get(position).getName());
-        Glide.with(context).load("https://ui-avatars.com/api/?name="+initial+"&background=random&length=2&rounded=true&font-size=0.33").into(holder.imageView);
+
+
+        Drawable checkIcon = context.getResources().getDrawable(R.drawable.baseline_check_24);
+        Drawable closeIcon = context.getResources().getDrawable(R.drawable.baseline_close_24);
+
+        if (user.profile != null){
+            Glide.with(context).load(user.profile).into(holder.imageView);
+        }else {
+            String initial = users.get(position).getName().replace(" ", "+");
+            initial = initial.replace("++", "+");
+            holder.name.setText(users.get(position).getName());
+            Glide.with(context).load("https://ui-avatars.com/api/?name=" + initial + "&background=random&length=2&rounded=true&font-size=0.33").into(holder.imageView);
+        }
 
         String curreYear = "2025";
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -62,48 +73,52 @@ public class UserAdapter extends RecyclerView.Adapter<UserViewHolder> {
 
         Crop crop = dataSync.getCrop(nrc);
         if (crop != null && crop.Season != null && crop.Season.equals(curreYear)){
-            holder.crop.setCompoundDrawables(null, null, context.getResources().getDrawable(R.drawable.baseline_check_24), null);
+            holder.crop.setCompoundDrawablesWithIntrinsicBounds(checkIcon, null, null, null);
         }else {
-            holder.crop.setCompoundDrawables(null, null, context.getResources().getDrawable(R.drawable.baseline_close_24), null);
+            holder.crop.setCompoundDrawablesWithIntrinsicBounds(closeIcon, null, null, null);
+            valid = false;
         }
 
-        Input input = dataSync.validateInput(nrc);
-        if (input != null){
-            holder.crop.setCompoundDrawables(null, null, context.getResources().getDrawable(R.drawable.baseline_check_24), null);
+//        Input input = dataSync.validateInput(nrc);
+        if (dataSync.validateInput(nrc) != null){
+            holder.input.setCompoundDrawablesWithIntrinsicBounds(checkIcon, null, null, null);
         }else {
-            holder.crop.setCompoundDrawables(null, null, context.getResources().getDrawable(R.drawable.baseline_close_24), null);
+            holder.input.setCompoundDrawablesWithIntrinsicBounds(closeIcon, null, null, null);
+            valid = false;
         }
 
         Contract contract = dataSync.getContract(nrc);
         if (contract != null && contract.Season != null && contract.Season.equals(curreYear)){
-            holder.contract.setCompoundDrawables(null, null, context.getResources().getDrawable(R.drawable.baseline_check_24), null);
+            holder.contract.setCompoundDrawablesWithIntrinsicBounds(checkIcon, null, null, null);
         }else {
-            holder.contract.setCompoundDrawables(null, null, context.getResources().getDrawable(R.drawable.baseline_close_24), null);
+            holder.contract.setCompoundDrawablesWithIntrinsicBounds(closeIcon, null, null, null);
+            valid = false;
         }
 
         Bank bank = dataSync.getBank(nrc);
         if (bank != null){
-            holder.bank.setCompoundDrawables(null, null, context.getResources().getDrawable(R.drawable.baseline_check_24), null);
+            holder.bank.setCompoundDrawablesWithIntrinsicBounds(checkIcon, null, null, null);
         }else {
-            holder.bank.setCompoundDrawables(null, null, context.getResources().getDrawable(R.drawable.baseline_close_24), null);
+            holder.bank.setCompoundDrawablesWithIntrinsicBounds(closeIcon, null, null, null);
+            valid = false;
         }
 
         if (user.profile != null){
-            holder.profile.setCompoundDrawables(null, null, context.getResources().getDrawable(R.drawable.baseline_check_24), null);
+            holder.profile.setCompoundDrawablesWithIntrinsicBounds(checkIcon, null, null, null);
         }else {
-            holder.profile.setCompoundDrawables(null, null, context.getResources().getDrawable(R.drawable.baseline_close_24), null);
+            holder.profile.setCompoundDrawablesWithIntrinsicBounds(closeIcon, null, null, null);
+            valid = false;
         }
 
         if (user.nrcImage != null || user.nrcBackImage != null){
-            holder.nrc.setCompoundDrawables(null, null, context.getResources().getDrawable(R.drawable.baseline_check_24), null);
+            holder.nrc.setCompoundDrawablesWithIntrinsicBounds(checkIcon, null, null, null);
         }else {
-            holder.nrc.setCompoundDrawables(null, null, context.getResources().getDrawable(R.drawable.baseline_close_24), null);
+            holder.nrc.setCompoundDrawablesWithIntrinsicBounds(closeIcon, null, null, null);
+            valid = false;
+
         }
 
-
-
-        // (users.get(position).updated == null || users.get(position).updated.equals("0")) && !users.get(position).sync_status.equals("Local")
-        if (users.get(position).updated != null && users.get(position).updated.equals(curreYear)){
+        if (valid){
             holder.name.setTextColor(context.getResources().getColor(R.color.colorAccent));
             holder.cont.setBackgroundTintList(context.getResources().getColorStateList(R.color.green_100));
             holder.icon.setColorFilter(context.getResources().getColor(R.color.green));
@@ -112,6 +127,7 @@ public class UserAdapter extends RecyclerView.Adapter<UserViewHolder> {
             holder.cont.setBackgroundTintList(context.getResources().getColorStateList(R.color.red_100));
             holder.icon.setColorFilter(context.getResources().getColor(R.color.red));
         }
+
         holder.cont.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
