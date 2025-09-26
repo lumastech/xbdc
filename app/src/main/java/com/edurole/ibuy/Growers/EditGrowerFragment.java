@@ -361,17 +361,17 @@ public class EditGrowerFragment extends Fragment {
                 clubSpinner.setSelection(clubsAdapter.getPosition(user.club));
             }
 
-            if (user.profile != null){
-                Glide.with(context).load(user.profile).into(IVPreviewImage);
-            }
-
-            if (user.nrcBackImage != null){
-                Glide.with(context).load(user.nrcBackImage).into(idImage);
-            }
-
-            if (user.nrcImage != null){
-                Glide.with(context).load(user.nrcImage).into(idImageFront);
-            }
+//            if (user.profile != null){
+//                Glide.with(context).load(user.profile).into(IVPreviewImage);
+//            }
+//
+//            if (user.nrcBackImage != null){
+//                Glide.with(context).load(user.nrcBackImage).into(idImage);
+//            }
+//
+//            if (user.nrcImage != null){
+//                Glide.with(context).load(user.nrcImage).into(idImageFront);
+//            }
 
             loadUserImages();
         }

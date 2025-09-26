@@ -57,14 +57,14 @@ public class UserAdapter extends RecyclerView.Adapter<UserViewHolder> {
         Drawable checkIcon = context.getResources().getDrawable(R.drawable.baseline_check_24);
         Drawable closeIcon = context.getResources().getDrawable(R.drawable.baseline_close_24);
 
-        if (user.profile != null){
-            Glide.with(context).load(user.profile).into(holder.imageView);
-        }else {
-            String initial = users.get(position).getName().replace(" ", "+");
-            initial = initial.replace("++", "+");
-            holder.name.setText(users.get(position).getName());
-            Glide.with(context).load("https://ui-avatars.com/api/?name=" + initial + "&background=random&length=2&rounded=true&font-size=0.33").into(holder.imageView);
-        }
+        String initial = users.get(position).getName().replace(" ", "+");
+        initial = initial.replace("++", "+");
+        holder.name.setText(users.get(position).getName());
+        Glide.with(context).load("https://ui-avatars.com/api/?name=" + initial + "&background=random&length=2&rounded=true&font-size=0.33").into(holder.imageView);
+//        if (user.profile != null){
+//            Glide.with(context).load(user.profile).into(holder.imageView);
+//        }else {
+//        }
 
         String curreYear = "2025";
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
