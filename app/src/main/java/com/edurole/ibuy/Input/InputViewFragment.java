@@ -16,7 +16,9 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.edurole.ibuy.DataSync;
+import com.edurole.ibuy.Models.Grower;
 import com.edurole.ibuy.Models.Input;
+import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
@@ -62,18 +64,19 @@ public class InputViewFragment extends Fragment {
         context = getContext();
         utility = new Utility(context);
         dataSync = new DataSync(context);
+        User grower = Utility.selectedGrower;
 
         noData = view.findViewById(R.id.input_no_data);
         add_input = view.findViewById(R.id.add_input);
 
 
-        if (Utility.selectedGrower != null){
-            String sid = Utility.selectedGrower.nrc;
+        if (grower != null){
+            String sid = grower.uid;
             inputList = dataSync.getInput(sid);
 
             // if we did not find item by grower id, we attempt to find it by nrc. in this case, it is most likely that is a local data.
             if (inputList == null || inputList.isEmpty()){
-                inputList = dataSync.getInput(Utility.selectedGrower.nrc);
+                inputList = dataSync.getInput(grower.nrc);
             }
         }
         // Initialize RecyclerView
