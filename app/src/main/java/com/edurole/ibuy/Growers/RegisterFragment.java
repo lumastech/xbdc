@@ -63,6 +63,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import java.util.regex.Pattern;
 
 
 public class RegisterFragment extends Fragment {
@@ -394,7 +395,7 @@ public class RegisterFragment extends Fragment {
         utility.removeError(countryEdit);
         dobEdit.setError(null);
 
-        if (nrcEdit.getText().toString().isEmpty()) {
+        if (nrcEdit.getText().toString().isEmpty() || !validateNRC(nrcEdit.getText().toString())) {
             isValid = false;
             utility.setError(nrcEdit);
         }
@@ -490,8 +491,22 @@ public class RegisterFragment extends Fragment {
         return isValid;
     }
 
+    // NRC VALIDATOR
+    public static boolean validateNRC(String nrc) {
+        if (nrc == null) {
+            return false;
+        }
+
+        nrc = nrc.replace("/", "-");
+
+        // Single regex using character classes for the variable lengths
+        // Last digit must be 1, 2, or 3: [1-3]
+        String regex = "^\\d{6,7}-\\d{2,3}-[1-3]$";
+        return Pattern.matches(regex, nrc);
+    }
+
     private void imageChooser() {
-        if (nrcEdit.getText().toString().isEmpty()) {
+        if (nrcEdit.getText().toString().isEmpty() || !validateNRC(nrcEdit.getText().toString())) {
             nrcEdit.setError("Enter (NRC or Passport Number or PACRA Number) first!");
             utility.dialog("Enter (NRC or Passport Number or PACRA Number) first!");
             return;
