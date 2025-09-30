@@ -55,6 +55,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginRight="4dp"
                         android:layout_weight="1"
+                        android:textColor="@color/colorAccent"
                         android:drawableRight="@drawable/baseline_close_24"
                         android:text="Contract" />
                     <TextView
@@ -63,6 +64,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginLeft="4dp"
                         android:layout_weight="1"
+                        android:textColor="@color/colorAccent"
                         android:drawableRight="@drawable/baseline_close_24"
                         android:text="Crop" />
                     <TextView
@@ -71,6 +73,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginLeft="4dp"
                         android:layout_weight="1"
+                        android:textColor="@color/colorAccent"
                         android:drawableRight="@drawable/baseline_close_24"
                         android:text="Input" />
                 </LinearLayout>
@@ -84,6 +87,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginRight="4dp"
                         android:layout_weight="1"
+                        android:textColor="@color/colorAccent"
                         android:drawableRight="@drawable/baseline_close_24"
                         android:text="Bank" />
                     <TextView
@@ -92,6 +96,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginLeft="4dp"
                         android:layout_weight="1"
+                        android:textColor="@color/colorAccent"
                         android:drawableRight="@drawable/baseline_close_24"
                         android:text="Profile" />
                     <TextView
@@ -100,6 +105,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginLeft="4dp"
                         android:layout_weight="1"
+                        android:textColor="@color/colorAccent"
                         android:drawableRight="@drawable/baseline_close_24"
                         android:text="NRC" />
                 </LinearLayout>
