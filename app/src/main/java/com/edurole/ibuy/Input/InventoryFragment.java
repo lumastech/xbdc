@@ -132,6 +132,10 @@ public class InventoryFragment extends Fragment {
 
     private void loadInventoryData() {
         List<InputType> itemList = dataSync.getInventory();
+        String curreYear = "2025";
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            curreYear  = String.valueOf(Year.now().getValue());
+        }
 
         for (InputType item : itemList) {
             Input input = (new DataSync(context)).getInputByName(grower.uid, item.InventoryName);
@@ -139,7 +143,7 @@ public class InventoryFragment extends Fragment {
                 input = (new DataSync(context)).getInputByName(grower.nrc, item.InventoryName);
             }
 
-            if (input != null) {
+            if (input != null && input.Season != null && input.Season.equals(curreYear)) {
                 item.quantity = input.Quantity;
             }
             inventoryList.add(item);
