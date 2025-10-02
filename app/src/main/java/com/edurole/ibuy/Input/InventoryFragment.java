@@ -97,7 +97,6 @@ public class InventoryFragment extends Fragment {
                         }
 
                         updated = true;
-
                         dataSync.putData(input);
                     }
                 }
