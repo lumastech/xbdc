@@ -78,7 +78,7 @@ public class DataSync {
             syncGrowers();
             syncClubs();
             getData();
-//            syncInputType();
+            syncInputType();
             syncGrades();
             fileUpload();
             utility.progressBar(false);
@@ -95,9 +95,9 @@ public class DataSync {
             if (clubBox.isEmpty()) {
                 syncClubs();
             }
-//            if (inputTypeBox.isEmpty()) {
-//                syncInputType();
-//            }
+            if (inputTypeBox.isEmpty()) {
+                syncInputType();
+            }
 
             if (gradeBox.isEmpty()) {
                 syncGrades();
@@ -671,8 +671,8 @@ public class DataSync {
 
     public List<InputType> getInventory(){
         List<InputType> list = new ArrayList<>();
-        List<InputType> s = new ArrayList<>();
         list = inputTypeBox.getAll();
+        Log.e("tag", String.valueOf(inputTypeBox.count()));
         return list;
     }
 
@@ -1007,7 +1007,7 @@ public class DataSync {
 
             if (!results.isEmpty()) {
                 res = results.get(0);  // Get the first result
-                Log.d("DB", "Crop found: "+item);
+//                Log.d("DB", "Crop found: "+item);
             } else {
                 Log.d("DB", "No Crop found with ID: "+item);
             }
@@ -1037,7 +1037,7 @@ public class DataSync {
 
             if (!results.isEmpty()) {
                 res = results.get(0);  // Get the first result
-                Log.d("DB", "Contract found: "+item);
+//                Log.d("DB", "Contract found: "+item);
             } else {
                 Log.d("DB", "No Contract found with ID: "+item);
             }
