@@ -8,17 +8,17 @@
         android:title="REFRESH DATA"
         app:showAsAction="never" />
 
-    <item
-        android:id="@+id/action_test"
-        android:orderInCategory="100"
-        android:title="Switch To Test"
-        app:showAsAction="never" />
+<!--    <item-->
+<!--        android:id="@+id/action_test"-->
+<!--        android:orderInCategory="100"-->
+<!--        android:title="Switch To Test"-->
+<!--        app:showAsAction="never" />-->
 
-    <item
-        android:id="@+id/action_prod"
-        android:orderInCategory="100"
-        android:title="Switch To Prod"
-        app:showAsAction="never" />
+<!--    <item-->
+<!--        android:id="@+id/action_prod"-->
+<!--        android:orderInCategory="100"-->
+<!--        android:title="Switch To Prod"-->
+<!--        app:showAsAction="never" />-->
     <item
         android:id="@+id/action_logout"
         android:orderInCategory="100"
