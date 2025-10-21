@@ -405,7 +405,7 @@ public class EditGrowerFragment extends Fragment {
             utility.setError(nrcEdit);
         }
 
-        if (growerNameEdit.getText().toString().isEmpty() && growerNameEdit.getText().toString().split(" ").length > 1) {
+        if (growerNameEdit.getText().toString().isEmpty() || growerNameEdit.getText().toString().split(" ").length < 2) {
             isValid = false;
             growerNameEdit.setError("Enter grower full name!");
             utility.setError(growerNameEdit);
