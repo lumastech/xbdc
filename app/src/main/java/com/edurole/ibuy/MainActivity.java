@@ -110,19 +110,19 @@ public class MainActivity extends AppCompatActivity implements NavListener {
             return true;
         }
 
-        if (item.getItemId() == R.id.action_test) {
-            utility.writeToFile("baseurl", Utility.TEST_URL);
-            testEnv.setVisibility(View.VISIBLE);
-            dataSync.refresh();
-            return true;
-        }
+//        if (item.getItemId() == R.id.action_test) {
+//            utility.writeToFile("baseurl", Utility.TEST_URL);
+//            testEnv.setVisibility(View.VISIBLE);
+//            dataSync.refresh();
+//            return true;
+//        }
 
-        if (item.getItemId() == R.id.action_prod) {
-            utility.writeToFile("baseurl", Utility.PROD_URL);
-            testEnv.setVisibility(View.GONE);
-            dataSync.refresh();
-            return true;
-        }
+//        if (item.getItemId() == R.id.action_prod) {
+//            utility.writeToFile("baseurl", Utility.PROD_URL);
+//            testEnv.setVisibility(View.GONE);
+//            dataSync.refresh();
+//            return true;
+//        }
 
         return super.onOptionsItemSelected(item);
     }
