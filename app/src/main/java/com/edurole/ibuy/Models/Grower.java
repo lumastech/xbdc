@@ -64,6 +64,15 @@ public class Grower {
         this.sync_status = user.sync_status;
         this.DateOfBirth = user.dob;
         this.club = user.club;
+
+        if (user.getFirstName() == null && user.getName() != null) {
+            String name = user.getName();
+            String[] names = name.split(" ");
+
+            this.FirstName = names[0];
+            this.Surname = names[names.length - 1];
+            this.MiddleName = (names.length > 2) ? names[1] : "";
+        }
     }
 
 }
