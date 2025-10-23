@@ -40,9 +40,11 @@ import android.widget.ImageView;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.Spinner;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import com.edurole.ibuy.DataSync;
+import com.edurole.ibuy.LocationHelper;
 import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.ObjectBox;
@@ -66,7 +68,7 @@ import java.util.Objects;
 import java.util.regex.Pattern;
 
 
-public class RegisterFragment extends Fragment {
+public class RegisterFragment extends Fragment implements LocationHelper.LocationListener {
 
     Button BSelectImage;
     Button BSelectImage2;
@@ -103,6 +105,7 @@ public class RegisterFragment extends Fragment {
     private RadioGroup radioGroupGender;
     private RadioButton male;
     private RadioButton female;
+    private Button updateLocation;
     User user = null;
     ArrayList<CharSequence> clubs;
     String gender = "", province = "", district = "", acounttype = "";
@@ -120,6 +123,8 @@ public class RegisterFragment extends Fragment {
     private DataSync dataSync;
     ArrayAdapter<CharSequence> adapter;
     List<String> districtList;
+
+    private LocationHelper locationHelper;
 
     public RegisterFragment() {
         // Required empty public constructor
@@ -151,6 +156,10 @@ public class RegisterFragment extends Fragment {
         user = new User();
         dataSync = new DataSync(context);
 
+        // Initialize LocationHelper
+        locationHelper = new LocationHelper();
+        locationHelper.initialize(this, this, context);
+
         nrcEdit = view.findViewById(R.id.editUID);
         company = view.findViewById(R.id.company);
         individual = view.findViewById(R.id.individual);
@@ -168,6 +177,7 @@ public class RegisterFragment extends Fragment {
         countryEdit = view.findViewById(R.id.countryText);
         dobEdit = view.findViewById(R.id.dob);
         clubSpinner = view.findViewById(R.id.club);
+        updateLocation = view.findViewById(R.id.update_location);
 
         registerBtn = view.findViewById(R.id.buttonSubmitRegistration);
         BSelectImage = view.findViewById(R.id.BSelectImage);
@@ -180,6 +190,10 @@ public class RegisterFragment extends Fragment {
         modalClose = view.findViewById(R.id.modalClose);
         modalYes = view.findViewById(R.id.modalYes);
         modalView = view.findViewById(R.id.modalView);
+
+        updateLocation.setOnClickListener(v -> {
+            locationHelper.getCoordinates();
+        });
 
         modalClose.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -397,6 +411,8 @@ public class RegisterFragment extends Fragment {
 
         if (nrcEdit.getText().toString().isEmpty() || !validateNRC(nrcEdit.getText().toString())) {
             isValid = false;
+            nrcEdit.setError("Enter a valid NRC Number first!");
+            nrcEdit.requestFocus();
             utility.setError(nrcEdit);
         }
 
@@ -453,6 +469,14 @@ public class RegisterFragment extends Fragment {
             utility.dialog("please capture profile and NRC Image!");
         }
 
+        // validate location field
+        if (locationEdit.getText().toString().isEmpty()) {
+            isValid = false;
+            utility.setError(locationEdit);
+            locationEdit.setError("Location is required");
+        }
+
+
         if (dobEdit.getText().toString().isEmpty()) {
             isValid = false;
             utility.setError(dobEdit);
@@ -462,18 +486,16 @@ public class RegisterFragment extends Fragment {
             try {
                 // Parse the date string (adjust the format based on your input)
                 DateTimeFormatter formatter = null; // Adjust pattern
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-                    LocalDate birthDate = LocalDate.parse(dobEdit.getText().toString(), formatter);
-                    LocalDate today = LocalDate.now();
+                formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+                LocalDate birthDate = LocalDate.parse(dobEdit.getText().toString(), formatter);
+                LocalDate today = LocalDate.now();
 
-                    // Calculate age
-                    Period age = Period.between(birthDate, today);
+                // Calculate age
+                Period age = Period.between(birthDate, today);
 
-                    if (age.getYears() < 18) {
-                        dobEdit.setError("You must be at least 18 years old");
-                        isValid = false;
-                    }
+                if (age.getYears() < 18) {
+                    dobEdit.setError("You must be at least 18 years old");
+                    isValid = false;
                 }
 
             } catch (DateTimeParseException e) {
@@ -507,8 +529,8 @@ public class RegisterFragment extends Fragment {
 
     private void imageChooser() {
         if (nrcEdit.getText().toString().isEmpty() || !validateNRC(nrcEdit.getText().toString())) {
-            nrcEdit.setError("Enter (NRC or Passport Number or PACRA Number) first!");
-            utility.dialog("Enter (NRC or Passport Number or PACRA Number) first!");
+            nrcEdit.setError("Enter a valid NRC Number first!");
+            utility.dialog("Enter a valid NRC Number first!");
             return;
         }
         if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.CAMERA)
@@ -644,6 +666,27 @@ public class RegisterFragment extends Fragment {
         } else {
             throw new RuntimeException(context.toString()
                     + " must implement OnFragmentInteractionListener");
+        }
+    }
+
+    @Override
+    public void onLocationReceived(Location location) {
+        // Handle the received location
+        String coord = location.getLatitude() + "," + location.getLongitude();
+        locationEdit.setText(coord);
+    }
+
+    @Override
+    public void onLocationError(String message) {
+        // Handle location errors
+        new Utility(requireContext()).dialog(message);
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        if (locationHelper != null) {
+            locationHelper.cleanup();
         }
     }
 
