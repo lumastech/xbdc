@@ -116,13 +116,15 @@
                 android:layout_weight="1"
                 android:background="@drawable/bg_outline"
                 android:padding="8dp"/>
-            <TextView
+
+            <Button
                 android:id="@+id/update_location"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="UPDATE"
-                android:padding="16dp"
-                android:textSize="8pt"/>
+                android:layout_marginLeft="16dp"
+                android:paddingHorizontal="1dp"
+                android:text="REFRESH"
+                android:textSize="5pt"/>
         </LinearLayout>
 
         <!-- Submit Button -->
