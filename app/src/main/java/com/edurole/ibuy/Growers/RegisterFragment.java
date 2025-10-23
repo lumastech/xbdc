@@ -105,7 +105,6 @@ public class RegisterFragment extends Fragment implements LocationHelper.Locatio
     private RadioGroup radioGroupGender;
     private RadioButton male;
     private RadioButton female;
-    private Button updateLocation;
     User user = null;
     ArrayList<CharSequence> clubs;
     String gender = "", province = "", district = "", acounttype = "";
@@ -177,7 +176,7 @@ public class RegisterFragment extends Fragment implements LocationHelper.Locatio
         countryEdit = view.findViewById(R.id.countryText);
         dobEdit = view.findViewById(R.id.dob);
         clubSpinner = view.findViewById(R.id.club);
-        updateLocation = view.findViewById(R.id.update_location);
+        Button updateLocation = view.findViewById(R.id.update_location);
 
         registerBtn = view.findViewById(R.id.buttonSubmitRegistration);
         BSelectImage = view.findViewById(R.id.BSelectImage);
@@ -217,7 +216,7 @@ public class RegisterFragment extends Fragment implements LocationHelper.Locatio
                 android.R.layout.simple_spinner_item);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         provinceSpinner.setAdapter(adapter);
-        getCoordinates();
+        locationHelper.getCoordinates();
 
         dobEdit.setOnFocusChangeListener(new View.OnFocusChangeListener() {
             @Override
@@ -603,59 +602,6 @@ public class RegisterFragment extends Fragment implements LocationHelper.Locatio
                 }
             }
         }
-    }
-
-    private void getCoordinates() {
-        fusedLocationClient = LocationServices.getFusedLocationProviderClient(context);
-        if (ActivityCompat.checkSelfPermission(context,
-                Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
-                && ActivityCompat.checkSelfPermission(context,
-                Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            ActivityResultLauncher<String[]> locationPermissionRequest = registerForActivityResult(
-                    new ActivityResultContracts.RequestMultiplePermissions(), result -> {
-                        Boolean fineLocationGranted = result.getOrDefault(
-                                Manifest.permission.ACCESS_FINE_LOCATION, false);
-                        Boolean coarseLocationGranted = result.getOrDefault(
-                                Manifest.permission.ACCESS_COARSE_LOCATION, false);
-                        if (fineLocationGranted != null && fineLocationGranted) {
-                            // Precise location access granted.
-                            fusedLocationClient.getLastLocation()
-                                    .addOnSuccessListener((Activity) context, new OnSuccessListener<Location>() {
-                                        @Override
-                                        public void onSuccess(Location location) {
-                                            // Got last known location. In some rare situations this can be null.
-                                            if (location != null) {
-                                                String coord = location.getLatitude() + "," + location.getLongitude();
-                                                locationEdit.setText(coord);
-                                            }
-                                        }
-                                    });
-                        } else if (coarseLocationGranted != null && coarseLocationGranted) {
-                            // Only approximate location access granted.
-                        } else {
-                            utility.dialog("please give the app location permission and enable location");
-                        }
-                    });
-
-            locationPermissionRequest.launch(new String[] {
-                    Manifest.permission.ACCESS_FINE_LOCATION,
-                    Manifest.permission.ACCESS_COARSE_LOCATION
-            });
-
-            return;
-        }
-
-        fusedLocationClient.getLastLocation()
-            .addOnSuccessListener((Activity) context, new OnSuccessListener<Location>() {
-            @Override
-            public void onSuccess(Location location) {
-                // Got last known location. In some rare situations this can be null.
-                if (location != null) {
-                    String coord = location.getLatitude() + "," + location.getLongitude();
-                    locationEdit.setText(coord);
-                }
-            }
-        });
     }
 
     @Override
