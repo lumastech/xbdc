@@ -29,6 +29,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.edurole.ibuy.DataSync;
+import com.edurole.ibuy.LocationHelper;
 import com.edurole.ibuy.Models.Crop;
 import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.NavListener;
@@ -45,7 +46,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-public class CropUpdateFragment extends Fragment {
+public class CropUpdateFragment extends Fragment implements LocationHelper.LocationListener {
 
     Button confirmBtn;
     Context context;
@@ -60,6 +61,7 @@ public class CropUpdateFragment extends Fragment {
     private Spinner cropTypeEdit;
     private FusedLocationProviderClient fusedLocationClient;
     private EditText locationEdit;
+    private LocationHelper locationHelper;
 
     NavListener navListener;
     DataSync dataSync;
@@ -93,6 +95,9 @@ public class CropUpdateFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         context = getContext();
         utility = new Utility(context);
+        // Initialize LocationHelper
+        locationHelper = new LocationHelper();
+        locationHelper.initialize(this, this, context);
         ObjectBox.init(context);
         dataSync = new DataSync(context);
         crop = new Crop();
@@ -160,6 +165,7 @@ public class CropUpdateFragment extends Fragment {
         confirmBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                locationHelper.getCoordinates();
                 if (validateForm()){
                     crop.nrc = nrcEdit.getText().toString().trim();
                     crop.GPS = locationEdit.getText().toString();
@@ -178,11 +184,11 @@ public class CropUpdateFragment extends Fragment {
         });
 
         if (locationEdit.getText().toString().isEmpty()){
-            getCoordinates();
+            locationHelper.getCoordinates();
         }
 
         updateLocation.setOnClickListener(v -> {
-            getCoordinates();
+            locationHelper.getCoordinates();
         });
     }
 
@@ -212,60 +218,14 @@ public class CropUpdateFragment extends Fragment {
             utility.removeError(cropTypeEdit);
         }
 
-        return valid;
-    }
-
-    private void getCoordinates() {
-        fusedLocationClient = LocationServices.getFusedLocationProviderClient(context);
-        if (ActivityCompat.checkSelfPermission(context,
-                Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
-                && ActivityCompat.checkSelfPermission(context,
-                Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            ActivityResultLauncher<String[]> locationPermissionRequest = registerForActivityResult(
-                    new ActivityResultContracts.RequestMultiplePermissions(), result -> {
-                        Boolean fineLocationGranted = result.getOrDefault(
-                                Manifest.permission.ACCESS_FINE_LOCATION, false);
-                        Boolean coarseLocationGranted = result.getOrDefault(
-                                Manifest.permission.ACCESS_COARSE_LOCATION, false);
-                        if (fineLocationGranted != null && fineLocationGranted) {
-                            // Precise location access granted.
-                            fusedLocationClient.getLastLocation()
-                                    .addOnSuccessListener((Activity) context, new OnSuccessListener<Location>() {
-                                        @Override
-                                        public void onSuccess(Location location) {
-                                            // Got last known location. In some rare situations this can be null.
-                                            if (location != null) {
-                                                String coord = location.getLatitude() + "," + location.getLongitude();
-                                                locationEdit.setText(coord);
-                                            }
-                                        }
-                                    });
-                        } else if (coarseLocationGranted != null && coarseLocationGranted) {
-                            // Only approximate location access granted.
-                        } else {
-                            utility.dialog("please give the app location permission and enable location");
-                        }
-                    });
-
-            locationPermissionRequest.launch(new String[] {
-                    Manifest.permission.ACCESS_FINE_LOCATION,
-                    Manifest.permission.ACCESS_COARSE_LOCATION
-            });
-
-            return;
+        if (locationEdit.getText().toString().trim().isEmpty()) {
+            locationEdit.setError("Location is required, please check if you have enabled location and permission!");
+            valid = false;
+        } else {
+            locationEdit.setError(null);
         }
 
-        fusedLocationClient.getLastLocation()
-                .addOnSuccessListener((Activity) context, new OnSuccessListener<Location>() {
-                    @Override
-                    public void onSuccess(Location location) {
-                        // Got last known location. In some rare situations this can be null.
-                        if (location != null) {
-                            String coord = location.getLatitude() + "," + location.getLongitude();
-                            locationEdit.setText(coord);
-                        }
-                    }
-                });
+        return valid;
     }
 
     @Override
@@ -277,6 +237,27 @@ public class CropUpdateFragment extends Fragment {
         } else {
             throw new RuntimeException(context.toString()
                     + " must implement OnFragmentInteractionListener");
+        }
+    }
+
+    @Override
+    public void onLocationReceived(Location location) {
+        // Handle the received location
+        String coord = location.getLatitude() + "," + location.getLongitude();
+        locationEdit.setText(coord);
+    }
+
+    @Override
+    public void onLocationError(String message) {
+        // Handle location errors
+        new Utility(requireContext()).dialog(message);
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        if (locationHelper != null) {
+            locationHelper.cleanup();
         }
     }
 
