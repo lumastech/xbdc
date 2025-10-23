@@ -330,17 +330,30 @@
                         android:ems="10"
                         android:hint="District"
                         android:textAlignment="center" />
-                    <EditText
-                        android:id="@+id/editLocation"
-                        android:gravity="center"
-                        android:layout_width="fill_parent"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:background="@drawable/bg_outline"
-                        android:padding="8dp"
-                        android:ems="10"
-                        android:hint="GPS Location"
-                        android:inputType="text"/>
+                        android:orientation="horizontal">
+                        <EditText
+                            android:id="@+id/editLocation"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Enter GPS Coordinates"
+                            android:inputType="text"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_outline"
+                            android:padding="8dp"/>
+
+                        <Button
+                            android:id="@+id/update_location"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="16dp"
+                            android:paddingHorizontal="1dp"
+                            android:text="REFRESH"
+                            android:textSize="5pt"/>
+                    </LinearLayout>
                     <EditText
                         android:id="@+id/countryText"
                         android:layout_width="fill_parent"

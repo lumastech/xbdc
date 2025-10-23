@@ -44,6 +44,7 @@ import android.widget.Toast;
 
 import com.bumptech.glide.Glide;
 import com.edurole.ibuy.DataSync;
+import com.edurole.ibuy.LocationHelper;
 import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.ObjectBox;
@@ -66,7 +67,7 @@ import java.util.List;
 import java.util.Objects;
 
 
-public class EditGrowerFragment extends Fragment {
+public class EditGrowerFragment extends Fragment implements LocationHelper.LocationListener {
 
     Button BSelectImage;
     Button BSelectImage2;
@@ -121,6 +122,7 @@ public class EditGrowerFragment extends Fragment {
     ArrayAdapter<CharSequence> districtAdapter;
     ArrayAdapter<CharSequence> clubsAdapter;
     List<String> districtList;
+    private LocationHelper locationHelper;
 
     public EditGrowerFragment() {
         // Required empty public constructor
@@ -151,6 +153,9 @@ public class EditGrowerFragment extends Fragment {
         utility = new Utility(context);
         dataSync = new DataSync(context);
         user = Utility.selectedGrower;
+        // Initialize LocationHelper
+        locationHelper = new LocationHelper();
+        locationHelper.initialize(this, this, context);
 
         nrcEdit = view.findViewById(R.id.editUID);
         nrcEdit.setEnabled(false);
@@ -170,6 +175,7 @@ public class EditGrowerFragment extends Fragment {
         countryEdit = view.findViewById(R.id.countryText);
         dobEdit = view.findViewById(R.id.dob);
         clubSpinner = view.findViewById(R.id.club);
+        Button updateLocation = view.findViewById(R.id.update_location);
 
         registerBtn = view.findViewById(R.id.buttonSubmitRegistration);
         BSelectImage = view.findViewById(R.id.BSelectImage);
@@ -184,7 +190,13 @@ public class EditGrowerFragment extends Fragment {
                 android.R.layout.simple_spinner_item);
         provinceAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         provinceSpinner.setAdapter(provinceAdapter);
-        getCoordinates();
+        if (locationEdit.getText().toString().isEmpty()){
+            locationHelper.getCoordinates();
+        }
+
+        updateLocation.setOnClickListener(v -> {
+            locationHelper.getCoordinates();
+        });
 
         dobEdit.setOnFocusChangeListener(new View.OnFocusChangeListener() {
             @Override
@@ -452,6 +464,14 @@ public class EditGrowerFragment extends Fragment {
             utility.setError(districtSpinner);
         }
 
+        // validate location field
+//        if (locationEdit.getText().toString().isEmpty()) {
+//            isValid = false;
+//            utility.setError(locationEdit);
+//            locationEdit.setError("Location is required");
+//        }
+
+
 
         if (dobEdit.getText().toString().isEmpty()) {
             isValid = false;
@@ -564,59 +584,6 @@ public class EditGrowerFragment extends Fragment {
         }
     }
 
-    private void getCoordinates() {
-        fusedLocationClient = LocationServices.getFusedLocationProviderClient(context);
-        if (ActivityCompat.checkSelfPermission(context,
-                Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
-                && ActivityCompat.checkSelfPermission(context,
-                Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            ActivityResultLauncher<String[]> locationPermissionRequest = registerForActivityResult(
-                    new ActivityResultContracts.RequestMultiplePermissions(), result -> {
-                        Boolean fineLocationGranted = result.getOrDefault(
-                                Manifest.permission.ACCESS_FINE_LOCATION, false);
-                        Boolean coarseLocationGranted = result.getOrDefault(
-                                Manifest.permission.ACCESS_COARSE_LOCATION, false);
-                        if (fineLocationGranted != null && fineLocationGranted) {
-                            // Precise location access granted.
-                            fusedLocationClient.getLastLocation()
-                                    .addOnSuccessListener((Activity) context, new OnSuccessListener<Location>() {
-                                        @Override
-                                        public void onSuccess(Location location) {
-                                            // Got last known location. In some rare situations this can be null.
-                                            if (location != null) {
-                                                String coord = location.getLongitude() + "," + location.getLatitude();
-                                                locationEdit.setText(coord);
-                                            }
-                                        }
-                                    });
-                        } else if (coarseLocationGranted != null && coarseLocationGranted) {
-                            // Only approximate location access granted.
-                        } else {
-                            utility.dialog("please give the app location permission and enable location");
-                        }
-                    });
-
-            locationPermissionRequest.launch(new String[] {
-                    Manifest.permission.ACCESS_FINE_LOCATION,
-                    Manifest.permission.ACCESS_COARSE_LOCATION
-            });
-
-            return;
-        }
-
-        fusedLocationClient.getLastLocation()
-                .addOnSuccessListener((Activity) context, new OnSuccessListener<Location>() {
-                    @Override
-                    public void onSuccess(Location location) {
-                        // Got last known location. In some rare situations this can be null.
-                        if (location != null) {
-                            String coord = location.getLatitude() + "," + location.getLongitude();
-                            locationEdit.setText(coord);
-                        }
-                    }
-                });
-    }
-
     @Override
     public void onAttach(@NonNull Context context) {
         super.onAttach(context);
@@ -625,6 +592,27 @@ public class EditGrowerFragment extends Fragment {
         } else {
             throw new RuntimeException(context.toString()
                     + " must implement OnFragmentInteractionListener");
+        }
+    }
+
+    @Override
+    public void onLocationReceived(Location location) {
+        // Handle the received location
+        String coord = location.getLatitude() + "," + location.getLongitude();
+        locationEdit.setText(coord);
+    }
+
+    @Override
+    public void onLocationError(String message) {
+        // Handle location errors
+        new Utility(requireContext()).dialog(message);
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        if (locationHelper != null) {
+            locationHelper.cleanup();
         }
     }
 
