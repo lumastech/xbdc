@@ -33,6 +33,7 @@ import androidx.core.content.FileProvider;
 import androidx.fragment.app.Fragment;
 
 import com.edurole.ibuy.DataSync;
+import com.edurole.ibuy.LocationHelper;
 import com.edurole.ibuy.Models.Inspection;
 import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.R;
@@ -48,7 +49,7 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.Objects;
 
-public class InspectionFragment extends Fragment {
+public class InspectionFragment extends Fragment implements LocationHelper.LocationListener {
 
     // UI Components
     private EditText editInspectionDate, editInspectionLocation;
@@ -69,6 +70,7 @@ public class InspectionFragment extends Fragment {
     DataSync dataSync;
     User grower;
     Inspection inspection;
+    private LocationHelper locationHelper;
 
     public InspectionFragment() {
         // Required empty public constructor
@@ -93,6 +95,9 @@ public class InspectionFragment extends Fragment {
         dataSync = new DataSync(context);
         grower = Utility.selectedGrower;
         inspection = new Inspection();
+        // Initialize LocationHelper
+        locationHelper = new LocationHelper();
+        locationHelper.initialize(this, this, context);
 
         // Initialize all views
         initViews(view);
@@ -106,8 +111,8 @@ public class InspectionFragment extends Fragment {
 
         // Set click listeners
         btnSubmitInspection.setOnClickListener(v -> submitInspection());
-        btnGetLocation.setOnClickListener(v -> getCurrentLocation());
-        getCurrentLocation();
+        btnGetLocation.setOnClickListener(v -> locationHelper.getCoordinates());
+        locationHelper.getCoordinates();
 
         pictureOne.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -383,6 +388,27 @@ public class InspectionFragment extends Fragment {
                     picturePreviewThree.setImageURI(photoURI);
                 }
             }
+        }
+    }
+
+    @Override
+    public void onLocationReceived(Location location) {
+        // Handle the received location
+        String coord = location.getLatitude() + "," + location.getLongitude();
+        editInspectionLocation.setText(coord);
+    }
+
+    @Override
+    public void onLocationError(String message) {
+        // Handle location errors
+        new Utility(requireContext()).dialog(message);
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        if (locationHelper != null) {
+            locationHelper.cleanup();
         }
     }
 }

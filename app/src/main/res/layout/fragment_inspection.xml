@@ -193,13 +193,13 @@
                             android:layout_weight="1"
                             android:background="@drawable/bg_outline"
                             android:padding="8dp"/>
-                        <TextView
+                        <Button
                             android:id="@+id/btn_get_location"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="GET"
                             android:textColor="@color/colorPrimary"
-                            android:padding="16dp"
+                            android:paddingHorizontal="1dp"
                             android:textSize="8pt"/>
                     </LinearLayout>
 
