@@ -8,6 +8,18 @@
         android:title="REFRESH DATA"
         app:showAsAction="never" />
 
+    <item
+        android:id="@+id/action_backup"
+        android:orderInCategory="100"
+        android:title="DATA BACKUP"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_restore"
+        android:orderInCategory="100"
+        android:title="DATA RESTORE"
+        app:showAsAction="never" />
+
 <!--    <item-->
 <!--        android:id="@+id/action_test"-->
 <!--        android:orderInCategory="100"-->
