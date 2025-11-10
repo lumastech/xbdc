@@ -5,7 +5,7 @@ import io.objectbox.annotation.Id;
 
 @Entity
 public class Crop {
-    @Id long id;
+    @Id public long id;
     public String UID;
     public String DateTime;
     public String Crop;
