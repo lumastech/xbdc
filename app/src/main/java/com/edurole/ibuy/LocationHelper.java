@@ -58,7 +58,6 @@ public class LocationHelper {
         this.locationPrefs = fragment.requireContext().getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
         this.timeoutHandler = new Handler();
 
-
         setupPermissionLauncher();
     }
 
