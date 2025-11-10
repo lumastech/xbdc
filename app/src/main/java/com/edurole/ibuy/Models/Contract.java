@@ -6,7 +6,7 @@ import io.objectbox.annotation.Id;
 @Entity
 public class Contract {
 
-    @Id long id;
+    @Id public long id;
     public String nrc;
     public String ContractID;
     public String GrowerID;
