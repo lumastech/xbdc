@@ -198,7 +198,8 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="GET"
-                            android:textColor="@color/colorPrimary"
+                            android:layout_marginLeft="8dp"
+                            android:textColor="@color/white"
                             android:paddingHorizontal="1dp"
                             android:textSize="8pt"/>
                     </LinearLayout>
