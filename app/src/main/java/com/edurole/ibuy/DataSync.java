@@ -959,10 +959,7 @@ public class DataSync {
     public ArrayList<String> getGrades(){
         return utility.gradeToList(gradeBox.getAll());
     }
-
-
     // ge grade price
-
     public User getuser(String userid) {
         User user = null;
         try {
@@ -1073,6 +1070,16 @@ public class DataSync {
         }
 
         return res;
+    }
+
+
+    public List<Bank> getBanks() {
+        try {
+            return  bankBox.getAll();
+        } catch (Exception e) {
+            Log.e("DB", "Error querying Bank", e);
+        }
+        return null;
     }
 
     public List<String> getBankList() {
