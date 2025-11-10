@@ -19,7 +19,7 @@
         app:layout_constraintVertical_bias="1.0">
 
         <androidx.cardview.widget.CardView
-            android:id="@+id/progress_card"
+            android:id="@+id/progress_bar_card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:visibility="gone">
@@ -36,7 +36,7 @@
                     android:progressTint="@color/colorAccent" />
 
                 <TextView
-                    android:id="@+id/pMessage"
+                    android:id="@+id/progress_bar_text"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="16dp"

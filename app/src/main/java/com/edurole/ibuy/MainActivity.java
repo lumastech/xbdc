@@ -60,6 +60,8 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     User user;
     TextView testEnv;
     public static CardView cardView;
+    private CardView progressBarCard;
+    private TextView progressBarText;
 
     private static final ExecutorService executorService = Executors.newSingleThreadExecutor();
 
@@ -73,9 +75,11 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         utility = new Utility(context);
         Utility.cardView = findViewById(R.id.cardView);
         dataSync = new DataSync(context);
-        dataSync.syncData();
+//        dataSync.syncData();
 
         testEnv = findViewById(R.id.test_env);
+        progressBarCard = findViewById(R.id.progress_bar_card);
+        progressBarText = findViewById(R.id.progress_bar_text);
 
         if (utility.readFile("baseurl") != null && utility.readFile("baseurl").startsWith("https://ibuytest")) {
             testEnv.setVisibility(View.VISIBLE);
@@ -169,191 +173,223 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         return super.onOptionsItemSelected(item);
     }
 
+    private void showProgressBar(String message) {
+        runOnUiThread(() -> {
+            progressBarText.setText(message);
+            progressBarCard.setVisibility(View.VISIBLE);
+        });
+    }
+
+    private void hideProgressBar() {
+        runOnUiThread(() -> {
+            progressBarCard.setVisibility(View.GONE);
+        });
+    }
 
     public void growerDataBackup() {
-        List<User> items = dataSync.getGrowers(null);
-        Gson gson = new Gson();
-        String json = gson.toJson(items);
-        String fileName = "growers.json";
+        showProgressBar("Backing up growers...");
+        executorService.execute(() -> {
+            List<User> items = dataSync.getGrowers(null);
+            Gson gson = new Gson();
+            String json = gson.toJson(items);
+            String fileName = "growers.json";
 
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                ContentResolver resolver = context.getContentResolver();
-                ContentValues contentValues = new ContentValues();
-                contentValues.put(MediaStore.MediaColumns.DISPLAY_NAME, fileName);
-                contentValues.put(MediaStore.MediaColumns.MIME_TYPE, "application/json");
-                contentValues.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOCUMENTS + "/ibuy");
-                Uri uri = resolver.insert(MediaStore.Files.getContentUri("external"), contentValues);
-                if (uri != null) {
-                    try (OutputStream outputStream = resolver.openOutputStream(uri)) {
-                        if (outputStream != null) {
-                            outputStream.write(json.getBytes());
+            try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    ContentResolver resolver = context.getContentResolver();
+                    ContentValues contentValues = new ContentValues();
+                    contentValues.put(MediaStore.MediaColumns.DISPLAY_NAME, fileName);
+                    contentValues.put(MediaStore.MediaColumns.MIME_TYPE, "application/json");
+                    contentValues.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOCUMENTS + "/ibuy");
+                    Uri uri = resolver.insert(MediaStore.Files.getContentUri("external"), contentValues);
+                    if (uri != null) {
+                        try (OutputStream outputStream = resolver.openOutputStream(uri)) {
+                            if (outputStream != null) {
+                                outputStream.write(json.getBytes());
+                            }
                         }
                     }
+                } else {
+                    // Requires WRITE_EXTERNAL_STORAGE permission for API <= 28
+                    File ibuyDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), "ibuy");
+                    if (!ibuyDir.exists()) {
+                        ibuyDir.mkdirs();
+                    }
+                    File file = new File(ibuyDir, fileName);
+                    try (FileOutputStream fos = new FileOutputStream(file)) {
+                        fos.write(json.getBytes());
+                    }
                 }
-            } else {
-                // Requires WRITE_EXTERNAL_STORAGE permission for API <= 28
-                File ibuyDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), "ibuy");
-                if (!ibuyDir.exists()) {
-                    ibuyDir.mkdirs();
-                }
-                File file = new File(ibuyDir, fileName);
-                try (FileOutputStream fos = new FileOutputStream(file)) {
-                    fos.write(json.getBytes());
-                }
+            } catch (IOException e) {
+                e.printStackTrace();
             }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+            hideProgressBar();
+        });
     }
 
 
     public void bankDataBackup() {
-        List<Bank> items = dataSync.getBanks();
-        Gson gson = new Gson();
-        String json = gson.toJson(items);
-        String fileName = "banks.json";
+        showProgressBar("Backing up banks...");
+        executorService.execute(() -> {
+            List<Bank> items = dataSync.getBanks();
+            Gson gson = new Gson();
+            String json = gson.toJson(items);
+            String fileName = "banks.json";
 
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                ContentResolver resolver = context.getContentResolver();
-                ContentValues contentValues = new ContentValues();
-                contentValues.put(MediaStore.MediaColumns.DISPLAY_NAME, fileName);
-                contentValues.put(MediaStore.MediaColumns.MIME_TYPE, "application/json");
-                contentValues.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOCUMENTS + "/ibuy");
-                Uri uri = resolver.insert(MediaStore.Files.getContentUri("external"), contentValues);
-                if (uri != null) {
-                    try (OutputStream outputStream = resolver.openOutputStream(uri)) {
-                        if (outputStream != null) {
-                            outputStream.write(json.getBytes());
+            try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    ContentResolver resolver = context.getContentResolver();
+                    ContentValues contentValues = new ContentValues();
+                    contentValues.put(MediaStore.MediaColumns.DISPLAY_NAME, fileName);
+                    contentValues.put(MediaStore.MediaColumns.MIME_TYPE, "application/json");
+                    contentValues.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOCUMENTS + "/ibuy");
+                    Uri uri = resolver.insert(MediaStore.Files.getContentUri("external"), contentValues);
+                    if (uri != null) {
+                        try (OutputStream outputStream = resolver.openOutputStream(uri)) {
+                            if (outputStream != null) {
+                                outputStream.write(json.getBytes());
+                            }
                         }
                     }
+                } else {
+                    // Requires WRITE_EXTERNAL_STORAGE permission for API <= 28
+                    File ibuyDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), "ibuy");
+                    if (!ibuyDir.exists()) {
+                        ibuyDir.mkdirs();
+                    }
+                    File file = new File(ibuyDir, fileName);
+                    try (FileOutputStream fos = new FileOutputStream(file)) {
+                        fos.write(json.getBytes());
+                    }
                 }
-            } else {
-                // Requires WRITE_EXTERNAL_STORAGE permission for API <= 28
-                File ibuyDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), "ibuy");
-                if (!ibuyDir.exists()) {
-                    ibuyDir.mkdirs();
-                }
-                File file = new File(ibuyDir, fileName);
-                try (FileOutputStream fos = new FileOutputStream(file)) {
-                    fos.write(json.getBytes());
-                }
+            } catch (IOException e) {
+                e.printStackTrace();
             }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+            hideProgressBar();
+        });
     }
 
     public void inputDataBackup() {
-        List<Input> items = dataSync.getInput(null);
-        Gson gson = new Gson();
-        String json = gson.toJson(items);
-        String fileName = "inputs.json";
+        showProgressBar("Backing up inputs...");
+        executorService.execute(() -> {
+            List<Input> items = dataSync.getInput(null);
+            Gson gson = new Gson();
+            String json = gson.toJson(items);
+            String fileName = "inputs.json";
 
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                ContentResolver resolver = context.getContentResolver();
-                ContentValues contentValues = new ContentValues();
-                contentValues.put(MediaStore.MediaColumns.DISPLAY_NAME, fileName);
-                contentValues.put(MediaStore.MediaColumns.MIME_TYPE, "application/json");
-                contentValues.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOCUMENTS + "/ibuy");
-                Uri uri = resolver.insert(MediaStore.Files.getContentUri("external"), contentValues);
-                if (uri != null) {
-                    try (OutputStream outputStream = resolver.openOutputStream(uri)) {
-                        if (outputStream != null) {
-                            outputStream.write(json.getBytes());
+            try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    ContentResolver resolver = context.getContentResolver();
+                    ContentValues contentValues = new ContentValues();
+                    contentValues.put(MediaStore.MediaColumns.DISPLAY_NAME, fileName);
+                    contentValues.put(MediaStore.MediaColumns.MIME_TYPE, "application/json");
+                    contentValues.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOCUMENTS + "/ibuy");
+                    Uri uri = resolver.insert(MediaStore.Files.getContentUri("external"), contentValues);
+                    if (uri != null) {
+                        try (OutputStream outputStream = resolver.openOutputStream(uri)) {
+                            if (outputStream != null) {
+                                outputStream.write(json.getBytes());
+                            }
                         }
                     }
+                } else {
+                    // Requires WRITE_EXTERNAL_STORAGE permission for API <= 28
+                    File ibuyDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), "ibuy");
+                    if (!ibuyDir.exists()) {
+                        ibuyDir.mkdirs();
+                    }
+                    File file = new File(ibuyDir, fileName);
+                    try (FileOutputStream fos = new FileOutputStream(file)) {
+                        fos.write(json.getBytes());
+                    }
                 }
-            } else {
-                // Requires WRITE_EXTERNAL_STORAGE permission for API <= 28
-                File ibuyDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), "ibuy");
-                if (!ibuyDir.exists()) {
-                    ibuyDir.mkdirs();
-                }
-                File file = new File(ibuyDir, fileName);
-                try (FileOutputStream fos = new FileOutputStream(file)) {
-                    fos.write(json.getBytes());
-                }
+            } catch (IOException e) {
+                e.printStackTrace();
             }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+            hideProgressBar();
+        });
     }
 
     public void contractDataBackup() {
-        List<Contract> items = dataSync.getContracts(null);
-        Gson gson = new Gson();
-        String json = gson.toJson(items);
-        String fileName = "contracts.json";
+        showProgressBar("Backing up contracts...");
+        executorService.execute(() -> {
+            List<Contract> items = dataSync.getContracts(null);
+            Gson gson = new Gson();
+            String json = gson.toJson(items);
+            String fileName = "contracts.json";
 
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                ContentResolver resolver = context.getContentResolver();
-                ContentValues contentValues = new ContentValues();
-                contentValues.put(MediaStore.MediaColumns.DISPLAY_NAME, fileName);
-                contentValues.put(MediaStore.MediaColumns.MIME_TYPE, "application/json");
-                contentValues.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOCUMENTS + "/ibuy");
-                Uri uri = resolver.insert(MediaStore.Files.getContentUri("external"), contentValues);
-                if (uri != null) {
-                    try (OutputStream outputStream = resolver.openOutputStream(uri)) {
-                        if (outputStream != null) {
-                            outputStream.write(json.getBytes());
+            try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    ContentResolver resolver = context.getContentResolver();
+                    ContentValues contentValues = new ContentValues();
+                    contentValues.put(MediaStore.MediaColumns.DISPLAY_NAME, fileName);
+                    contentValues.put(MediaStore.MediaColumns.MIME_TYPE, "application/json");
+                    contentValues.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOCUMENTS + "/ibuy");
+                    Uri uri = resolver.insert(MediaStore.Files.getContentUri("external"), contentValues);
+                    if (uri != null) {
+                        try (OutputStream outputStream = resolver.openOutputStream(uri)) {
+                            if (outputStream != null) {
+                                outputStream.write(json.getBytes());
+                            }
                         }
                     }
+                } else {
+                    // Requires WRITE_EXTERNAL_STORAGE permission for API <= 28
+                    File ibuyDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), "ibuy");
+                    if (!ibuyDir.exists()) {
+                        ibuyDir.mkdirs();
+                    }
+                    File file = new File(ibuyDir, fileName);
+                    try (FileOutputStream fos = new FileOutputStream(file)) {
+                        fos.write(json.getBytes());
+                    }
                 }
-            } else {
-                // Requires WRITE_EXTERNAL_STORAGE permission for API <= 28
-                File ibuyDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), "ibuy");
-                if (!ibuyDir.exists()) {
-                    ibuyDir.mkdirs();
-                }
-                File file = new File(ibuyDir, fileName);
-                try (FileOutputStream fos = new FileOutputStream(file)) {
-                    fos.write(json.getBytes());
-                }
+            } catch (IOException e) {
+                e.printStackTrace();
             }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+            hideProgressBar();
+        });
     }
 
     public void cropDataBackup() {
-        List<Crop> items = dataSync.getAllCrops(null);
-        Gson gson = new Gson();
-        String json = gson.toJson(items);
-        String fileName = "crops.json";
+        showProgressBar("Backing up crops...");
+        executorService.execute(() -> {
+            List<Crop> items = dataSync.getAllCrops(null);
+            Gson gson = new Gson();
+            String json = gson.toJson(items);
+            String fileName = "crops.json";
 
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                ContentResolver resolver = context.getContentResolver();
-                ContentValues contentValues = new ContentValues();
-                contentValues.put(MediaStore.MediaColumns.DISPLAY_NAME, fileName);
-                contentValues.put(MediaStore.MediaColumns.MIME_TYPE, "application/json");
-                contentValues.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOCUMENTS + "/ibuy");
-                Uri uri = resolver.insert(MediaStore.Files.getContentUri("external"), contentValues);
-                if (uri != null) {
-                    try (OutputStream outputStream = resolver.openOutputStream(uri)) {
-                        if (outputStream != null) {
-                            outputStream.write(json.getBytes());
+            try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    ContentResolver resolver = context.getContentResolver();
+                    ContentValues contentValues = new ContentValues();
+                    contentValues.put(MediaStore.MediaColumns.DISPLAY_NAME, fileName);
+                    contentValues.put(MediaStore.MediaColumns.MIME_TYPE, "application/json");
+                    contentValues.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOCUMENTS + "/ibuy");
+                    Uri uri = resolver.insert(MediaStore.Files.getContentUri("external"), contentValues);
+                    if (uri != null) {
+                        try (OutputStream outputStream = resolver.openOutputStream(uri)) {
+                            if (outputStream != null) {
+                                outputStream.write(json.getBytes());
+                            }
                         }
                     }
+                } else {
+                    // Requires WRITE_EXTERNAL_STORAGE permission for API <= 28
+                    File ibuyDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), "ibuy");
+                    if (!ibuyDir.exists()) {
+                        ibuyDir.mkdirs();
+                    }
+                    File file = new File(ibuyDir, fileName);
+                    try (FileOutputStream fos = new FileOutputStream(file)) {
+                        fos.write(json.getBytes());
+                    }
                 }
-            } else {
-                // Requires WRITE_EXTERNAL_STORAGE permission for API <= 28
-                File ibuyDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), "ibuy");
-                if (!ibuyDir.exists()) {
-                    ibuyDir.mkdirs();
-                }
-                File file = new File(ibuyDir, fileName);
-                try (FileOutputStream fos = new FileOutputStream(file)) {
-                    fos.write(json.getBytes());
-                }
+            } catch (IOException e) {
+                e.printStackTrace();
             }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+            hideProgressBar();
+        });
     }
 
     private String readJsonFromFile(String fileName) throws IOException {
@@ -402,97 +438,117 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     }
 
     public void growerDataRestore() {
-        String fileName = "growers.json";
-        try {
-            String json = readJsonFromFile(fileName);
-            if (json != null) {
-                Gson gson = new Gson();
-                Type userListType = new TypeToken<List<User>>() {
-                }.getType();
-                List<User> items = gson.fromJson(json, userListType);
-                for (User item : items) {
-                    item.id = 0;
-                    dataSync.putData(item);
+        showProgressBar("Restoring growers...");
+        executorService.execute(() -> {
+            String fileName = "growers.json";
+            try {
+                String json = readJsonFromFile(fileName);
+                if (json != null) {
+                    Gson gson = new Gson();
+                    Type userListType = new TypeToken<List<User>>() {
+                    }.getType();
+                    List<User> items = gson.fromJson(json, userListType);
+                    for (User item : items) {
+                        item.id = 0;
+                        dataSync.putData(item);
+                    }
                 }
+            } catch (IOException e) {
+                e.printStackTrace();
             }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+            hideProgressBar();
+        });
     }
 
     public void bankDataRestore() {
-        String fileName = "banks.json";
-        try {
-            String json = readJsonFromFile(fileName);
-            if (json != null) {
-                Gson gson = new Gson();
-                Type bankListType = new TypeToken<List<Bank>>() {
-                }.getType();
-                List<Bank> items = gson.fromJson(json, bankListType);
-                for (Bank item : items) {
-                    item.id = 0;
-                    dataSync.putData(item);
+        showProgressBar("Restoring banks...");
+        executorService.execute(() -> {
+            String fileName = "banks.json";
+            try {
+                String json = readJsonFromFile(fileName);
+                if (json != null) {
+                    Gson gson = new Gson();
+                    Type bankListType = new TypeToken<List<Bank>>() {
+                    }.getType();
+                    List<Bank> items = gson.fromJson(json, bankListType);
+                    for (Bank item : items) {
+                        item.id = 0;
+                        dataSync.putData(item);
+                    }
                 }
+            } catch (IOException e) {
+                e.printStackTrace();
             }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+            hideProgressBar();
+        });
     }
 
     public void inputDataRestore() {
-        String fileName = "inputs.json";
-        try {
-            String json = readJsonFromFile(fileName);
-            if (json != null) {
-                Gson gson = new Gson();
-                Type inputListType = new TypeToken<List<Input>>() {
-                }.getType();
-                List<Input> items = gson.fromJson(json, inputListType);
-                for (Input item : items) {
-                    item.id = 0;
-                    dataSync.putData(item);
+        showProgressBar("Restoring inputs...");
+        executorService.execute(() -> {
+            String fileName = "inputs.json";
+            try {
+                String json = readJsonFromFile(fileName);
+                if (json != null) {
+                    Gson gson = new Gson();
+                    Type inputListType = new TypeToken<List<Input>>() {
+                    }.getType();
+                    List<Input> items = gson.fromJson(json, inputListType);
+                    for (Input item : items) {
+                        item.id = 0;
+                        dataSync.putData(item);
+                    }
                 }
+            } catch (IOException e) {
+                e.printStackTrace();
             }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+            hideProgressBar();
+        });
     }
 
     public void contractDataRestore() {
-        String fileName = "contracts.json";
-        try {
-            String json = readJsonFromFile(fileName);
-            if (json != null) {
-                Gson gson = new Gson();
-                Type contractListType = new TypeToken<List<Contract>>() {
-                }.getType();
-                List<Contract> items = gson.fromJson(json, contractListType);
-                for (Contract item : items) {
-                    item.id = 0;
-                    dataSync.putData(item);
+        showProgressBar("Restoring contracts...");
+        executorService.execute(() -> {
+            String fileName = "contracts.json";
+            try {
+                String json = readJsonFromFile(fileName);
+                if (json != null) {
+                    Gson gson = new Gson();
+                    Type contractListType = new TypeToken<List<Contract>>() {
+                    }.getType();
+                    List<Contract> items = gson.fromJson(json, contractListType);
+                    for (Contract item : items) {
+                        item.id = 0;
+                        dataSync.putData(item);
+                    }
                 }
+            } catch (IOException e) {
+                e.printStackTrace();
             }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+            hideProgressBar();
+        });
     }
 
     public void cropDataRestore() {
-        String fileName = "crops.json";
-        try {
-            String json = readJsonFromFile(fileName);
-            if (json != null) {
-                Gson gson = new Gson();
-                Type cropListType = new TypeToken<List<Crop>>() {
-                }.getType();
-                List<Crop> items = gson.fromJson(json, cropListType);
-                for (Crop item : items) {
-                    item.id = 0;
-                    dataSync.putData(item);
+        showProgressBar("Restoring crops...");
+        executorService.execute(() -> {
+            String fileName = "crops.json";
+            try {
+                String json = readJsonFromFile(fileName);
+                if (json != null) {
+                    Gson gson = new Gson();
+                    Type cropListType = new TypeToken<List<Crop>>() {
+                    }.getType();
+                    List<Crop> items = gson.fromJson(json, cropListType);
+                    for (Crop item : items) {
+                        item.id = 0;
+                        dataSync.putData(item);
+                    }
                 }
+            } catch (IOException e) {
+                e.printStackTrace();
             }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+            hideProgressBar();
+        });
     }
 }
