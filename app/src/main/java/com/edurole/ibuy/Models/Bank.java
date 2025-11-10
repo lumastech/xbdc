@@ -5,7 +5,7 @@ import io.objectbox.annotation.Id;
 
 @Entity
 public class Bank {
-    @Id long id;
+    @Id public long id;
     public String nrc;
     public String GrowerID;
     public String BankName;
