@@ -6,8 +6,11 @@ import android.content.Context;
 import android.net.ConnectivityManager;
 import android.os.Build;
 import android.util.Log;
+import android.view.View;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.cardview.widget.CardView;
 
 import com.edurole.ibuy.Models.ApiResponse;
 import com.edurole.ibuy.Models.Bank;
@@ -69,19 +72,20 @@ public class DataSync {
     Box<InputType> inputTypeBox;
     Box<SortCode> sortCodeBox;
     Box<Inspection> inspectionBox;
+    public static CardView progressBarCard;
+    public static TextView progressBarText;
 
     public void refresh() {
-        ConnectivityManager cm = (ConnectivityManager) getSystemService(context, ConnectivityManager.class);
+        ConnectivityManager cm = getSystemService(context, ConnectivityManager.class);
         assert cm != null;
         if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()) {
-            utility.progressBar(true);
+            showProgressBar("Loading data...");
             syncGrowers();
             syncClubs();
             getData();
             syncInputType();
             syncGrades();
             fileUpload();
-            utility.progressBar(false);
         }else {
 //            utility.dialog("You have no internet connection!");
         }
@@ -89,8 +93,8 @@ public class DataSync {
 
     public void syncData() {
         ConnectivityManager cm = (ConnectivityManager) getSystemService(context, ConnectivityManager.class);
-        assert cm != null;
-        if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()) {
+        if (cm != null && cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()) {
+            showProgressBar("Loading data...");
             syncGrowers();
             if (clubBox.isEmpty()) {
                 syncClubs();
@@ -109,6 +113,7 @@ public class DataSync {
             fileUpload();
         }
     }
+
 
     // CONSTRUCTOR
     public DataSync(Context context) {
@@ -132,7 +137,7 @@ public class DataSync {
 
     public void syncGrowers() {
         try {
-            ConnectivityManager cm = (ConnectivityManager) getSystemService(context, ConnectivityManager.class);
+            ConnectivityManager cm = getSystemService(context, ConnectivityManager.class);
             assert cm != null;
             if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()) {
                 Query<User> query = userBox.query(User_.sync_status.equal("Local")).build();
@@ -146,6 +151,18 @@ public class DataSync {
                 }
             }
         } catch (Exception ignored) {}
+    }
+
+    private void showProgressBar(String message) {
+        if (progressBarCard == null || progressBarText == null) return;
+        progressBarText.setText(message);
+        progressBarCard.setVisibility(View.VISIBLE);
+    }
+
+    private void hideProgressBar() {
+        if (progressBarCard == null || progressBarText == null) return;
+        progressBarCard.setVisibility(View.GONE);
+        progressBarText.setText("Looding...");
     }
 
     public void syncCrops() {
@@ -186,6 +203,7 @@ public class DataSync {
 
     public void registerUser(User request){
         try {
+            showProgressBar("Updating Grower Register...");
             Grower grower = new Grower(request);
             grower.contracts = getContracts(request.nrc);
             grower.inputs = getInput(request.nrc);
@@ -198,6 +216,7 @@ public class DataSync {
             ticketResponseCall.enqueue(new Callback<ResponseData<Grower>>() {
                 @Override
                 public void onResponse(@NonNull Call<ResponseData<Grower>> call, @NonNull Response<ResponseData<Grower>> response) {
+                   hideProgressBar();
                     if (response.isSuccessful()){
                         if (response.body() != null && Objects.equals(response.body().message, "Unauthorized")) {
                             utility.logout();
@@ -266,17 +285,23 @@ public class DataSync {
                 }
 
                 @Override
-                public void onFailure(@NonNull Call<ResponseData<Grower>> call, @NonNull Throwable t) {}
+                public void onFailure(@NonNull Call<ResponseData<Grower>> call, @NonNull Throwable t) {
+                    hideProgressBar();
+                }
             });
-        } catch (Exception ignored) {}
+        } catch (Exception ignored) {
+            hideProgressBar();
+        }
     }
 
     public void postCrop(Crop request){
         try {
+            showProgressBar("Updating Grower Crops...");
             Call<ApiResponse> ticketResponseCall = Api.apiCall().postCrop(request, utility.token());
             ticketResponseCall.enqueue(new Callback<ApiResponse>() {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
+                    hideProgressBar();
                     if (response.isSuccessful()){
                         if (response.body() != null && Objects.equals(response.body().getMessage(), "Unauthorized")) {
                             utility.logout();
@@ -295,17 +320,23 @@ public class DataSync {
                 }
 
                 @Override
-                public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {}
+                public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {
+                    hideProgressBar();
+                }
             });
-        } catch (Exception ignored) {}
+        } catch (Exception ignored) {
+            hideProgressBar();
+        }
     }
 
     public void postContract(Contract request){
         try {
+            showProgressBar("Updating Contract...");
             Call<ApiResponse> ticketResponseCall = Api.apiCall().postContract(request, utility.token());
             ticketResponseCall.enqueue(new Callback<ApiResponse>() {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
+                    hideProgressBar();
                     if (response.isSuccessful()){
                         if (response.body() != null && Objects.equals(response.body().getMessage(), "Unauthorized")) {
                             utility.logout();
@@ -324,67 +355,13 @@ public class DataSync {
                 }
 
                 @Override
-                public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {}
-            });
-        } catch (Exception ignored) {}
-    }
-
-    public void postBank(Bank request){
-        try {
-            Call<ApiResponse> ticketResponseCall = Api.apiCall().postBank(request, utility.token());
-            ticketResponseCall.enqueue(new Callback<ApiResponse>() {
-                @Override
-                public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
-                    if (response.isSuccessful()){
-                        if (response.body() != null && Objects.equals(response.body().getMessage(), "Unauthorized")) {
-                            utility.logout();
-                            return;
-                        }
-                        if (response.body() != null) {
-                            String s = "Synced";
-                            if (response.body().getStatus() != null){
-                                s = response.body().getStatus();
-                            }
-                            // on success, update local data status to online
-                            request.sync_status = s;  // Update sync status
-                            bankBox.put(request);
-                        }
-                    }
+                public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {
+                    hideProgressBar();
                 }
-
-                @Override
-                public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {}
             });
-        } catch (Exception ignored) {}
-    }
-
-    public void postInput(Input request){
-        try {
-            Call<ApiResponse> ticketResponseCall = Api.apiCall().postInput(request, utility.token());
-            ticketResponseCall.enqueue(new Callback<ApiResponse>() {
-                @Override
-                public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
-                    if (response.isSuccessful()){
-                        if (response.body() != null && Objects.equals(response.body().getMessage(), "Unauthorized")) {
-                            utility.logout();
-                            return;
-                        }
-                        if (response.body() != null) {
-                            String s = "Synced";
-                            if (response.body().getStatus() != null){
-                                s = response.body().getStatus();
-                            }
-                            // on success, update local data status to online
-                            request.sync_status = s;  // Update sync status
-                            inputBox.put(request);
-                        }
-                    }
-                }
-
-                @Override
-                public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {}
-            });
-        } catch (Exception ignored) {}
+        } catch (Exception ignored) {
+            hideProgressBar();
+        }
     }
 
     // POST FILES
@@ -405,10 +382,12 @@ public class DataSync {
             for (File file : jpgFiles) {
                 MultipartBody.Part imagePart = prepareFilePart(file);
 
+                showProgressBar("Uploading " + file.getName());
                 Call<ResponseData> call = Api.apiCall().uploadImage(imagePart, utility.token());
                 call.enqueue(new Callback<ResponseData>() {
                     @Override
                     public void onResponse(@NonNull Call<ResponseData> call, @NonNull Response<ResponseData> response) {
+                        hideProgressBar();
                         if (response.isSuccessful() && response.body() != null && response.body().success) {
                             utility.showToast("Uploaded: " + file.getName());
                             file.delete();
@@ -421,12 +400,14 @@ public class DataSync {
                     @Override
                     public void onFailure(@NonNull Call<ResponseData> call, @NonNull Throwable t) {
                         utility.showToast("Error uploading " + file.getName() + ": " + t.getMessage());
+                        hideProgressBar();
                     }
                 });
             }
 
         } catch (Exception e) {
             utility.showToast("Error: " + e.getMessage());
+            hideProgressBar();
         }
     }
 
@@ -769,10 +750,12 @@ public class DataSync {
 
     public void syncClubs(){
         try {
+            showProgressBar("Getting clubs...");
             Call<ApiResponse> ticketResponseCall = Api.apiCall().getClubs(utility.token());
             ticketResponseCall.enqueue(new Callback<ApiResponse>() {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
+                    hideProgressBar();
                     if (response.isSuccessful()){
                         if (response.body() != null && Objects.equals(response.body().getMessage(), "Unauthorized")) {
                             utility.logout();
@@ -788,17 +771,23 @@ public class DataSync {
                 }
 
                 @Override
-                public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {}
+                public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {
+                    hideProgressBar();
+                }
             });
-        } catch (Exception ignored) {}
+        } catch (Exception ignored) {
+            hideProgressBar();
+        }
     }
 
     public void syncGrades(){
         try {
+            showProgressBar("Getting grades...");
             Call<ApiResponse> ticketResponseCall = Api.apiCall().getGrades(null, utility.token());
             ticketResponseCall.enqueue(new Callback<ApiResponse>() {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
+                    hideProgressBar();
                     if (response.isSuccessful()){
                         if (response.body() != null && Objects.equals(response.body().getMessage(), "Unauthorized")) {
                             utility.logout();
@@ -814,17 +803,23 @@ public class DataSync {
                 }
 
                 @Override
-                public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {}
+                public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {
+                    hideProgressBar();
+                }
             });
-        } catch (Exception ignored) {}
+        } catch (Exception ignored) {
+            hideProgressBar();
+        }
     }
 
     public void syncInputType(){
         try {
+            showProgressBar("Getting input types...");
             Call<ResponseData<List<InputType>>> ticketResponseCall = Api.apiCall().getInputTypes(utility.token());
             ticketResponseCall.enqueue(new Callback<ResponseData<List<InputType>>>() {
                 @Override
                 public void onResponse(@NonNull Call<ResponseData<List<InputType>>> call, @NonNull Response<ResponseData<List<InputType>>> response) {
+                    hideProgressBar();
                     if (response.isSuccessful()){
                         if (response.body() != null && Objects.equals(response.body().message, "Unauthorized")) {
                             utility.logout();
@@ -840,24 +835,28 @@ public class DataSync {
                 }
 
                 @Override
-                public void onFailure(@NonNull Call<ResponseData<List<InputType>>> call, @NonNull Throwable t) {}
+                public void onFailure(@NonNull Call<ResponseData<List<InputType>>> call, @NonNull Throwable t) {
+                    hideProgressBar();
+                }
             });
-        } catch (Exception ignored) {}
+        } catch (Exception ignored) {
+            hideProgressBar();
+        }
     }
 
     public void getData(){
         try {
+            showProgressBar("Getting data...");
             Call<ApiResponse> ticketResponseCall2 = Api.apiCall().getData(utility.token());
             ticketResponseCall2.enqueue(new Callback<ApiResponse>() {
                 @Override
                 public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
+                    hideProgressBar();
                     if (response.isSuccessful()){
-
                         if (response.body() != null && Objects.equals(response.body().getMessage(), "Unauthorized")) {
                             utility.logout();
                             return;
                         }
-
 
                         // update local crops
                         if (response.body() != null && response.body().getCrops() !=null && !response.body().getCrops().isEmpty()){
@@ -949,43 +948,19 @@ public class DataSync {
                 }
 
                 @Override
-                public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {}
+                public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {
+                    hideProgressBar();
+                }
             });
-        } catch (Exception ed) {
-            throw new RuntimeException(ed);
+        } catch (Exception ignored) {
+            hideProgressBar();
         }
     }
 
     public ArrayList<String> getGrades(){
         return utility.gradeToList(gradeBox.getAll());
     }
-    // ge grade price
-    public User getuser(String userid) {
-        User user = null;
-        try {
-            userid = userid.replace("/", "-");
-            // Convert userId to long
-            long userIdLong = Long.parseLong(userid);
 
-            // Query for the user with the specified ID
-            Query<User> query = userBox.query(User_.id.equal(userIdLong).or(User_.nrc.equal(userid)).or(User_.uid.equal(userid))).build();
-            List<User> results = query.find();
-            query.close();
-
-            if (!results.isEmpty()) {
-                user = results.get(0);  // Get the first result
-                Log.d("DB", "User found: " + user.getFirstName());
-            } else {
-                Log.d("DB", "No user found with ID: " + userid);
-            }
-        } catch (NumberFormatException e) {
-            Log.e("DB", "Invalid user ID: " + userid, e);
-        } catch (Exception e) {
-            Log.e("DB", "Error querying user", e);
-        }
-
-        return user;
-    }
 
     public Crop getCrop(String item) {
         String nrc = item.replace("/", "-");
