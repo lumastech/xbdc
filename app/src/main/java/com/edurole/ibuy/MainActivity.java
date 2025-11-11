@@ -1,10 +1,15 @@
 package com.edurole.ibuy;
 
+import android.Manifest;
 import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.media.MediaScannerConnection;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
+import android.provider.Settings;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -29,13 +34,17 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.lang.reflect.Type;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
@@ -43,6 +52,8 @@ import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 
 import com.edurole.ibuy.databinding.ActivityMainBinding;
+
+
 
 public class MainActivity extends AppCompatActivity implements NavListener {
 
@@ -57,6 +68,9 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     public static CardView cardView;
     private CardView progressBarCard;
     private TextView progressBarText;
+
+    private static final int STORAGE_PERMISSION_REQUEST_CODE = 100;
+    private static final int MANAGE_STORAGE_REQUEST_CODE = 101;
 
     private static final ExecutorService executorService = Executors.newSingleThreadExecutor();
 
@@ -75,6 +89,8 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         testEnv = findViewById(R.id.test_env);
         progressBarCard = findViewById(R.id.progress_bar_card);
         progressBarText = findViewById(R.id.progress_bar_text);
+
+        checkAndRequestPermissions();
 
         if (utility.readFile("baseurl") != null && utility.readFile("baseurl").startsWith("https://ibuytest")) {
             testEnv.setVisibility(View.VISIBLE);
@@ -157,6 +173,117 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         }
 
         return super.onOptionsItemSelected(item);
+    }
+
+    private void checkAndRequestPermissions() {
+        List<String> permissionsToRequest = new ArrayList<>();
+
+        // For Android 10 and below, use traditional storage permissions
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+                permissionsToRequest.add(Manifest.permission.READ_EXTERNAL_STORAGE);
+            }
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+                permissionsToRequest.add(Manifest.permission.WRITE_EXTERNAL_STORAGE);
+            }
+        } else {
+            // For Android 11+, check MANAGE_EXTERNAL_STORAGE
+            if (!Environment.isExternalStorageManager()) {
+                requestManageExternalStoragePermission();
+                return; // Don't proceed with other permissions until this is granted
+            }
+        }
+
+        // Request other permissions (camera, location, etc.)
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+            permissionsToRequest.add(Manifest.permission.CAMERA);
+        }
+
+        if (!permissionsToRequest.isEmpty()) {
+            ActivityCompat.requestPermissions(this, permissionsToRequest.toArray(new String[0]), STORAGE_PERMISSION_REQUEST_CODE);
+        } else {
+            // All permissions already granted
+            Toast.makeText(this, "All permissions granted", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void requestManageExternalStoragePermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            try {
+                Intent intent = new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION);
+                Uri uri = Uri.fromParts("package", getPackageName(), null);
+                intent.setData(uri);
+                startActivityForResult(intent, MANAGE_STORAGE_REQUEST_CODE);
+            } catch (Exception e) {
+                // Fallback for devices that don't support the specific intent
+                Intent intent = new Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION);
+                startActivityForResult(intent, MANAGE_STORAGE_REQUEST_CODE);
+            }
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == MANAGE_STORAGE_REQUEST_CODE) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                if (Environment.isExternalStorageManager()) {
+                    Toast.makeText(this, "Storage access granted", Toast.LENGTH_SHORT).show();
+                    // Now check for other permissions
+                    checkOtherPermissions();
+                } else {
+                    Toast.makeText(this, "Storage access is required for backup and restore", Toast.LENGTH_LONG).show();
+                    showStoragePermissionRationale();
+                }
+            }
+        }
+    }
+
+    private void checkOtherPermissions() {
+        List<String> permissionsToRequest = new ArrayList<>();
+
+        // Request other permissions (camera, location, etc.)
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+            permissionsToRequest.add(Manifest.permission.CAMERA);
+        }
+
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            permissionsToRequest.add(Manifest.permission.ACCESS_FINE_LOCATION);
+        }
+
+        if (!permissionsToRequest.isEmpty()) {
+            ActivityCompat.requestPermissions(this, permissionsToRequest.toArray(new String[0]), STORAGE_PERMISSION_REQUEST_CODE);
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == STORAGE_PERMISSION_REQUEST_CODE) {
+            boolean allPermissionsGranted = true;
+            for (int grantResult : grantResults) {
+                if (grantResult != PackageManager.PERMISSION_GRANTED) {
+                    allPermissionsGranted = false;
+                    break;
+                }
+            }
+            if (allPermissionsGranted) {
+                Toast.makeText(this, "All permissions granted", Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(this, "Some permissions were denied", Toast.LENGTH_LONG).show();
+            }
+        }
+    }
+
+    private void showStoragePermissionRationale() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Full Storage Access Required")
+                .setMessage("Backup and restore features require full storage access to read and write backup files in the Documents folder. Please grant 'All files access' permission.")
+                .setPositiveButton("Grant Permission", (dialog, which) -> {
+                    requestManageExternalStoragePermission();
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 
     private void showProgressBar(String message) {
