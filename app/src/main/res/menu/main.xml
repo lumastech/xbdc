@@ -20,6 +20,11 @@
         android:title="DATA RESTORE"
         app:showAsAction="never" />
 
+    <item
+        android:id="@+id/action_debug_files"
+        android:title="Debug Files"
+        app:showAsAction="never" />
+
 <!--    <item-->
 <!--        android:id="@+id/action_test"-->
 <!--        android:orderInCategory="100"-->
