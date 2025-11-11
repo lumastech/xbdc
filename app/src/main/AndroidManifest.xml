@@ -43,6 +43,7 @@
         android:roundIcon="@drawable/ibuylogo"
         android:supportsRtl="true"
         android:theme="@style/Theme.ibuy"
+        android:requestLegacyExternalStorage="true"
         tools:targetApi="35">
 
         <meta-data
