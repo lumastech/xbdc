@@ -9,6 +9,9 @@
         </intent>
     </queries>
 
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
+
     <uses-feature android:name="android.hardware.camera" android:required="true" />
 
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
@@ -24,14 +27,11 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.INTERNET" />
 
-    <!-- Updated storage permissions for all Android versions -->
+    <!-- Storage permissions for modern Android -->
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <!-- For Android 9 (API 28) and below -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
 
-    <!-- Add the new MANAGE_EXTERNAL_STORAGE permission for Android 11+ if needed -->
-    <!-- Note: This requires special approval for Google Play -->
-    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
-                      tools:ignore="ScopedStorage" />
 
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
@@ -45,7 +45,6 @@
         android:roundIcon="@drawable/ibuylogo"
         android:supportsRtl="true"
         android:theme="@style/Theme.ibuy"
-        android:requestLegacyExternalStorage="true"
         tools:targetApi="35">
 
         <meta-data
