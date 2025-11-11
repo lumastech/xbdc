@@ -1,20 +1,17 @@
 package com.edurole.ibuy;
 
-import android.content.ContentResolver;
-import android.content.ContentValues;
 import android.content.Context;
-import android.content.Intent;
-import android.database.Cursor;
+import android.media.MediaScannerConnection;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
-import android.provider.MediaStore;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.edurole.ibuy.Models.Bank;
 import com.edurole.ibuy.Models.Contract;
@@ -30,9 +27,7 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.io.OutputStream;
 import java.lang.reflect.Type;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -156,19 +151,10 @@ public class MainActivity extends AppCompatActivity implements NavListener {
             return true;
         }
 
-//        if (item.getItemId() == R.id.action_test) {
-//            utility.writeToFile("baseurl", Utility.TEST_URL);
-//            testEnv.setVisibility(View.VISIBLE);
-//            dataSync.refresh();
-//            return true;
-//        }
-
-//        if (item.getItemId() == R.id.action_prod) {
-//            utility.writeToFile("baseurl", Utility.PROD_URL);
-//            testEnv.setVisibility(View.GONE);
-//            dataSync.refresh();
-//            return true;
-//        }
+        if (item.getItemId() == R.id.action_debug_files) {
+            listBackupFiles();
+            return true;
+        }
 
         return super.onOptionsItemSelected(item);
     }
@@ -186,6 +172,71 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         });
     }
 
+    private Uri createBackupFile(String fileName, String json) throws IOException {
+        // Always use the direct file system approach for reliability
+        File documentsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS);
+        File ibuyDir = new File(documentsDir, "ibuy");
+        if (!ibuyDir.exists()) {
+            ibuyDir.mkdirs();
+        }
+        File file = new File(ibuyDir, fileName);
+
+        try (FileOutputStream fos = new FileOutputStream(file)) {
+            fos.write(json.getBytes());
+            Log.d("Backup", "Successfully created backup at: " + file.getAbsolutePath());
+
+            // Try to notify media scanner (may or may not work, but file is already accessible)
+            try {
+                MediaScannerConnection.scanFile(context, new String[]{file.getAbsolutePath()}, null, null);
+            } catch (Exception e) {
+                Log.w("Backup", "Media scanner notification failed, but file was created: " + e.getMessage());
+            }
+
+            return Uri.fromFile(file);
+        }
+    }
+
+    private String readJsonFromFile(String fileName) throws IOException {
+        // Use direct file system access for reading
+        File documentsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS);
+        File ibuyDir = new File(documentsDir, "ibuy");
+        File file = new File(ibuyDir, fileName);
+
+        Log.d("Restore", "Looking for file at: " + file.getAbsolutePath());
+
+        if (file.exists()) {
+            StringBuilder stringBuilder = new StringBuilder();
+            try (FileInputStream fis = new FileInputStream(file);
+                 BufferedReader reader = new BufferedReader(new InputStreamReader(fis))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    stringBuilder.append(line);
+                }
+                String json = stringBuilder.toString();
+                Log.d("Restore", "Successfully read file: " + fileName + ", size: " + json.length());
+                return json;
+            }
+        } else {
+            Log.e("Restore", "File does not exist: " + file.getAbsolutePath());
+
+            // List what files actually exist for debugging
+            if (ibuyDir.exists()) {
+                File[] files = ibuyDir.listFiles();
+                if (files != null) {
+                    Log.d("Restore", "Files in ibuy directory:");
+                    for (File f : files) {
+                        Log.d("Restore", " - " + f.getName() + " (" + f.length() + " bytes)");
+                    }
+                } else {
+                    Log.d("Restore", "ibuy directory exists but is empty or inaccessible");
+                }
+            } else {
+                Log.d("Restore", "ibuy directory does not exist: " + ibuyDir.getAbsolutePath());
+            }
+        }
+        return null;
+    }
+
     public void growerDataBackup() {
         showProgressBar("Backing up growers...");
         executorService.execute(() -> {
@@ -195,38 +246,21 @@ public class MainActivity extends AppCompatActivity implements NavListener {
             String fileName = "growers.json";
 
             try {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    ContentResolver resolver = context.getContentResolver();
-                    ContentValues contentValues = new ContentValues();
-                    contentValues.put(MediaStore.MediaColumns.DISPLAY_NAME, fileName);
-                    contentValues.put(MediaStore.MediaColumns.MIME_TYPE, "application/json");
-                    contentValues.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOCUMENTS + "/ibuy");
-                    Uri uri = resolver.insert(MediaStore.Files.getContentUri("external"), contentValues);
-                    if (uri != null) {
-                        try (OutputStream outputStream = resolver.openOutputStream(uri)) {
-                            if (outputStream != null) {
-                                outputStream.write(json.getBytes());
-                            }
-                        }
-                    }
+                Uri uri = createBackupFile(fileName, json);
+                if (uri != null) {
+                    Log.d("Backup", "Successfully backed up growers to: " + uri.getPath());
+                    runOnUiThread(() -> Toast.makeText(context, "Growers backup completed", Toast.LENGTH_SHORT).show());
                 } else {
-                    // Requires WRITE_EXTERNAL_STORAGE permission for API <= 28
-                    File ibuyDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), "ibuy");
-                    if (!ibuyDir.exists()) {
-                        ibuyDir.mkdirs();
-                    }
-                    File file = new File(ibuyDir, fileName);
-                    try (FileOutputStream fos = new FileOutputStream(file)) {
-                        fos.write(json.getBytes());
-                    }
+                    Log.e("Backup", "Failed to create backup file: " + fileName);
+                    runOnUiThread(() -> Toast.makeText(context, "Failed to create backup", Toast.LENGTH_LONG).show());
                 }
             } catch (IOException e) {
-                e.printStackTrace();
+                Log.e("Backup", "Error backing up growers", e);
+                runOnUiThread(() -> Toast.makeText(context, "Error backing up growers: " + e.getMessage(), Toast.LENGTH_LONG).show());
             }
             hideProgressBar();
         });
     }
-
 
     public void bankDataBackup() {
         showProgressBar("Backing up banks...");
@@ -237,33 +271,17 @@ public class MainActivity extends AppCompatActivity implements NavListener {
             String fileName = "banks.json";
 
             try {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    ContentResolver resolver = context.getContentResolver();
-                    ContentValues contentValues = new ContentValues();
-                    contentValues.put(MediaStore.MediaColumns.DISPLAY_NAME, fileName);
-                    contentValues.put(MediaStore.MediaColumns.MIME_TYPE, "application/json");
-                    contentValues.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOCUMENTS + "/ibuy");
-                    Uri uri = resolver.insert(MediaStore.Files.getContentUri("external"), contentValues);
-                    if (uri != null) {
-                        try (OutputStream outputStream = resolver.openOutputStream(uri)) {
-                            if (outputStream != null) {
-                                outputStream.write(json.getBytes());
-                            }
-                        }
-                    }
+                Uri uri = createBackupFile(fileName, json);
+                if (uri != null) {
+                    Log.d("Backup", "Successfully backed up banks to: " + uri.getPath());
+                    runOnUiThread(() -> Toast.makeText(context, "Banks backup completed", Toast.LENGTH_SHORT).show());
                 } else {
-                    // Requires WRITE_EXTERNAL_STORAGE permission for API <= 28
-                    File ibuyDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), "ibuy");
-                    if (!ibuyDir.exists()) {
-                        ibuyDir.mkdirs();
-                    }
-                    File file = new File(ibuyDir, fileName);
-                    try (FileOutputStream fos = new FileOutputStream(file)) {
-                        fos.write(json.getBytes());
-                    }
+                    Log.e("Backup", "Failed to create backup file: " + fileName);
+                    runOnUiThread(() -> Toast.makeText(context, "Failed to create backup", Toast.LENGTH_LONG).show());
                 }
             } catch (IOException e) {
-                e.printStackTrace();
+                Log.e("Backup", "Error backing up banks", e);
+                runOnUiThread(() -> Toast.makeText(context, "Error backing up banks: " + e.getMessage(), Toast.LENGTH_LONG).show());
             }
             hideProgressBar();
         });
@@ -278,33 +296,17 @@ public class MainActivity extends AppCompatActivity implements NavListener {
             String fileName = "inputs.json";
 
             try {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    ContentResolver resolver = context.getContentResolver();
-                    ContentValues contentValues = new ContentValues();
-                    contentValues.put(MediaStore.MediaColumns.DISPLAY_NAME, fileName);
-                    contentValues.put(MediaStore.MediaColumns.MIME_TYPE, "application/json");
-                    contentValues.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOCUMENTS + "/ibuy");
-                    Uri uri = resolver.insert(MediaStore.Files.getContentUri("external"), contentValues);
-                    if (uri != null) {
-                        try (OutputStream outputStream = resolver.openOutputStream(uri)) {
-                            if (outputStream != null) {
-                                outputStream.write(json.getBytes());
-                            }
-                        }
-                    }
+                Uri uri = createBackupFile(fileName, json);
+                if (uri != null) {
+                    Log.d("Backup", "Successfully backed up inputs to: " + uri.getPath());
+                    runOnUiThread(() -> Toast.makeText(context, "Inputs backup completed", Toast.LENGTH_SHORT).show());
                 } else {
-                    // Requires WRITE_EXTERNAL_STORAGE permission for API <= 28
-                    File ibuyDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), "ibuy");
-                    if (!ibuyDir.exists()) {
-                        ibuyDir.mkdirs();
-                    }
-                    File file = new File(ibuyDir, fileName);
-                    try (FileOutputStream fos = new FileOutputStream(file)) {
-                        fos.write(json.getBytes());
-                    }
+                    Log.e("Backup", "Failed to create backup file: " + fileName);
+                    runOnUiThread(() -> Toast.makeText(context, "Failed to create backup", Toast.LENGTH_LONG).show());
                 }
             } catch (IOException e) {
-                e.printStackTrace();
+                Log.e("Backup", "Error backing up inputs", e);
+                runOnUiThread(() -> Toast.makeText(context, "Error backing up inputs: " + e.getMessage(), Toast.LENGTH_LONG).show());
             }
             hideProgressBar();
         });
@@ -319,33 +321,17 @@ public class MainActivity extends AppCompatActivity implements NavListener {
             String fileName = "contracts.json";
 
             try {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    ContentResolver resolver = context.getContentResolver();
-                    ContentValues contentValues = new ContentValues();
-                    contentValues.put(MediaStore.MediaColumns.DISPLAY_NAME, fileName);
-                    contentValues.put(MediaStore.MediaColumns.MIME_TYPE, "application/json");
-                    contentValues.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOCUMENTS + "/ibuy");
-                    Uri uri = resolver.insert(MediaStore.Files.getContentUri("external"), contentValues);
-                    if (uri != null) {
-                        try (OutputStream outputStream = resolver.openOutputStream(uri)) {
-                            if (outputStream != null) {
-                                outputStream.write(json.getBytes());
-                            }
-                        }
-                    }
+                Uri uri = createBackupFile(fileName, json);
+                if (uri != null) {
+                    Log.d("Backup", "Successfully backed up contracts to: " + uri.getPath());
+                    runOnUiThread(() -> Toast.makeText(context, "Contracts backup completed", Toast.LENGTH_SHORT).show());
                 } else {
-                    // Requires WRITE_EXTERNAL_STORAGE permission for API <= 28
-                    File ibuyDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), "ibuy");
-                    if (!ibuyDir.exists()) {
-                        ibuyDir.mkdirs();
-                    }
-                    File file = new File(ibuyDir, fileName);
-                    try (FileOutputStream fos = new FileOutputStream(file)) {
-                        fos.write(json.getBytes());
-                    }
+                    Log.e("Backup", "Failed to create backup file: " + fileName);
+                    runOnUiThread(() -> Toast.makeText(context, "Failed to create backup", Toast.LENGTH_LONG).show());
                 }
             } catch (IOException e) {
-                e.printStackTrace();
+                Log.e("Backup", "Error backing up contracts", e);
+                runOnUiThread(() -> Toast.makeText(context, "Error backing up contracts: " + e.getMessage(), Toast.LENGTH_LONG).show());
             }
             hideProgressBar();
         });
@@ -360,81 +346,20 @@ public class MainActivity extends AppCompatActivity implements NavListener {
             String fileName = "crops.json";
 
             try {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    ContentResolver resolver = context.getContentResolver();
-                    ContentValues contentValues = new ContentValues();
-                    contentValues.put(MediaStore.MediaColumns.DISPLAY_NAME, fileName);
-                    contentValues.put(MediaStore.MediaColumns.MIME_TYPE, "application/json");
-                    contentValues.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOCUMENTS + "/ibuy");
-                    Uri uri = resolver.insert(MediaStore.Files.getContentUri("external"), contentValues);
-                    if (uri != null) {
-                        try (OutputStream outputStream = resolver.openOutputStream(uri)) {
-                            if (outputStream != null) {
-                                outputStream.write(json.getBytes());
-                            }
-                        }
-                    }
+                Uri uri = createBackupFile(fileName, json);
+                if (uri != null) {
+                    Log.d("Backup", "Successfully backed up crops to: " + uri.getPath());
+                    runOnUiThread(() -> Toast.makeText(context, "Crops backup completed", Toast.LENGTH_SHORT).show());
                 } else {
-                    // Requires WRITE_EXTERNAL_STORAGE permission for API <= 28
-                    File ibuyDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), "ibuy");
-                    if (!ibuyDir.exists()) {
-                        ibuyDir.mkdirs();
-                    }
-                    File file = new File(ibuyDir, fileName);
-                    try (FileOutputStream fos = new FileOutputStream(file)) {
-                        fos.write(json.getBytes());
-                    }
+                    Log.e("Backup", "Failed to create backup file: " + fileName);
+                    runOnUiThread(() -> Toast.makeText(context, "Failed to create backup", Toast.LENGTH_LONG).show());
                 }
             } catch (IOException e) {
-                e.printStackTrace();
+                Log.e("Backup", "Error backing up crops", e);
+                runOnUiThread(() -> Toast.makeText(context, "Error backing up crops: " + e.getMessage(), Toast.LENGTH_LONG).show());
             }
             hideProgressBar();
         });
-    }
-
-    private String readJsonFromFile(String fileName) throws IOException {
-        String json = null;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            ContentResolver resolver = context.getContentResolver();
-            Uri collection = MediaStore.Files.getContentUri("external");
-            String[] projection = new String[]{MediaStore.Files.FileColumns._ID};
-            String selection = MediaStore.Files.FileColumns.RELATIVE_PATH + "=? AND " + MediaStore.Files.FileColumns.DISPLAY_NAME + "=?";
-            String[] selectionArgs = new String[]{Environment.DIRECTORY_DOCUMENTS + "/ibuy/", fileName};
-
-            try (Cursor cursor = resolver.query(collection, projection, selection, selectionArgs, null)) {
-                if (cursor != null && cursor.moveToFirst()) {
-                    int idColumn = cursor.getColumnIndex(MediaStore.Files.FileColumns._ID);
-                    if (idColumn != -1) {
-                        long id = cursor.getLong(idColumn);
-                        Uri uri = Uri.withAppendedPath(MediaStore.Files.getContentUri("external"), String.valueOf(id));
-                        try (InputStream inputStream = resolver.openInputStream(uri);
-                             BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream))) {
-                            StringBuilder stringBuilder = new StringBuilder();
-                            String line;
-                            while ((line = reader.readLine()) != null) {
-                                stringBuilder.append(line);
-                            }
-                            json = stringBuilder.toString();
-                        }
-                    }
-                }
-            }
-        } else {
-            File ibuyDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), "ibuy");
-            File file = new File(ibuyDir, fileName);
-            if (file.exists()) {
-                StringBuilder stringBuilder = new StringBuilder();
-                try (FileInputStream fis = new FileInputStream(file);
-                     BufferedReader reader = new BufferedReader(new InputStreamReader(fis))) {
-                    String line;
-                    while ((line = reader.readLine()) != null) {
-                        stringBuilder.append(line);
-                    }
-                    json = stringBuilder.toString();
-                }
-            }
-        }
-        return json;
     }
 
     public void growerDataRestore() {
@@ -443,18 +368,26 @@ public class MainActivity extends AppCompatActivity implements NavListener {
             String fileName = "growers.json";
             try {
                 String json = readJsonFromFile(fileName);
-                if (json != null) {
+                if (json != null && !json.isEmpty()) {
                     Gson gson = new Gson();
-                    Type userListType = new TypeToken<List<User>>() {
-                    }.getType();
+                    Type userListType = new TypeToken<List<User>>() {}.getType();
                     List<User> items = gson.fromJson(json, userListType);
+                    int count = 0;
                     for (User item : items) {
                         item.id = 0;
                         dataSync.putData(item);
+                        count++;
                     }
+                    Log.d("Restore", "Restored " + count + " growers");
+                    int finalCount = count;
+                    runOnUiThread(() -> Toast.makeText(context, "Restored " + finalCount + " growers", Toast.LENGTH_SHORT).show());
+                } else {
+                    Log.e("Restore", "No data found in file: " + fileName);
+                    runOnUiThread(() -> Toast.makeText(context, "No backup file found for growers", Toast.LENGTH_LONG).show());
                 }
             } catch (IOException e) {
-                e.printStackTrace();
+                Log.e("Restore", "Error restoring growers", e);
+                runOnUiThread(() -> Toast.makeText(context, "Error restoring growers: " + e.getMessage(), Toast.LENGTH_LONG).show());
             }
             hideProgressBar();
         });
@@ -466,18 +399,26 @@ public class MainActivity extends AppCompatActivity implements NavListener {
             String fileName = "banks.json";
             try {
                 String json = readJsonFromFile(fileName);
-                if (json != null) {
+                if (json != null && !json.isEmpty()) {
                     Gson gson = new Gson();
-                    Type bankListType = new TypeToken<List<Bank>>() {
-                    }.getType();
+                    Type bankListType = new TypeToken<List<Bank>>() {}.getType();
                     List<Bank> items = gson.fromJson(json, bankListType);
+                    int count = 0;
                     for (Bank item : items) {
                         item.id = 0;
                         dataSync.putData(item);
+                        count++;
                     }
+                    Log.d("Restore", "Restored " + count + " banks");
+                    int finalCount = count;
+                    runOnUiThread(() -> Toast.makeText(context, "Restored " + finalCount + " banks", Toast.LENGTH_SHORT).show());
+                } else {
+                    Log.e("Restore", "No data found in file: " + fileName);
+                    runOnUiThread(() -> Toast.makeText(context, "No backup file found for banks", Toast.LENGTH_LONG).show());
                 }
             } catch (IOException e) {
-                e.printStackTrace();
+                Log.e("Restore", "Error restoring banks", e);
+                runOnUiThread(() -> Toast.makeText(context, "Error restoring banks: " + e.getMessage(), Toast.LENGTH_LONG).show());
             }
             hideProgressBar();
         });
@@ -489,18 +430,26 @@ public class MainActivity extends AppCompatActivity implements NavListener {
             String fileName = "inputs.json";
             try {
                 String json = readJsonFromFile(fileName);
-                if (json != null) {
+                if (json != null && !json.isEmpty()) {
                     Gson gson = new Gson();
-                    Type inputListType = new TypeToken<List<Input>>() {
-                    }.getType();
+                    Type inputListType = new TypeToken<List<Input>>() {}.getType();
                     List<Input> items = gson.fromJson(json, inputListType);
+                    int count = 0;
                     for (Input item : items) {
                         item.id = 0;
                         dataSync.putData(item);
+                        count++;
                     }
+                    Log.d("Restore", "Restored " + count + " inputs");
+                    int finalCount = count;
+                    runOnUiThread(() -> Toast.makeText(context, "Restored " + finalCount + " inputs", Toast.LENGTH_SHORT).show());
+                } else {
+                    Log.e("Restore", "No data found in file: " + fileName);
+                    runOnUiThread(() -> Toast.makeText(context, "No backup file found for inputs", Toast.LENGTH_LONG).show());
                 }
             } catch (IOException e) {
-                e.printStackTrace();
+                Log.e("Restore", "Error restoring inputs", e);
+                runOnUiThread(() -> Toast.makeText(context, "Error restoring inputs: " + e.getMessage(), Toast.LENGTH_LONG).show());
             }
             hideProgressBar();
         });
@@ -512,18 +461,26 @@ public class MainActivity extends AppCompatActivity implements NavListener {
             String fileName = "contracts.json";
             try {
                 String json = readJsonFromFile(fileName);
-                if (json != null) {
+                if (json != null && !json.isEmpty()) {
                     Gson gson = new Gson();
-                    Type contractListType = new TypeToken<List<Contract>>() {
-                    }.getType();
+                    Type contractListType = new TypeToken<List<Contract>>() {}.getType();
                     List<Contract> items = gson.fromJson(json, contractListType);
+                    int count = 0;
                     for (Contract item : items) {
                         item.id = 0;
                         dataSync.putData(item);
+                        count++;
                     }
+                    Log.d("Restore", "Restored " + count + " contracts");
+                    int finalCount = count;
+                    runOnUiThread(() -> Toast.makeText(context, "Restored " + finalCount + " contracts", Toast.LENGTH_SHORT).show());
+                } else {
+                    Log.e("Restore", "No data found in file: " + fileName);
+                    runOnUiThread(() -> Toast.makeText(context, "No backup file found for contracts", Toast.LENGTH_LONG).show());
                 }
             } catch (IOException e) {
-                e.printStackTrace();
+                Log.e("Restore", "Error restoring contracts", e);
+                runOnUiThread(() -> Toast.makeText(context, "Error restoring contracts: " + e.getMessage(), Toast.LENGTH_LONG).show());
             }
             hideProgressBar();
         });
@@ -535,20 +492,81 @@ public class MainActivity extends AppCompatActivity implements NavListener {
             String fileName = "crops.json";
             try {
                 String json = readJsonFromFile(fileName);
-                if (json != null) {
+                if (json != null && !json.isEmpty()) {
                     Gson gson = new Gson();
-                    Type cropListType = new TypeToken<List<Crop>>() {
-                    }.getType();
+                    Type cropListType = new TypeToken<List<Crop>>() {}.getType();
                     List<Crop> items = gson.fromJson(json, cropListType);
+                    int count = 0;
                     for (Crop item : items) {
                         item.id = 0;
                         dataSync.putData(item);
+                        count++;
                     }
+                    Log.d("Restore", "Restored " + count + " crops");
+                    int finalCount = count;
+                    runOnUiThread(() -> Toast.makeText(context, "Restored " + finalCount + " crops", Toast.LENGTH_SHORT).show());
+                } else {
+                    Log.e("Restore", "No data found in file: " + fileName);
+                    runOnUiThread(() -> Toast.makeText(context, "No backup file found for crops", Toast.LENGTH_LONG).show());
                 }
             } catch (IOException e) {
-                e.printStackTrace();
+                Log.e("Restore", "Error restoring crops", e);
+                runOnUiThread(() -> Toast.makeText(context, "Error restoring crops: " + e.getMessage(), Toast.LENGTH_LONG).show());
             }
             hideProgressBar();
+        });
+    }
+
+    public void listBackupFiles() {
+        showProgressBar("Checking backup files...");
+        executorService.execute(() -> {
+            File documentsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS);
+            File ibuyDir = new File(documentsDir, "ibuy");
+
+            StringBuilder result = new StringBuilder();
+            result.append("Backup Files Status:\n\n");
+
+            String[] fileNames = {"growers.json", "banks.json", "inputs.json", "contracts.json", "crops.json"};
+
+            if (!ibuyDir.exists()) {
+                result.append("Backup directory not found\n");
+                result.append("Expected: ").append(ibuyDir.getAbsolutePath());
+            } else {
+                for (String fileName : fileNames) {
+                    File file = new File(ibuyDir, fileName);
+                    if (file.exists()) {
+                        long fileSize = file.length();
+                        result.append("✓ ").append(fileName).append(" (").append(fileSize).append(" bytes)\n");
+                    } else {
+                        result.append("✗ ").append(fileName).append(" (Not found)\n");
+                    }
+                }
+
+                // Also list any other files in the directory
+                File[] allFiles = ibuyDir.listFiles();
+                if (allFiles != null && allFiles.length > fileNames.length) {
+                    result.append("\nOther files in directory:\n");
+                    for (File file : allFiles) {
+                        boolean isListed = false;
+                        for (String listedFile : fileNames) {
+                            if (file.getName().equals(listedFile)) {
+                                isListed = true;
+                                break;
+                            }
+                        }
+                        if (!isListed) {
+                            result.append("• ").append(file.getName()).append(" (").append(file.length()).append(" bytes)\n");
+                        }
+                    }
+                }
+            }
+
+            final String finalResult = result.toString();
+            runOnUiThread(() -> {
+                hideProgressBar();
+                Toast.makeText(context, finalResult, Toast.LENGTH_LONG).show();
+                Log.d("BackupFiles", finalResult);
+            });
         });
     }
 }
