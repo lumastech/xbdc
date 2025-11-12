@@ -2,11 +2,11 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <item
-        android:id="@+id/action_sync"
-        android:orderInCategory="100"
-        android:title="REFRESH DATA"
-        app:showAsAction="never" />
+<!--    <item-->
+<!--        android:id="@+id/action_sync"-->
+<!--        android:orderInCategory="100"-->
+<!--        android:title="REFRESH DATA"-->
+<!--        app:showAsAction="never" />-->
 
     <item
         android:id="@+id/action_backup"
@@ -20,10 +20,10 @@
         android:title="DATA RESTORE"
         app:showAsAction="never" />
 
-    <item
-        android:id="@+id/action_debug_files"
-        android:title="Debug Files"
-        app:showAsAction="never" />
+<!--    <item-->
+<!--        android:id="@+id/action_debug_files"-->
+<!--        android:title="Debug Files"-->
+<!--        app:showAsAction="never" />-->
 
 <!--    <item-->
 <!--        android:id="@+id/action_test"-->
