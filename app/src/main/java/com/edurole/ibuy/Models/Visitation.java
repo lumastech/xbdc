@@ -108,7 +108,11 @@ public class Visitation implements Parcelable {
     public boolean stalkDestructionTraining;
     public String nextContractingDate;
 
-    protected Visitation(Parcel in) {
+    public Visitation(){
+
+    }
+
+    private Visitation(Parcel in) {
         gvSection = in.readString();
         period = in.readString();
         loanRecoveryAmount = in.readDouble();
