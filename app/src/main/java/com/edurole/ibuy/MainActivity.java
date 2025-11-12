@@ -84,7 +84,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         utility = new Utility(context);
         Utility.cardView = findViewById(R.id.cardView);
         dataSync = new DataSync(context);
-//        dataSync.syncData();
+        dataSync.syncData();
 
         testEnv = findViewById(R.id.test_env);
         progressBarCard = findViewById(R.id.progress_bar_card);
@@ -144,10 +144,10 @@ public class MainActivity extends AppCompatActivity implements NavListener {
             return true;
         }
 
-        if (item.getItemId() == R.id.action_sync) {
-            dataSync.refresh();
-            return true;
-        }
+//        if (item.getItemId() == R.id.action_sync) {
+//            dataSync.refresh();
+//            return true;
+//        }
 
         if (item.getItemId() == R.id.action_backup) {
             growerDataBackup();
@@ -167,10 +167,10 @@ public class MainActivity extends AppCompatActivity implements NavListener {
             return true;
         }
 
-        if (item.getItemId() == R.id.action_debug_files) {
-            listBackupFiles();
-            return true;
-        }
+//        if (item.getItemId() == R.id.action_debug_files) {
+//            listBackupFiles();
+//            return true;
+//        }
 
         return super.onOptionsItemSelected(item);
     }
@@ -201,9 +201,6 @@ public class MainActivity extends AppCompatActivity implements NavListener {
 
         if (!permissionsToRequest.isEmpty()) {
             ActivityCompat.requestPermissions(this, permissionsToRequest.toArray(new String[0]), STORAGE_PERMISSION_REQUEST_CODE);
-        } else {
-            // All permissions already granted
-            Toast.makeText(this, "All permissions granted", Toast.LENGTH_SHORT).show();
         }
     }
 
