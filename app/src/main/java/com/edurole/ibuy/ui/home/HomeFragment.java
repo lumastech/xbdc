@@ -1,32 +1,62 @@
 package com.edurole.ibuy.ui.home;
 
+import static androidx.core.content.ContextCompat.getSystemService;
+
+import android.app.ProgressDialog;
 import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.net.ConnectivityManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.bumptech.glide.Glide;
+import com.edurole.ibuy.Api;
 import com.edurole.ibuy.DataSync;
+import com.edurole.ibuy.Models.ApiResponse;
+import com.edurole.ibuy.Models.Bank;
+import com.edurole.ibuy.Models.Bank_;
+import com.edurole.ibuy.Models.Club;
+import com.edurole.ibuy.Models.Contract;
+import com.edurole.ibuy.Models.Contract_;
+import com.edurole.ibuy.Models.Crop;
+import com.edurole.ibuy.Models.Crop_;
+import com.edurole.ibuy.Models.Grower;
+import com.edurole.ibuy.Models.Input;
+import com.edurole.ibuy.Models.Input_;
+import com.edurole.ibuy.Models.ResponseData;
+import com.edurole.ibuy.Models.SortCode;
+import com.edurole.ibuy.Models.User;
+import com.edurole.ibuy.Models.User_;
 import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
+import com.google.android.datatransport.backend.cct.BuildConfig;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
+
+import io.objectbox.query.Query;
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class HomeFragment extends Fragment {
     View growersBtn, bookingsBtn, baleWarehouseReclassifyBtn;
     View cropsSyncBtn, contractSyncBtn, banksSyncBtn, dispatchBtn, dispatchReceiveBtn;
     TextView growerCount, bookingCount;
-    TextView cropSyncCount, contractSyncCount, bankSyncCount;
+    TextView cropSyncCount, contractSyncCount, bankSyncCount, tvGrowerCount, tvLocalCount, appVersion;
     View moistureCheckBtn, ntrmCheckBtn, baleGradingBtn, baleArbitrationBtn;
     View addBookingBtn, registerBtn;
 
@@ -34,6 +64,8 @@ public class HomeFragment extends Fragment {
     Context context;
     DataSync dataSync;
     View rowOne, rowTwo;
+    ProgressDialog dialog;
+    private Button refreshBtn;
     private NavListener listener;
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
@@ -67,6 +99,30 @@ public class HomeFragment extends Fragment {
         rowOne = view.findViewById(R.id.row_one);
         rowTwo = view.findViewById(R.id.row_two);
 
+        tvGrowerCount = view.findViewById(R.id.tv_grower_count);
+        tvLocalCount = view.findViewById(R.id.tv_local_grower_count);
+        appVersion = view.findViewById(R.id.app_version);
+        refreshBtn = view.findViewById(R.id.btn_refresh);
+
+
+        // get app version
+        String packageName = context.getPackageName(); // This gets your app's package name
+        PackageInfo packageInfo = null;
+        try {
+            PackageManager pm = context.getPackageManager();
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                packageInfo = pm.getPackageInfo(packageName, PackageManager.PackageInfoFlags.of(0));
+            } else {
+                packageInfo = pm.getPackageInfo(packageName, 0);
+            }
+            appVersion.setText("V"+ packageInfo.versionName);
+        } catch (PackageManager.NameNotFoundException e) {
+            e.printStackTrace();
+        }
+
+
+
+
         /*
          *  statistics tet views
          */
@@ -94,6 +150,13 @@ public class HomeFragment extends Fragment {
             rowOne.setVisibility(View.GONE);
             rowTwo.setVisibility(View.GONE);
         }
+
+        refreshBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                refresh();
+            }
+        });
 
         setViews();
 
@@ -226,9 +289,257 @@ public class HomeFragment extends Fragment {
 
     private void setViews(){
         growerCount.setText(String.valueOf(dataSync.countGrowers(null)));
-
         cropSyncCount.setText(String.valueOf(dataSync.countCrops("Synced")));
         contractSyncCount.setText(String.valueOf(dataSync.countContracts("Synced")));
         bankSyncCount.setText(String.valueOf(dataSync.countBanks("Synced")));
+        tvGrowerCount.setText(String.valueOf(dataSync.countGrowers(null)));
+        tvLocalCount.setText(String.valueOf(dataSync.countGrowers("Local")));
+
+
+
+    }
+
+    private  void refresh(){
+        syncGrowers();
+    }
+
+    public void syncGrowers() {
+        try {
+            ConnectivityManager cm = getSystemService(context, ConnectivityManager.class);
+            assert cm != null;
+            if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()) {
+                Query<User> query = dataSync.userBox.query(User_.sync_status.equal("Local")).build();
+                User grower = query.findFirst();
+                query.close();
+
+                if (grower != null) {
+                    registerUser(grower);
+                    setViews();
+                }else {
+                    getData();
+                    setViews();
+                }
+            }
+        } catch (Exception ignored) {}
+    }
+
+    public void registerUser(User request){
+        try {
+            showProgress("Uploading Data", "Uploading grower data to server. Please wait...");
+            Grower grower = new Grower(request);
+            grower.contracts = dataSync.getContracts(request.nrc);
+            grower.inputs = dataSync.getInput(request.nrc);
+            grower.banks = dataSync.getBank(request.nrc);
+            grower.crops = dataSync.getAllCrops(request.nrc);
+            grower.inspections = dataSync.getInspections(request.nrc);
+
+            Call<ResponseData<Grower>> ticketResponseCall = Api.apiCall().register(grower, utility.token());
+
+            ticketResponseCall.enqueue(new Callback<ResponseData<Grower>>() {
+                @Override
+                public void onResponse(@NonNull Call<ResponseData<Grower>> call, @NonNull Response<ResponseData<Grower>> response) {
+                    hideProgressBar();
+                    if (response.isSuccessful()){
+                        if (response.body() != null && Objects.equals(response.body().message, "Unauthorized")) {
+                            utility.logout();
+                            return;
+                        }
+                        if (response.body() != null) {
+                            if(response.body().errors != null && !response.body().errors.isEmpty()) {
+                                if (!response.body().errors.contains("Contract")) {
+                                    for (Contract c: grower.contracts){
+                                        c.sync_status = "Synced";
+                                        dataSync.contractBox.put(c);
+                                    }
+                                }
+
+                                if (!response.body().errors.contains("Input")) {
+                                    for (Input i: grower.inputs){
+                                        i.sync_status = "Synced";
+                                        dataSync.inputBox.put(i);
+                                    }
+                                }
+
+                                if (!response.body().errors.contains("Crop")) {
+                                    for (Crop c: grower.crops){
+                                        c.sync_status = "Synced";
+                                        dataSync.cropBox.put(c);
+                                    }
+                                }
+
+                                if (!response.body().errors.contains("Bank")) {
+                                    if (grower.banks != null){
+                                        grower.banks.sync_status = "Synced";
+                                        dataSync.bankBox.put(grower.banks);
+                                    }
+                                }
+                            } else {
+                                String s = "Synced";
+                                // on success, update local data status to online
+                                request.sync_status = s;  // Update sync status
+                                dataSync.userBox.put(request);  // Save updated user
+
+                                for (Contract c: grower.contracts){
+                                    c.sync_status = s;
+                                    dataSync.contractBox.put(c);
+                                }
+
+                                for (Input i: grower.inputs){
+                                    i.sync_status = s;
+                                    dataSync.inputBox.put(i);
+                                }
+
+                                for (Crop c: grower.crops){
+                                    c.sync_status = s;
+                                    dataSync.cropBox.put(c);
+                                }
+
+                                if (grower.banks != null){
+                                    grower.banks.sync_status = s;
+                                    dataSync.bankBox.put(grower.banks);
+                                }
+                            }
+                            syncGrowers();
+                            setViews();
+                        }
+                    }
+                }
+
+                @Override
+                public void onFailure(@NonNull Call<ResponseData<Grower>> call, @NonNull Throwable t) {
+                    hideProgressBar();
+                    utility.dialog(t.getMessage());
+                }
+            });
+        } catch (Exception e) {
+            hideProgressBar();
+            utility.dialog(e.getMessage());
+        }
+    }
+
+    public void getData(){
+        try {
+            showProgress("Getting data...", "Now let's get fresh data from server...");
+            Call<ApiResponse> ticketResponseCall2 = Api.apiCall().getData(utility.token());
+            ticketResponseCall2.enqueue(new Callback<ApiResponse>() {
+                @Override
+                public void onResponse(@NonNull Call<ApiResponse> call, @NonNull Response<ApiResponse> response) {
+                    hideProgressBar();
+                    if (response.isSuccessful()){
+                        if (response.body() != null && Objects.equals(response.body().getMessage(), "Unauthorized")) {
+                            utility.logout();
+                            return;
+                        }
+
+                        // update local crops
+                        if (response.body() != null && response.body().getCrops() !=null && !response.body().getCrops().isEmpty()){
+                            try {
+                                Query<Crop> query = dataSync.cropBox.query(Crop_.sync_status.equal("Synced")).build();
+                                query.remove();
+                                query.close();
+                            } catch (Exception ignored){}
+                            for (Crop crop: response.body().getCrops()){
+                                crop.sync_status = "Synced";
+                                dataSync.putData(crop);
+                            }
+                        }
+
+                        //update local Contracts
+                        if (response.body() != null && response.body().getContracts() !=null && !response.body().getContracts().isEmpty()){
+                            try {
+                                Query<Contract> query = dataSync.contractBox.query(Contract_.sync_status.equal("Synced")).build();
+                                query.remove();
+                                query.close();
+                            } catch (Exception ignored){}
+
+                            for (Contract contract: response.body().getContracts()){
+                                contract.sync_status = "Synced";
+                                dataSync.putData(contract);
+                            }
+                        }
+
+                        //update local banks
+                        if (response.body() != null && response.body().getBanks() !=null && !response.body().getBanks().isEmpty()){
+                            try {
+                                Query<Bank> query = dataSync.bankBox.query(Bank_.sync_status.equal("Synced")).build();
+                                query.remove();
+                                query.close();
+                            } catch (Exception ignored){}
+
+                            for (Bank bank: response.body().getBanks()){
+                                bank.sync_status = "Synced";
+                                dataSync.putData(bank);
+                            }
+                        }
+
+                        //update local inputs
+                        if (response.body() != null && response.body().getInputs() !=null && !response.body().getInputs().isEmpty()){
+                            try {
+                                Query<Input> query = dataSync.inputBox.query(Input_.sync_status.equal("Synced")).build();
+                                query.remove();
+                                query.close();
+                            } catch (Exception ignored){}
+
+                            for (Input input: response.body().getInputs()){
+                                input.sync_status = "Synced";
+                                dataSync.putData(input);
+                            }
+                        }
+
+                        //update local inputs
+                        if (response.body() != null && response.body().sortCodes !=null && !response.body().sortCodes.isEmpty()){
+                            dataSync.sortCodeBox.removeAll(); // remove all Banks local data so that we don't have duplicates
+                            for (SortCode code: response.body().sortCodes){
+                                dataSync.putData(code);
+                            }
+                        }
+
+                        if (response.body() != null && response.body().getClubs() !=null && !response.body().getClubs().isEmpty()) {
+                            dataSync.clubBox.removeAll();
+                            for (Club club: response.body().getClubs()){
+                                dataSync.putData(club);
+                            }
+                        }
+
+                        if (response.body() != null && response.body().getGrowers() !=null && !response.body().getGrowers().isEmpty()) {
+                            try {
+                                Query<User> query = dataSync.userBox.query(User_.sync_status.equal("Synced")).build();
+                                query.remove();
+                                query.close();
+                            } catch (Exception ignored){}
+
+                            for (Grower grower: response.body().getGrowers()){
+                                User query = dataSync.userBox.query(User_.nrc.equal(grower.GovernmentID)).build().findFirst();
+                                if (query == null) {  // Skill local data pending update.
+                                    User user = new User(grower);
+                                    user.sync_status = "Synced";
+                                    dataSync.putData(user);
+                                }
+                            }
+                        }
+                    }
+                    setViews();
+                }
+
+                @Override
+                public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {
+                    hideProgressBar();
+                    utility.dialog(t.getMessage());
+                }
+            });
+        } catch (Exception e) {
+            hideProgressBar();
+            utility.dialog(e.getMessage());
+        }
+    }
+
+    public void showProgress(String title,String message) {
+        dialog = ProgressDialog.show(context, title,message, true);
+    }
+
+    public void hideProgressBar(){
+        if (dialog != null) {
+            dialog.dismiss();
+        }
     }
 }
