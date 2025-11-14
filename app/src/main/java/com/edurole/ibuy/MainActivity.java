@@ -46,6 +46,7 @@ import androidx.cardview.widget.CardView;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.fragment.app.FragmentTransaction;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
@@ -110,6 +111,9 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_main);
         NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
         NavigationUI.setupWithNavController(navigationView, navController);
+
+        getSupportFragmentManager().beginTransaction().replace(R.id.menu_fragment, new MenuFragment())
+                .setTransition(FragmentTransaction.TRANSIT_FRAGMENT_OPEN).commit();
     }
 
     @Override
@@ -127,7 +131,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     }
 
     @Override
-    public void onButtonClicked(int id) {
+    public void onNavigate(int id) {
         navController.navigate(id);
     }
 
@@ -178,8 +182,8 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     private void checkAndRequestPermissions() {
         List<String> permissionsToRequest = new ArrayList<>();
 
-        // For Android 10 and below, use traditional storage permissions
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+        // For Android 10 and below, request traditional storage permissions
+        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.Q) { // Android 10 and below
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
                 permissionsToRequest.add(Manifest.permission.READ_EXTERNAL_STORAGE);
             }
@@ -190,13 +194,17 @@ public class MainActivity extends AppCompatActivity implements NavListener {
             // For Android 11+, check MANAGE_EXTERNAL_STORAGE
             if (!Environment.isExternalStorageManager()) {
                 requestManageExternalStoragePermission();
-                return; // Don't proceed with other permissions until this is granted
+                return;
             }
         }
 
-        // Request other permissions (camera, location, etc.)
+        // Request other permissions
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
             permissionsToRequest.add(Manifest.permission.CAMERA);
+        }
+
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            permissionsToRequest.add(Manifest.permission.ACCESS_FINE_LOCATION);
         }
 
         if (!permissionsToRequest.isEmpty()) {
@@ -266,8 +274,10 @@ public class MainActivity extends AppCompatActivity implements NavListener {
             }
             if (allPermissionsGranted) {
                 Toast.makeText(this, "All permissions granted", Toast.LENGTH_SHORT).show();
+                // You can automatically retry the backup/restore operation here if you want
             } else {
-                Toast.makeText(this, "Some permissions were denied", Toast.LENGTH_LONG).show();
+                Toast.makeText(this, "Storage permissions are required for backup and restore functionality", Toast.LENGTH_LONG).show();
+                showStoragePermissionRationale();
             }
         }
     }
@@ -294,6 +304,21 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         runOnUiThread(() -> {
             progressBarCard.setVisibility(View.GONE);
         });
+    }
+
+    public boolean hasStoragePermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            // Android 11+ - need MANAGE_EXTERNAL_STORAGE
+            return Environment.isExternalStorageManager();
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            // Android 10 - with requestLegacyExternalStorage, traditional permissions should work
+            return ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED &&
+                    ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
+        } else {
+            // Android 9 and below - traditional permissions
+            return ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED &&
+                    ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
+        }
     }
 
     private Uri createBackupFile(String fileName, String json) throws IOException {
@@ -362,6 +387,11 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     }
 
     public void growerDataBackup() {
+        if (hasStoragePermission()) {
+            Toast.makeText(this, "Storage permission required for backup", Toast.LENGTH_SHORT).show();
+            checkAndRequestPermissions();
+            return;
+        }
         showProgressBar("Backing up growers...");
         executorService.execute(() -> {
             List<User> items = dataSync.getGrowers(null);
@@ -387,6 +417,11 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     }
 
     public void bankDataBackup() {
+        if (hasStoragePermission()) {
+            Toast.makeText(this, "Storage permission required for backup", Toast.LENGTH_SHORT).show();
+            checkAndRequestPermissions();
+            return;
+        }
         showProgressBar("Backing up banks...");
         executorService.execute(() -> {
             List<Bank> items = dataSync.getBanks();
@@ -412,6 +447,11 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     }
 
     public void inputDataBackup() {
+        if (hasStoragePermission()) {
+            Toast.makeText(this, "Storage permission required for backup", Toast.LENGTH_SHORT).show();
+            checkAndRequestPermissions();
+            return;
+        }
         showProgressBar("Backing up inputs...");
         executorService.execute(() -> {
             List<Input> items = dataSync.getInput(null);
@@ -437,6 +477,11 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     }
 
     public void contractDataBackup() {
+        if (hasStoragePermission()) {
+            Toast.makeText(this, "Storage permission required for backup", Toast.LENGTH_SHORT).show();
+            checkAndRequestPermissions();
+            return;
+        }
         showProgressBar("Backing up contracts...");
         executorService.execute(() -> {
             List<Contract> items = dataSync.getContracts(null);
@@ -462,6 +507,11 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     }
 
     public void cropDataBackup() {
+        if (hasStoragePermission()) {
+            Toast.makeText(this, "Storage permission required for backup", Toast.LENGTH_SHORT).show();
+            checkAndRequestPermissions();
+            return;
+        }
         showProgressBar("Backing up crops...");
         executorService.execute(() -> {
             List<Crop> items = dataSync.getAllCrops(null);
@@ -487,6 +537,11 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     }
 
     public void growerDataRestore() {
+        if (hasStoragePermission()) {
+            Toast.makeText(this, "Storage permission required for backup", Toast.LENGTH_SHORT).show();
+            checkAndRequestPermissions();
+            return;
+        }
         showProgressBar("Restoring growers...");
         executorService.execute(() -> {
             String fileName = "growers.json";
@@ -518,6 +573,11 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     }
 
     public void bankDataRestore() {
+        if (hasStoragePermission()) {
+            Toast.makeText(this, "Storage permission required for backup", Toast.LENGTH_SHORT).show();
+            checkAndRequestPermissions();
+            return;
+        }
         showProgressBar("Restoring banks...");
         executorService.execute(() -> {
             String fileName = "banks.json";
@@ -549,6 +609,11 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     }
 
     public void inputDataRestore() {
+        if (hasStoragePermission()) {
+            Toast.makeText(this, "Storage permission required for backup", Toast.LENGTH_SHORT).show();
+            checkAndRequestPermissions();
+            return;
+        }
         showProgressBar("Restoring inputs...");
         executorService.execute(() -> {
             String fileName = "inputs.json";
@@ -580,6 +645,11 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     }
 
     public void contractDataRestore() {
+        if (hasStoragePermission()) {
+            Toast.makeText(this, "Storage permission required for backup", Toast.LENGTH_SHORT).show();
+            checkAndRequestPermissions();
+            return;
+        }
         showProgressBar("Restoring contracts...");
         executorService.execute(() -> {
             String fileName = "contracts.json";
@@ -611,6 +681,11 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     }
 
     public void cropDataRestore() {
+        if (hasStoragePermission()) {
+            Toast.makeText(this, "Storage permission required for backup", Toast.LENGTH_SHORT).show();
+            checkAndRequestPermissions();
+            return;
+        }
         showProgressBar("Restoring crops...");
         executorService.execute(() -> {
             String fileName = "crops.json";
@@ -641,56 +716,4 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         });
     }
 
-    public void listBackupFiles() {
-        showProgressBar("Checking backup files...");
-        executorService.execute(() -> {
-            File documentsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS);
-            File ibuyDir = new File(documentsDir, "ibuy");
-
-            StringBuilder result = new StringBuilder();
-            result.append("Backup Files Status:\n\n");
-
-            String[] fileNames = {"growers.json", "banks.json", "inputs.json", "contracts.json", "crops.json"};
-
-            if (!ibuyDir.exists()) {
-                result.append("Backup directory not found\n");
-                result.append("Expected: ").append(ibuyDir.getAbsolutePath());
-            } else {
-                for (String fileName : fileNames) {
-                    File file = new File(ibuyDir, fileName);
-                    if (file.exists()) {
-                        long fileSize = file.length();
-                        result.append("✓ ").append(fileName).append(" (").append(fileSize).append(" bytes)\n");
-                    } else {
-                        result.append("✗ ").append(fileName).append(" (Not found)\n");
-                    }
-                }
-
-                // Also list any other files in the directory
-                File[] allFiles = ibuyDir.listFiles();
-                if (allFiles != null && allFiles.length > fileNames.length) {
-                    result.append("\nOther files in directory:\n");
-                    for (File file : allFiles) {
-                        boolean isListed = false;
-                        for (String listedFile : fileNames) {
-                            if (file.getName().equals(listedFile)) {
-                                isListed = true;
-                                break;
-                            }
-                        }
-                        if (!isListed) {
-                            result.append("• ").append(file.getName()).append(" (").append(file.length()).append(" bytes)\n");
-                        }
-                    }
-                }
-            }
-
-            final String finalResult = result.toString();
-            runOnUiThread(() -> {
-                hideProgressBar();
-                Toast.makeText(context, finalResult, Toast.LENGTH_LONG).show();
-                Log.d("BackupFiles", finalResult);
-            });
-        });
-    }
 }

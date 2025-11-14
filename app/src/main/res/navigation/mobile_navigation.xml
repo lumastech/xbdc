@@ -194,4 +194,10 @@
         android:name="com.edurole.ibuy.visitation.VisitationFragment"
         android:label="Visitation"
         tools:layout="@layout/fragment_visitation" />
+
+    <fragment
+        android:id="@+id/nav_settings"
+        android:name="com.edurole.ibuy.SettingsFragment"
+        android:label="Configuration"
+        tools:layout="@layout/fragment_settings" />
 </navigation>
