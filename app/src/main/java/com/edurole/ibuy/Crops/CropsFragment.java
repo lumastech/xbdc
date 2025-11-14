@@ -14,12 +14,9 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.ImageButton;
 import android.widget.TextView;
 
-import com.edurole.ibuy.Contract.ContractAdapter;
 import com.edurole.ibuy.DataSync;
-import com.edurole.ibuy.Models.Contract;
 import com.edurole.ibuy.Models.Crop;
 import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.ObjectBox;
@@ -27,9 +24,6 @@ import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
 
 import java.util.List;
-
-import io.objectbox.Box;
-import io.objectbox.BoxStore;
 
 
 public class CropsFragment extends Fragment {
@@ -40,7 +34,7 @@ public class CropsFragment extends Fragment {
     Context context;
     Utility utility;
     TextView noData;
-    NavListener navListener;
+    NavListener NavListener;
 
     Button addContractBtn;
     DataSync dataSync;
@@ -85,10 +79,10 @@ public class CropsFragment extends Fragment {
         addContractBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if(navListener != null){
+                if(NavListener != null){
                     Utility.selectedGrower = null;
                     Utility.selectedCrop = null;
-                    navListener.onButtonClicked(R.id.nav_crop_update);
+                    NavListener.onNavigate(R.id.nav_crop_update);
                 }
             }
         });
@@ -105,9 +99,9 @@ public class CropsFragment extends Fragment {
                 @Override
                 public void onItemClicked(Crop item) {
                     Utility.selectedCrop = item;
-                    if (navListener != null){
+                    if (NavListener != null){
                         Utility.selectedGrower = null;
-                        navListener.onButtonClicked(R.id.nav_crop_edit);
+                        NavListener.onNavigate(R.id.nav_crop_edit);
                     }
                 }
             }));
@@ -118,7 +112,7 @@ public class CropsFragment extends Fragment {
         super.onAttach(context);
         this.context = context;
         if (context instanceof NavListener) {
-            navListener = (NavListener) context;
+            NavListener = (NavListener) context;
         } else {
             throw new RuntimeException(context.toString()
                     + " must implement OnFragmentInteractionListener");

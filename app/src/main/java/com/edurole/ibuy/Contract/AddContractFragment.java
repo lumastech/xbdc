@@ -22,7 +22,6 @@ import android.widget.Toast;
 
 import com.edurole.ibuy.DataSync;
 import com.edurole.ibuy.Models.Contract;
-import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.ObjectBox;
 import com.edurole.ibuy.R;
@@ -30,12 +29,8 @@ import com.edurole.ibuy.Utility;
 
 import java.time.Year;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-
-import io.objectbox.Box;
-import io.objectbox.BoxStore;
 
 
 public class AddContractFragment extends Fragment {
@@ -51,7 +46,7 @@ public class AddContractFragment extends Fragment {
     private Spinner cropTypeEdit;
     private Spinner yearSpinner;
     List<String> seasonsList;
-    NavListener navListener;
+    NavListener NavListener;
     ArrayAdapter<String> listAdapter;
     public AddContractFragment() {
         // Required empty public constructor

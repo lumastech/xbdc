@@ -89,7 +89,7 @@ public class DispatchFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 if (listener != null) {
-                    listener.onButtonClicked(R.id.nav_dispatch_edit);
+                    listener.onNavigate(R.id.nav_dispatch_edit);
                 }
             }
         });
@@ -131,7 +131,7 @@ public class DispatchFragment extends Fragment {
                                 public void onSelected(Dispatch item) {
                                     Utility.SELECT_DISPATCH = item;
                                     if (listener != null) {
-                                        listener.onButtonClicked(R.id.nav_bale_dispatch);
+                                        listener.onNavigate(R.id.nav_bale_dispatch);
                                     }
                                 }
                             });

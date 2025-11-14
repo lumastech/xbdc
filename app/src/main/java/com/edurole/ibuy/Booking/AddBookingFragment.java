@@ -53,7 +53,7 @@ public class AddBookingFragment extends Fragment {
     FloorBooking floorBooking;
     Button btnSubmit;
     User user;
-    NavListener navListener;
+    NavListener NavListener;
     ArrayAdapter<String> listAdapter;
     ArrayList<String> floorsList = new ArrayList<>(Arrays.asList(
             "CHI", // BuyLeaf Chipata

@@ -2,10 +2,7 @@ package com.edurole.ibuy.Growers;
 
 import static android.app.Activity.RESULT_OK;
 
-import static androidx.camera.core.impl.utils.ContextUtil.getApplicationContext;
-
 import android.Manifest;
-import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -15,8 +12,6 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
@@ -42,7 +37,6 @@ import android.widget.RadioGroup;
 import android.widget.Spinner;
 import android.widget.Toast;
 
-import com.bumptech.glide.Glide;
 import com.edurole.ibuy.DataSync;
 import com.edurole.ibuy.LocationHelper;
 import com.edurole.ibuy.Models.User;
@@ -51,8 +45,6 @@ import com.edurole.ibuy.ObjectBox;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
 import com.google.android.gms.location.FusedLocationProviderClient;
-import com.google.android.gms.location.LocationServices;
-import com.google.android.gms.tasks.OnSuccessListener;
 
 import java.io.File;
 import java.io.IOException;
@@ -662,7 +654,7 @@ public class EditGrowerFragment extends Fragment implements LocationHelper.Locat
         NavController navController = Navigation.findNavController(requireView());
         navController.popBackStack(id, true);
         if (listener != null) {
-            listener.onButtonClicked(id);
+            listener.onNavigate(id);
         }
     }
 }

@@ -40,7 +40,7 @@ public class BookingsFragment extends Fragment {
     private Context context;
     Utility utility;
     List<FloorBooking> floorBookingList;
-    NavListener navListener;
+    NavListener NavListener;
 
     public BookingsFragment() {
         // Required empty public constructor
@@ -108,8 +108,8 @@ public class BookingsFragment extends Fragment {
                                 @Override
                                 public void onClicked(FloorBooking item) {
                                     Utility.selectedBooking = item;
-                                    if (navListener != null) {
-                                        navListener.onButtonClicked(R.id.nav_add_booking);
+                                    if (NavListener != null) {
+                                        NavListener.onNavigate(R.id.nav_add_booking);
                                     }
                                 }
                             });
@@ -147,7 +147,7 @@ public class BookingsFragment extends Fragment {
         super.onAttach(context);
         this.context = context;
         if (context instanceof NavListener) {
-            navListener = (NavListener) context;
+            NavListener = (NavListener) context;
         }
     }
 }

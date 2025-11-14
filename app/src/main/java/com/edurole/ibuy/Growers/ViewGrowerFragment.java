@@ -16,7 +16,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -87,7 +86,7 @@ public class ViewGrowerFragment extends Fragment {
     String userid;
     String curreYear = "2025";
 
-    NavListener navListener;
+    NavListener NavListener;
     private GoogleMap mMap;
 
     public ViewGrowerFragment() {
@@ -277,14 +276,14 @@ public class ViewGrowerFragment extends Fragment {
         uCrop.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (navListener != null){
+                if (NavListener != null){
                     Utility.selectedCrop = crop;
                     Utility.selectedGrower = user;
 
                     if (crop == null){
-                        navListener.onButtonClicked(R.id.nav_crop_update);
+                        NavListener.onNavigate(R.id.nav_crop_update);
                     }else {
-                        navListener.onButtonClicked(R.id.nav_crop_edit);
+                        NavListener.onNavigate(R.id.nav_crop_edit);
                     }
                 }
             }
@@ -293,14 +292,14 @@ public class ViewGrowerFragment extends Fragment {
         updateCrop.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (navListener != null){
+                if (NavListener != null){
                     Utility.selectedCrop = crop;
                     Utility.selectedGrower = user;
 
                     if (crop == null){
-                        navListener.onButtonClicked(R.id.nav_crop_update);
+                        NavListener.onNavigate(R.id.nav_crop_update);
                     }else {
-                        navListener.onButtonClicked(R.id.nav_crop_edit);
+                        NavListener.onNavigate(R.id.nav_crop_edit);
                     }
                 }
             }
@@ -309,13 +308,13 @@ public class ViewGrowerFragment extends Fragment {
         uContract.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (navListener != null){
+                if (NavListener != null){
                     Utility.selectedGrower = user;
                     Utility.selectedContract = contract;
                     if (contract == null){
-                        navListener.onButtonClicked(R.id.nav_add_contract);
+                        NavListener.onNavigate(R.id.nav_add_contract);
                     }else {
-                        navListener.onButtonClicked(R.id.nav_contract_edit);
+                        NavListener.onNavigate(R.id.nav_contract_edit);
                     }
                 }
             }
@@ -324,13 +323,13 @@ public class ViewGrowerFragment extends Fragment {
         updateContract.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (navListener != null){
+                if (NavListener != null){
                     Utility.selectedGrower = user;
                     Utility.selectedContract = contract;
                     if (contract == null){
-                        navListener.onButtonClicked(R.id.nav_add_contract);
+                        NavListener.onNavigate(R.id.nav_add_contract);
                     }else {
-                        navListener.onButtonClicked(R.id.nav_contract_edit);
+                        NavListener.onNavigate(R.id.nav_contract_edit);
                     }
                 }
             }
@@ -339,10 +338,10 @@ public class ViewGrowerFragment extends Fragment {
         uBank.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (navListener != null){
+                if (NavListener != null){
                     Utility.selectedGrower = user;
                     Utility.selectedBank = bank;
-                    navListener.onButtonClicked(R.id.nav_bank_edit);
+                    NavListener.onNavigate(R.id.nav_bank_edit);
                 }
             }
         });
@@ -350,10 +349,10 @@ public class ViewGrowerFragment extends Fragment {
         updateBank.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (navListener != null){
+                if (NavListener != null){
                     Utility.selectedGrower = user;
                     Utility.selectedBank = bank;
-                    navListener.onButtonClicked(R.id.nav_bank_edit);
+                    NavListener.onNavigate(R.id.nav_bank_edit);
                 }
             }
         });
@@ -362,14 +361,14 @@ public class ViewGrowerFragment extends Fragment {
         aCrop.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (navListener != null){
+                if (NavListener != null){
                     Utility.selectedCrop = crop;
                     Utility.selectedGrower = user;
 
                     if (crop == null){
-                        navListener.onButtonClicked(R.id.nav_crop_update);
+                        NavListener.onNavigate(R.id.nav_crop_update);
                     }else {
-                        navListener.onButtonClicked(R.id.nav_crop_edit);
+                        NavListener.onNavigate(R.id.nav_crop_edit);
                     }
                 }
             }
@@ -378,9 +377,9 @@ public class ViewGrowerFragment extends Fragment {
         vbooking.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (navListener != null){
+                if (NavListener != null){
                     Utility.selectedGrower = user;
-                    navListener.onButtonClicked(R.id.nav_add_booking);
+                    NavListener.onNavigate(R.id.nav_add_booking);
                 }
             }
         });
@@ -388,9 +387,9 @@ public class ViewGrowerFragment extends Fragment {
         uInspection.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (navListener != null){
+                if (NavListener != null){
                     Utility.selectedGrower = user;
-                    navListener.onButtonClicked(R.id.nav_inspection);
+                    NavListener.onNavigate(R.id.nav_inspection);
                 }
             }
         });
@@ -398,14 +397,14 @@ public class ViewGrowerFragment extends Fragment {
         aContract.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (navListener != null){
+                if (NavListener != null){
                     Utility.selectedGrower = user;
                     Utility.selectedContract = contract;
 
                     if (contract == null){
-                        navListener.onButtonClicked(R.id.nav_add_contract);
+                        NavListener.onNavigate(R.id.nav_add_contract);
                     }else {
-                        navListener.onButtonClicked(R.id.nav_contract_edit);
+                        NavListener.onNavigate(R.id.nav_contract_edit);
                     }
                 }
             }
@@ -414,10 +413,10 @@ public class ViewGrowerFragment extends Fragment {
         aBank.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (navListener != null){
+                if (NavListener != null){
                     Utility.selectedGrower = user;
                     Utility.selectedBank = bank;
-                    navListener.onButtonClicked(R.id.nav_bank_edit);
+                    NavListener.onNavigate(R.id.nav_bank_edit);
                 }
             }
         });
@@ -425,9 +424,9 @@ public class ViewGrowerFragment extends Fragment {
         vInput.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (navListener != null){
+                if (NavListener != null){
                     Utility.selectedGrower = user;
-                    navListener.onButtonClicked(R.id.nav_input_view);
+                    NavListener.onNavigate(R.id.nav_input_view);
                 }
             }
         });
@@ -435,9 +434,9 @@ public class ViewGrowerFragment extends Fragment {
         uGrower.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (navListener != null){
+                if (NavListener != null){
                     Utility.selectedGrower = user;
-                    navListener.onButtonClicked(R.id.nav_grower_edit);
+                    NavListener.onNavigate(R.id.nav_grower_edit);
                 }
             }
         });
@@ -529,7 +528,7 @@ public class ViewGrowerFragment extends Fragment {
         super.onAttach(context);
         this.context = context;
         if (context instanceof NavListener) {
-            navListener = (NavListener) context;
+            NavListener = (NavListener) context;
         } else {
             utility.dialog(context.toString()
                     + " must implement OnFragmentInteractionListener");

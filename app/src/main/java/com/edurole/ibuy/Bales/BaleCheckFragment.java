@@ -225,21 +225,21 @@ public class BaleCheckFragment extends Fragment {
             Utility.BALE_SCAN_TYPE = "classify";
             if(listener != null){
                 popBack();
-                listener.onButtonClicked(R.id.nav_barcode_scanner);
+                listener.onNavigate(R.id.nav_barcode_scanner);
             }
         });
         ntrmBtn.setOnClickListener(v -> {
             Utility.BALE_SCAN_TYPE = "ntrm";
             if(listener != null){
                 popBack();
-                listener.onButtonClicked(R.id.nav_barcode_scanner);
+                listener.onNavigate(R.id.nav_barcode_scanner);
             }
         });
         moistureBtn.setOnClickListener(v -> {
             Utility.BALE_SCAN_TYPE = "moisture";
             if(listener != null){
                 popBack();
-                listener.onButtonClicked(R.id.nav_barcode_scanner);
+                listener.onNavigate(R.id.nav_barcode_scanner);
             }
 //            moistureCont.setVisibility(View.VISIBLE);
 //            mainCont.setVisibility(View.VISIBLE);
@@ -281,7 +281,7 @@ public class BaleCheckFragment extends Fragment {
                             Utility.BALE_SCAN_TYPE = scanType;
                             if(listener != null){
                                 popBack();
-                                listener.onButtonClicked(R.id.nav_barcode_scanner);
+                                listener.onNavigate(R.id.nav_barcode_scanner);
                             }
                         }else{
                             if (response.body().getMessage() != null){

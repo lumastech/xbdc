@@ -33,7 +33,7 @@ public class ContractFragment extends Fragment {
     Context context;
     Utility utility;
     TextView noData;
-    NavListener navListener;
+    NavListener NavListener;
 
     Button addContractBtn;
     DataSync dataSync;
@@ -76,10 +76,10 @@ public class ContractFragment extends Fragment {
         addContractBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if(navListener != null){
+                if(NavListener != null){
                     Utility.selectedGrower = null;
                     Utility.selectedContract = null;
-                    navListener.onButtonClicked(R.id.nav_add_contract);
+                    NavListener.onNavigate(R.id.nav_add_contract);
                 }
             }
         });
@@ -97,8 +97,8 @@ public class ContractFragment extends Fragment {
                 public void onItemClicked(Contract item) {
                     Utility.selectedGrower = null;
                     Utility.selectedContract = item;
-                    if (navListener != null){
-                        navListener.onButtonClicked(R.id.nav_contract_edit);
+                    if (NavListener != null){
+                        NavListener.onNavigate(R.id.nav_contract_edit);
                     }
                 }
             }));
@@ -108,7 +108,7 @@ public class ContractFragment extends Fragment {
     public void onAttach(@NonNull Context context) {
         super.onAttach(context);
         if (context instanceof NavListener) {
-            navListener = (NavListener) context;
+            NavListener = (NavListener) context;
         } else {
             throw new RuntimeException(context.toString()
                     + " must implement OnFragmentInteractionListener");

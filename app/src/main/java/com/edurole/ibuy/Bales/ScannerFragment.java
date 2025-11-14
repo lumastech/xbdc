@@ -180,7 +180,7 @@ public class ScannerFragment extends Fragment {
         navController.popBackStack(id, true);
         if(listener != null){
             Utility.BALE_SCAN = rawValue;
-            listener.onButtonClicked(R.id.nav_bale_scanner);
+            listener.onNavigate(R.id.nav_bale_scanner);
         }
 
     }

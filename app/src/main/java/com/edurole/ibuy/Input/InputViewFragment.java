@@ -16,7 +16,6 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.edurole.ibuy.DataSync;
-import com.edurole.ibuy.Models.Grower;
 import com.edurole.ibuy.Models.Input;
 import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.NavListener;
@@ -32,7 +31,7 @@ public class InputViewFragment extends Fragment {
     DataSync dataSync;
     Utility utility;
     Context context;
-    NavListener navListener;
+    NavListener NavListener;
     TextView add_input;
 
     private LinearLayout noData;
@@ -88,9 +87,9 @@ public class InputViewFragment extends Fragment {
             inputAdapter = new InputAdapter(inputList, new InputSelectListener() {
                 @Override
                 public void onItemClicked(Input item) {
-                    if (navListener != null){
+                    if (NavListener != null){
                         Utility.selectedInput = item;
-                        navListener.onButtonClicked(R.id.nav_input_edit);
+                        NavListener.onNavigate(R.id.nav_input_edit);
                     }
                 }
             });
@@ -103,9 +102,9 @@ public class InputViewFragment extends Fragment {
         add_input.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (navListener != null){
+                if (NavListener != null){
                     Utility.selectedInput = null;
-                    navListener.onButtonClicked(R.id.nav_inventories);
+                    NavListener.onNavigate(R.id.nav_inventories);
                 }
             }
         });
@@ -117,7 +116,7 @@ public class InputViewFragment extends Fragment {
         super.onAttach(context);
         this.context = context;
         if (context instanceof NavListener) {
-            navListener = (NavListener) context;
+            NavListener = (NavListener) context;
         } else {
             utility.dialog(context.toString()
                     + " must implement OnFragmentInteractionListener");

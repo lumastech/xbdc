@@ -38,7 +38,7 @@ public class BankFragment extends Fragment {
     Button confirmBtm;
     DataSync dataSync;
 
-    NavListener navListener;
+    NavListener NavListener;
     ArrayAdapter<String> listAdapter;
     List<String> banklist;
 
@@ -138,7 +138,7 @@ public class BankFragment extends Fragment {
     public void onAttach(@NonNull Context context) {
         super.onAttach(context);
         if (context instanceof NavListener) {
-            navListener = (NavListener) context;
+            NavListener = (NavListener) context;
         } else {
             throw new RuntimeException(context.toString()
                     + " must implement OnFragmentInteractionListener");

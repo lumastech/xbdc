@@ -43,7 +43,7 @@ public class GrowersFragment extends Fragment {
     Utility utility;
     TextView noData;
     Button addGrowertBtn;
-    NavListener navListener;
+    NavListener NavListener;
     DataSync dataSync;
     String curreYear = "2025";
     private Button newCaseBtn,  updatedCaseBtn, allCaseBtn;
@@ -113,8 +113,8 @@ public class GrowersFragment extends Fragment {
         addGrowertBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if(navListener != null){
-                    navListener.onButtonClicked(R.id.nav_register);
+                if(NavListener != null){
+                    NavListener.onNavigate(R.id.nav_register);
                 }
             }
         });
@@ -181,9 +181,9 @@ public class GrowersFragment extends Fragment {
         usersListView.setAdapter(new UserAdapter(context, users, new SelectGrowerInterface() {
             @Override
             public void onItemClicked(User user) {
-                if(navListener != null){
+                if(NavListener != null){
                     Utility.selectedGrower = user;
-                    navListener.onButtonClicked(R.id.nav_grower);
+                    NavListener.onNavigate(R.id.nav_grower);
                 }
             }
         }));
@@ -194,7 +194,7 @@ public class GrowersFragment extends Fragment {
         super.onAttach(context);
         this.context = context;
         if (context instanceof NavListener) {
-            navListener = (NavListener) context;
+            NavListener = (NavListener) context;
         } else {
             utility.dialog(context.toString()
                     + " must implement OnFragmentInteractionListener");
