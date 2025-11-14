@@ -5,7 +5,7 @@ import android.view.MenuInflater;
 
 import androidx.annotation.NonNull;
 
-public interface NavListener { void onButtonClicked(int id);
+public interface NavListener { void onNavigate(int id);
 
     void onCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater inflater);
 
