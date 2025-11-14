@@ -277,7 +277,7 @@ public class ArbitrationFragment extends Fragment {
         navController.popBackStack(id, true);
         if (refresh){
             if (listener != null){
-                listener.onButtonClicked(id);
+                listener.onNavigate(id);
             }
         }
     }
