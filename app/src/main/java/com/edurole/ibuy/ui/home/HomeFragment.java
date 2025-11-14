@@ -41,7 +41,6 @@ import com.edurole.ibuy.Models.User_;
 import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
-import com.google.android.datatransport.backend.cct.BuildConfig;
 
 import java.util.Arrays;
 import java.util.List;
@@ -178,7 +177,7 @@ public class HomeFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 if(listener != null){
-                    listener.onButtonClicked(R.id.nav_growers);
+                    listener.onNavigate(R.id.nav_growers);
                 }
             }
         });
@@ -187,7 +186,7 @@ public class HomeFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 if(listener != null){
-                    listener.onButtonClicked(R.id.nav_register);
+                    listener.onNavigate(R.id.nav_register);
                 }
             }
         });
@@ -196,7 +195,7 @@ public class HomeFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 if(listener != null){
-                    listener.onButtonClicked(R.id.nav_bale_warehouse_reclassify);
+                    listener.onNavigate(R.id.nav_bale_warehouse_reclassify);
                 }
             }
         });
@@ -207,7 +206,7 @@ public class HomeFragment extends Fragment {
             public void onClick(View v) {
                 if(listener != null){
                     Utility.DISPATCH_MODE = "Dispatch";
-                    listener.onButtonClicked(R.id.nav_dispatch);
+                    listener.onNavigate(R.id.nav_dispatch);
                 }
             }
         });
@@ -217,7 +216,7 @@ public class HomeFragment extends Fragment {
             public void onClick(View v) {
                 if(listener != null){
                     Utility.DISPATCH_MODE = "receiving";
-                    listener.onButtonClicked(R.id.nav_dispatch);
+                    listener.onNavigate(R.id.nav_dispatch);
                 }
             }
         });
@@ -226,7 +225,7 @@ public class HomeFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 if (listener != null){
-                    listener.onButtonClicked(R.id.nav_moisture_check);
+                    listener.onNavigate(R.id.nav_moisture_check);
                 }
             }
         });
@@ -235,7 +234,7 @@ public class HomeFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 if (listener != null){
-                    listener.onButtonClicked(R.id.nav_ntrm_check);
+                    listener.onNavigate(R.id.nav_ntrm_check);
                 }
             }
         });
@@ -244,7 +243,7 @@ public class HomeFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 if (listener != null){
-                    listener.onButtonClicked(R.id.nav_bale_grading);
+                    listener.onNavigate(R.id.nav_bale_grading);
                 }
             }
         });
@@ -253,7 +252,7 @@ public class HomeFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 if (listener != null) {
-                    listener.onButtonClicked(R.id.nav_arbitration);
+                    listener.onNavigate(R.id.nav_arbitration);
                 }
             }
         });
@@ -262,7 +261,7 @@ public class HomeFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 if (listener != null) {
-                    listener.onButtonClicked(R.id.nav_bookings);
+                    listener.onNavigate(R.id.nav_bookings);
                 }
             }
         });
@@ -270,7 +269,7 @@ public class HomeFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 if (listener != null) {
-                    listener.onButtonClicked(R.id.nav_add_booking);
+                    listener.onNavigate(R.id.nav_add_booking);
                 }
             }
         });
@@ -301,6 +300,9 @@ public class HomeFragment extends Fragment {
 
     private  void refresh(){
         syncGrowers();
+        dataSync.syncInputType();
+        dataSync.syncGrades();
+        dataSync.fileUpload();
     }
 
     public void syncGrowers() {
