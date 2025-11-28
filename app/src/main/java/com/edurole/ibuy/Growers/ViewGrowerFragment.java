@@ -388,8 +388,11 @@ public class ViewGrowerFragment extends Fragment {
             @Override
             public void onClick(View view) {
                 if (NavListener != null){
-                    Utility.selectedGrower = user;
-                    NavListener.onNavigate(R.id.nav_inspection);
+                    if (user != null){
+                        Bundle bundle = new Bundle();
+                        bundle.putParcelable("grower", user);
+                        NavListener.onNavigate(R.id.nav_inspection);
+                    }
                 }
             }
         });
