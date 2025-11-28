@@ -207,7 +207,7 @@ public class LocationHelper {
                 if (!locationAvailability.isLocationAvailable()) {
                     removeTimeout();
                     if (locationListener != null) {
-                        locationListener.onLocationError("Location is temporarily unavailable. Please check your connection and try again.");
+                        showToast("Location is temporarily unavailable. Please check your connection and try again.");
                     }
                     fusedLocationClient.removeLocationUpdates(locationCallback);
                 }
