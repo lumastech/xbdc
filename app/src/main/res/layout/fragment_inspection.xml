@@ -1,372 +1,135 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
-    tools:context="Crops.InspectionFragment">
-
-    <ScrollView
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".visitation.InspectionFragment">
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="wrap_content"
+        android:paddingBottom="75dp"
+        android:orientation="vertical">
 
-        <LinearLayout
+        <!-- Inspection Type Selection -->
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingTop="16dp"
-            android:paddingBottom="150dp">
+            android:layout_margin="16dp"
+            app:hintEnabled="true"
+            app:placeholderText="Select Inspection Type">
 
-            <androidx.cardview.widget.CardView
+            <AutoCompleteTextView
+                android:id="@+id/inspection_type_spinner"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:padding="8dp"
-                app:cardCornerRadius="8dp"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginBottom="8dp">
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="4dp">
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:weightSum="2"
-                        android:orientation="horizontal">
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginHorizontal="8dp"
-                                android:text="Main picrure" />
-                            <ImageView
-                                android:id="@+id/picture_preview_1"
-                                android:layout_width="wrap_content"
-                                android:layout_height="213dp"
-                                android:layout_marginTop="15dp"
-                                android:background="@drawable/placeholder_image"
-                                tools:srcCompat="@tools:sample/backgrounds/scenic" />
-                            <Button
-                                android:id="@+id/picture_1"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:text="TAKE PICTURE"
-                                android:backgroundTint="@color/colorAccent"
-                                android:textColor="@color/white"/>
-                        </LinearLayout>
-                    </LinearLayout>
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
+                android:hint="Inspection Type"
+                android:inputType="none" />
 
-            <androidx.cardview.widget.CardView
+        </com.google.android.material.textfield.TextInputLayout>
+
+
+
+        <!-- Dynamic Questions Container -->
+        <LinearLayout
+            android:id="@+id/questions_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            android:orientation="vertical" />
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/inspection_card"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="8dp"
+            android:layout_margin="16dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?android:attr/selectableItemBackground">
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_weight="1"
                 android:padding="8dp"
-                app:cardCornerRadius="8dp"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginBottom="8dp">
-                <LinearLayout
-                    android:layout_width="match_parent"
+                android:orientation="vertical">
+                <EditText
+                    android:id="@+id/editInspectionDate"
+                    android:layout_width="fill_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="4dp">
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:weightSum="2"
-                        android:orientation="horizontal">
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginHorizontal="8dp"
-                                android:text="Picture 2 (Optional)" />
-                            <ImageView
-                                android:id="@+id/picture_preview_2"
-                                android:layout_width="wrap_content"
-                                android:layout_height="213dp"
-                                android:layout_marginTop="15dp"
-                                android:background="@drawable/placeholder_image"
-                                tools:srcCompat="@tools:sample/backgrounds/scenic" />
-                            <Button
-                                android:id="@+id/picture_2"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:text="TAKE PICTURE"
-                                android:backgroundTint="@color/colorAccent"
-                                android:textColor="@color/white"/>
-                        </LinearLayout>
-                        <LinearLayout
-                            android:layout_width="1dp"
-                            android:layout_height="match_parent"
-                            android:layout_marginHorizontal="2dp"
-                            android:background="@color/black_overlay" />
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:layout_marginLeft="4dp"
-                            android:orientation="vertical">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginHorizontal="8dp"
-                                android:text="Picture 3 (Optional)" />
-                            <ImageView
-                                android:id="@+id/picture_preview_3"
-                                android:layout_width="wrap_content"
-                                android:layout_height="213dp"
-                                android:layout_marginTop="15dp"
-                                android:background="@drawable/placeholder_image"
-                                tools:srcCompat="@tools:sample/backgrounds/scenic" />
-                            <Button
-                                android:id="@+id/picture_3"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:text="TAKE PICTURE"
-                                android:backgroundTint="@color/colorAccent"
-                                android:textColor="@color/white"/>
-                        </LinearLayout>
-                    </LinearLayout>
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
-
-            <androidx.cardview.widget.CardView
-                android:id="@+id/inspection_card"
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                app:cardCornerRadius="8dp"
-                android:layout_margin="16dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/bg_outline"
                     android:padding="8dp"
-                    android:orientation="vertical">
+                    android:ems="10"
+                    android:hint="YYYY-MM-DD"
+                    android:inputType="date"/>
 
-                    <!-- Inspection Date -->
-                    <TextView
+                <!-- GPS Coordinates -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="GPS Coordinates"
+                    android:textSize="16sp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="4dp"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <EditText
+                        android:id="@+id/editInspectionLocation"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Inspection Date"/>
-                    <EditText
-                        android:id="@+id/editInspectionDate"
-                        android:layout_width="fill_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="10dp"
+                        android:hint="Latitude, Longitude"
+                        android:inputType="text"
+                        android:layout_weight="1"
                         android:background="@drawable/bg_outline"
-                        android:padding="8dp"
-                        android:ems="10"
-                        android:hint="YYYY-MM-DD"
-                        android:inputType="date"/>
-
-                    <!-- GPS Coordinates -->
-                    <TextView
+                        android:padding="8dp"/>
+                    <Button
+                        android:id="@+id/update_location"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="GPS Coordinates"
-                        android:textSize="16sp"
-                        android:layout_marginTop="16dp"
-                        android:layout_marginBottom="4dp"/>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal">
-                        <EditText
-                            android:id="@+id/editInspectionLocation"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:hint="Latitude, Longitude"
-                            android:inputType="text"
-                            android:layout_weight="1"
-                            android:background="@drawable/bg_outline"
-                            android:padding="8dp"/>
-                        <Button
-                            android:id="@+id/btn_get_location"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="GET"
-                            android:layout_marginLeft="8dp"
-                            android:textColor="@color/white"
-                            android:paddingHorizontal="1dp"
-                            android:textSize="8pt"/>
-                    </LinearLayout>
-
-                    <!-- Stage -->
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Stage"/>
-                    <Spinner
-                        android:id="@+id/spinnerStage"
-                        android:layout_width="fill_parent"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/bg_outline"
-                        android:padding="8dp"
-                        android:hint="Select Stage"
-                        android:layout_marginBottom="10dp"/>
-
-                    <!-- Crop -->
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Crop"/>
-                    <Spinner
-                        android:id="@+id/spinnerCrop"
-                        android:layout_width="fill_parent"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/bg_outline"
-                        android:padding="8dp"
-                        android:hint="Select Crop"
-                        android:layout_marginBottom="10dp"/>
-
-                    <!-- Hectarage -->
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Hectarage"/>
-                    <EditText
-                        android:id="@+id/editHectarage"
-                        android:layout_width="fill_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="10dp"
-                        android:background="@drawable/bg_outline"
-                        android:padding="8dp"
-                        android:ems="10"
-                        android:inputType="numberDecimal"
-                        android:hint="Area in hectares"/>
-
-
-                    <!-- Irrigation -->
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Irrigation"/>
-                    <Spinner
-                        android:id="@+id/spinnerIrrigation"
-                        android:layout_width="fill_parent"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/bg_outline"
-                        android:padding="8dp"
-                        android:hint="Irrigation Status"
-                        android:layout_marginBottom="10dp"/>
-
-                    <!-- Transplanted Date -->
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Transplanted Date"/>
-                    <EditText
-                        android:id="@+id/editTransplanted"
-                        android:layout_width="fill_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="10dp"
-                        android:background="@drawable/bg_outline"
-                        android:padding="8dp"
-                        android:ems="10"
-                        android:hint="YYYY-MM-DD"
-                        android:inputType="date"/>
-
-                    <!-- Weeds -->
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Weeds Status"/>
-                    <Spinner
-                        android:id="@+id/spinnerWeeds"
-                        android:layout_width="fill_parent"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/bg_outline"
-                        android:padding="8dp"
-                        android:hint="Weeds Status"
-                        android:layout_marginBottom="10dp"/>
-
-                    <!-- Chemicals -->
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Chemicals Used"/>
-                    <Spinner
-                        android:id="@+id/spinnerChemicals"
-                        android:layout_width="fill_parent"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/bg_outline"
-                        android:padding="8dp"
-                        android:hint="Chemicals Used"
-                        android:layout_marginBottom="10dp"/>
-
-                    <!-- List of Chemicals -->
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="List of Chemicals"/>
-                    <EditText
-                        android:id="@+id/editListChemicals"
-                        android:layout_width="fill_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="10dp"
-                        android:background="@drawable/bg_outline"
-                        android:padding="8dp"
-                        android:ems="10"
-                        android:hint="List all chemicals used"/>
-
-                    <!-- Diseases -->
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Diseases Observed"/>
-                    <EditText
-                        android:id="@+id/editDiseases"
-                        android:layout_width="fill_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="10dp"
-                        android:background="@drawable/bg_outline"
-                        android:padding="8dp"
-                        android:ems="10"
-                        android:hint="Diseases observed"/>
-
-                    <!-- Remarks -->
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Remarks"/>
-                    <EditText
-                        android:id="@+id/editRemarks"
-                        android:layout_width="fill_parent"
-                        android:layout_height="100dp"
-                        android:layout_marginBottom="10dp"
-                        android:background="@drawable/bg_outline"
-                        android:padding="8dp"
-                        android:gravity="top"
-                        android:inputType="textMultiLine"
-                        android:hint="Inspection remarks"/>
-
+                        android:layout_marginLeft="16dp"
+                        android:paddingHorizontal="1dp"
+                        android:text="REFRESH"
+                        android:textSize="5pt"/>
                 </LinearLayout>
-            </androidx.cardview.widget.CardView>
 
-            <Button
-                android:id="@+id/btn_submit_inspection"
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:layout_marginHorizontal="16dp"
-                android:backgroundTint="@color/colorPrimary"
-                android:text="Submit Inspection"
-                android:textStyle="bold" />
 
-        </LinearLayout>
-    </ScrollView>
 
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+                <!-- Remarks -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Remarks"/>
+                <EditText
+                    android:id="@+id/editRemarks"
+                    android:layout_width="fill_parent"
+                    android:layout_height="100dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/bg_outline"
+                    android:padding="8dp"
+                    android:gravity="top"
+                    android:inputType="textMultiLine"
+                    android:hint="Inspection remarks"/>
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Submit Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/submit_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:layout_marginHorizontal="16dp"
+            android:text="Submit Inspection"
+            android:textSize="16sp"
+            app:icon="@drawable/baseline_check_24"
+            app:iconGravity="textStart" />
+    </LinearLayout>
+
+</ScrollView>

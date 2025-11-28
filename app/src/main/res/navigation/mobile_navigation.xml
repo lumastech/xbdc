@@ -191,9 +191,9 @@
 
     <fragment
         android:id="@+id/nav_inspection"
-        android:name="com.edurole.ibuy.visitation.VisitationFragment"
+        android:name="com.edurole.ibuy.visitation.InspectionFragment"
         android:label="Visitation"
-        tools:layout="@layout/fragment_visitation" />
+        tools:layout="@layout/fragment_inspection" />
 
     <fragment
         android:id="@+id/nav_settings"
