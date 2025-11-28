@@ -11,23 +11,32 @@
         android:paddingBottom="75dp"
         android:orientation="vertical">
 
-        <!-- Inspection Type Selection -->
-        <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="16dp"
-            app:hintEnabled="true"
-            app:placeholderText="Select Inspection Type">
-
-            <AutoCompleteTextView
-                android:id="@+id/inspection_type_spinner"
+            android:background="@color/colorAccent">
+            <!-- Inspection Type Selection -->
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Inspection Type"
-                android:inputType="none" />
+                android:layout_margin="16dp"
+                app:hintEnabled="true"
+                android:textColorHint="@color/gray"
+                app:placeholderText="Select Inspection Type">
 
-        </com.google.android.material.textfield.TextInputLayout>
+                <AutoCompleteTextView
+                    android:id="@+id/inspection_type_spinner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/white"
+                    android:textColorHint="@color/gray"
+                    android:hint="Inspection Type"
+                    android:inputType="none" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+        </LinearLayout>
+
 
 
 
@@ -36,7 +45,6 @@
             android:id="@+id/questions_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="16dp"
             android:orientation="vertical" />
 
         <androidx.cardview.widget.CardView
@@ -55,39 +63,47 @@
                 android:layout_weight="1"
                 android:padding="8dp"
                 android:orientation="vertical">
-                <EditText
-                    android:id="@+id/editInspectionDate"
-                    android:layout_width="fill_parent"
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="10dp"
-                    android:background="@drawable/bg_outline"
-                    android:padding="8dp"
-                    android:ems="10"
-                    android:hint="YYYY-MM-DD"
-                    android:inputType="date"/>
+                    app:placeholderText="Date">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/editInspectionDate"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="text"
+                        android:enabled="false"
+                        android:hint="Date"
+                        android:maxLines="3" />
+                </com.google.android.material.textfield.TextInputLayout>
+
 
                 <!-- GPS Coordinates -->
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="GPS Coordinates"
-                    android:textSize="16sp"
-                    android:layout_marginTop="16dp"
-                    android:layout_marginBottom="4dp"/>
-
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-                    <EditText
-                        android:id="@+id/editInspectionLocation"
-                        android:layout_width="match_parent"
+                    android:orientation="horizontal"
+                    android:layout_marginVertical="16dp">
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:hint="Latitude, Longitude"
-                        android:inputType="text"
                         android:layout_weight="1"
-                        android:background="@drawable/bg_outline"
-                        android:padding="8dp"/>
+                        app:placeholderText="GPS Coordinates">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/editInspectionLocation"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="text"
+                            android:hint="GPS Coordinates"
+                            android:enabled="false"
+                            android:maxLines="3" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
                     <Button
                         android:id="@+id/update_location"
                         android:layout_width="wrap_content"
@@ -101,20 +117,22 @@
 
 
                 <!-- Remarks -->
-                <TextView
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Remarks"/>
-                <EditText
-                    android:id="@+id/editRemarks"
-                    android:layout_width="fill_parent"
-                    android:layout_height="100dp"
-                    android:layout_marginBottom="10dp"
-                    android:background="@drawable/bg_outline"
-                    android:padding="8dp"
-                    android:gravity="top"
-                    android:inputType="textMultiLine"
-                    android:hint="Inspection remarks"/>
+                    app:placeholderText="Remarks">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/editRemarks"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="text"
+                        android:hint="Remarks"
+                        android:maxLines="5" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
 
             </LinearLayout>
         </androidx.cardview.widget.CardView>
