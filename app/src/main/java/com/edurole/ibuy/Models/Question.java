@@ -9,7 +9,7 @@ public class Question {
     public String ID;
     public String Question;
     public String Type;
-    public String mandatory = "0";
+    public String Mandatory = "0";
     public String dateAdded;
     public String inspectionTypeName;
     public String inspectionType;
@@ -19,7 +19,7 @@ public class Question {
     public String Status;
     public String answer;
 
-    public boolean isMandatory () {
-        return mandatory != null && (mandatory.equals("1") || mandatory.equals("true"));
+    public boolean getMandatory() {
+        return Mandatory != null && (Mandatory.equals("1") || Mandatory.equals("true"));
     }
 }
