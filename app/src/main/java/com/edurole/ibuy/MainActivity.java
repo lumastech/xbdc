@@ -136,6 +136,11 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     }
 
     @Override
+    public void onNavigate(int id, Bundle bundle) {
+        navController.navigate(id, bundle);
+    }
+
+    @Override
     public void onCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater inflater) {
         inflater.inflate(R.menu.main, menu); // Inflate the menu
         super.onCreateOptionsMenu(menu);
