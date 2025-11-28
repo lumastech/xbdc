@@ -27,6 +27,8 @@ import com.edurole.ibuy.Models.InputType;
 import com.edurole.ibuy.Models.Input_;
 import com.edurole.ibuy.Models.Inspection;
 import com.edurole.ibuy.Models.Inspection_;
+import com.edurole.ibuy.Models.Question;
+import com.edurole.ibuy.Models.Question_;
 import com.edurole.ibuy.Models.ResponseData;
 import com.edurole.ibuy.Models.SortCode;
 import com.edurole.ibuy.Models.SortCode_;
@@ -68,6 +70,7 @@ public class DataSync {
     public Box<Club> clubBox;
     public Box<Bank> bankBox;
     public Box<Input> inputBox;
+    public Box<Question> questionBox;
     Box<Grade> gradeBox;
     Box<InputType> inputTypeBox;
     public Box<SortCode> sortCodeBox;
@@ -86,6 +89,7 @@ public class DataSync {
             syncInputType();
             syncGrades();
             fileUpload();
+            syncQuestions();
         }else {
 //            utility.dialog("You have no internet connection!");
         }
@@ -110,6 +114,10 @@ public class DataSync {
             if (userBox.isEmpty()) {
                 getData();
             }
+
+            if (questionBox.isEmpty()) {
+                syncQuestions();
+            }
             fileUpload();
         }
     }
@@ -133,6 +141,7 @@ public class DataSync {
         inputTypeBox = boxStore.boxFor(InputType.class);
         sortCodeBox = boxStore.boxFor(SortCode.class);
         inspectionBox = boxStore.boxFor(Inspection.class);
+        questionBox = boxStore.boxFor(Question.class);
     }
 
     public void syncGrowers() {
@@ -484,9 +493,9 @@ public class DataSync {
                 query = inspectionBox.query(
                         Inspection_.nrc.equal(nrc)
                                 .or(Inspection_.InspectionDate.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
-                                .or(Inspection_.Hectarage.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
-                                .or(Inspection_.Stage.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
-                                .or(Inspection_.Crop.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                                .or(Inspection_.InspectionBy.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                                .or(Inspection_.Status.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                                .or(Inspection_.Remarks.contains(filter, QueryBuilder.StringOrder.CASE_INSENSITIVE))
                 ).build();
                 list = query.find();
                 query.close();
@@ -747,6 +756,10 @@ public class DataSync {
         inspectionBox.put(item);
     }
 
+    public void putData(Question item) {
+        questionBox.put(item);
+    }
+
 
     public void syncClubs(){
         try {
@@ -773,6 +786,38 @@ public class DataSync {
                 @Override
                 public void onFailure(@NonNull Call<ApiResponse> call, @NonNull Throwable t) {
                     hideProgressBar();
+                }
+            });
+        } catch (Exception ignored) {
+            hideProgressBar();
+        }
+    }
+    public void syncQuestions(){
+        try {
+            showProgressBar("Getting Questions...");
+            Call<ResponseData<List<Question>>> ticketResponseCall = Api.apiCall().getQuestions(utility.token());
+            ticketResponseCall.enqueue(new Callback<ResponseData<List<Question>>>() {
+                @Override
+                public void onResponse(@NonNull Call<ResponseData<List<Question>>> call, @NonNull Response<ResponseData<List<Question>>> response) {
+                    hideProgressBar();
+                    if (response.isSuccessful()){
+                        if (response.body() != null && Objects.equals(response.body().message, "Unauthorized")) {
+                            utility.logout();
+                            return;
+                        }
+                        if (response.body() != null && response.body().data != null && !response.body().data.isEmpty()) {
+                            questionBox.removeAll();
+                            for (Question item: response.body().data){
+                                putData(item);
+                            }
+                        }
+                    }
+                }
+
+                @Override
+                public void onFailure(@NonNull Call<ResponseData<List<Question>>> call, @NonNull Throwable t) {
+                    hideProgressBar();
+                    Log.w("TAG", "onFailure: " + t.getMessage());
                 }
             });
         } catch (Exception ignored) {
@@ -1187,6 +1232,53 @@ public class DataSync {
     public User getGrower(String nrc) {
         String str = nrc.replace("/", "-");
         return userBox.query(User_.nrc.equal(nrc).or(User_.nrc.equal(str)).or(User_.uid.equal(nrc))).build().findFirst();
+    }
+
+    public List<Question>getQuestions(String type) {
+        List<Question> res = null;
+        try {
+            if (type != null){
+                Query<Question> query = questionBox.query(Question_.inspectionTypeName.equal(type)).build();
+                res = query.find();
+                query.close();
+            }
+        } catch (Exception e) {
+            Log.e("DB", "Error querying Contract", e);
+        }
+
+        return res;
+    }
+
+    public Question getQuestion(String type) {
+        Question res = null;
+        try {
+            if (type != null){
+                Query<Question> query = questionBox.query(Question_.ID.equal(type)).build();
+                res = query.findFirst();
+                query.close();
+            }
+        } catch (Exception e) {
+            Log.e("DB", "Error querying Contract", e);
+        }
+
+        return res;
+    }
+
+    public List<String> getQuestionsTypes() {
+        List<String> res = new ArrayList<>();
+        try {
+            List<Question> questions = questionBox.getAll();
+            for (Question q: questions){
+                if (res.contains(q.inspectionTypeName)){
+                    continue;
+                }
+                res.add(q.inspectionTypeName);
+            }
+        } catch (Exception e) {
+            Log.e("DB", "Error querying Questions Types", e);
+        }
+
+        return res;
     }
 
 
