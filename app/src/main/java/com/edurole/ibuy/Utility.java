@@ -37,7 +37,7 @@ public class Utility {
     //  ENVIRONMENTS
     public static String TEST_URL = "https://ibuytest.bltc.co.zm/api/"; // TEST ENV
     public static String PROD_URL = "https://ibuyerp.bltc.co.zm/api/"; // PROD ENV
-    public static String BASE_URL = PROD_URL;
+    public static String BASE_URL = TEST_URL;
     public static CardView cardView;
 
     private final Context context;
@@ -223,6 +223,29 @@ public class Utility {
             list.add(bank.Branch);
         }
         return list;
+    }
+
+    public static String extractQuestionText(String fullText) {
+        if (fullText.contains("||")) {
+            return fullText.split("\\|\\|", 2)[0].trim();
+        }
+        return fullText;
+    }
+
+    public static List<String> extractChoices(String fullText) {
+        List<String> choices = new ArrayList<>();
+        if (fullText.contains("||")) {
+            String[] parts = fullText.split("\\|\\|", 2);
+            if (parts.length > 1 && !parts[1].isEmpty()) {
+                String[] choiceArray = parts[1].split("\\|");
+                for (String choice : choiceArray) {
+                    if (!choice.trim().isEmpty()) {
+                        choices.add(choice.trim());
+                    }
+                }
+            }
+        }
+        return choices;
     }
 
 }
