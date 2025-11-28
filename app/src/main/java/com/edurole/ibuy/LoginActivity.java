@@ -59,7 +59,7 @@ public class LoginActivity extends AppCompatActivity {
                 utility.removeError(usernameEditText);
                 utility.removeError(passworEditText);
 
-                if (!email.isEmpty() && !password.isEmpty()) {
+                if (!email.isEmpty()) {
                     RegisterRequest request = new RegisterRequest();
                     request.setEmail(email);
                     request.setPassword(password);
