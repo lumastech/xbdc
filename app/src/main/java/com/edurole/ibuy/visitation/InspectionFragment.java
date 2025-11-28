@@ -131,6 +131,7 @@ public class InspectionFragment extends Fragment implements LocationHelper.Locat
         locationEdit = view.findViewById(R.id.editInspectionLocation);
         editRemarks = view.findViewById(R.id.editRemarks);
         submitButton = view.findViewById(R.id.submit_button);
+        submitButton.setVisibility(View.GONE);
 
 
         try{
@@ -217,8 +218,10 @@ public class InspectionFragment extends Fragment implements LocationHelper.Locat
             }
             locationHelper.getCoordinates();
             inspectionCard.setVisibility(View.VISIBLE);
+            submitButton.setVisibility(View.VISIBLE);
         }else {
             inspectionCard.setVisibility(View.GONE);
+            submitButton.setVisibility(View.GONE);
         }
     }
 
