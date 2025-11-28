@@ -1,10 +1,9 @@
 package com.edurole.ibuy.visitation;
 
-import static android.app.Activity.RESULT_OK;
-
+import android.annotation.SuppressLint;
 import android.content.Context;
-import android.content.Intent;
 import android.location.Location;
+import android.os.Build;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -30,6 +29,7 @@ import android.widget.TextView;
 
 import com.edurole.ibuy.DataSync;
 import com.edurole.ibuy.LocationHelper;
+import com.edurole.ibuy.Models.Inspection;
 import com.edurole.ibuy.Models.Question;
 import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.NavListener;
@@ -37,9 +37,11 @@ import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
 import com.google.android.material.textfield.TextInputEditText;
 
+import java.text.SimpleDateFormat;
+import java.time.Year;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
-import java.util.Objects;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -62,6 +64,12 @@ public class InspectionFragment extends Fragment implements LocationHelper.Locat
 
     private NavListener listener;
     private LocationHelper locationHelper;
+    private Inspection inspection;
+    private String growerId;
+    private String selectedType = "";
+    private String date = "", curreYear = "";
+    private Button submitButton;
+
 
 
 
@@ -86,6 +94,13 @@ public class InspectionFragment extends Fragment implements LocationHelper.Locat
         super.onCreate(savedInstanceState);
         if (getArguments() != null) {
             grower = getArguments().getParcelable(ARG_GROWER);
+            if (grower.uid != null) {
+                growerId = grower.uid;
+            }else if (grower.nrc != null) {
+                growerId = grower.nrc;
+            }
+        }else {
+            popBack();
         }
         context = requireContext();
         utility = new Utility(context);
@@ -95,6 +110,8 @@ public class InspectionFragment extends Fragment implements LocationHelper.Locat
         } catch (Exception e) {
             utility.dialog(e.getMessage());
         }
+
+
     }
 
     @Override
@@ -113,6 +130,21 @@ public class InspectionFragment extends Fragment implements LocationHelper.Locat
         editInspectionDate = view.findViewById(R.id.editInspectionDate);
         locationEdit = view.findViewById(R.id.editInspectionLocation);
         editRemarks = view.findViewById(R.id.editRemarks);
+        submitButton = view.findViewById(R.id.submit_button);
+
+
+        try{
+            @SuppressLint("SimpleDateFormat")
+            SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+            date = sdf.format(new Date());
+        } catch (Exception ignored) {}
+
+        try{
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                curreYear  = String.valueOf(Year.now().getValue());
+            }
+        } catch (Exception ignored) {}
+
         inspectionCard.setVisibility(View.GONE);
         // Initialize LocationHelper
         locationHelper = new LocationHelper();
@@ -123,6 +155,16 @@ public class InspectionFragment extends Fragment implements LocationHelper.Locat
         updateLocation.setOnClickListener(v -> {
             locationHelper.getCoordinates();
         });
+
+        editInspectionDate.setText(date);
+
+        submitButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                collectAnswers(view);
+            }
+        });
+
     }
 
     private void setupInspectionTypeSpinner(View view) {
@@ -137,14 +179,10 @@ public class InspectionFragment extends Fragment implements LocationHelper.Locat
 
         // Add listener to load questions when inspection type is selected
         inspectionTypeSpinner.setOnItemClickListener((parent, view1, position, id) -> {
-            String selectedType = inspectionTypes.get(position);
-            loadQuestionsForInspectionType(selectedType);
+            questions = dataSync.getQuestions(inspectionTypes.get(position));
+            selectedType = inspectionTypes.get(position);
+            loadQuestions(questions, requireView());
         });
-    }
-
-    private void loadQuestionsForInspectionType(String inspectionType) {
-        questions = dataSync.getQuestions(inspectionType);
-        loadQuestions(questions, requireView());
     }
 
     // Method to load and display questions
@@ -152,7 +190,7 @@ public class InspectionFragment extends Fragment implements LocationHelper.Locat
         LinearLayout container = view.findViewById(R.id.questions_container);
         container.removeAllViews();
         if (questions != null && !questions.isEmpty()) {
-            inspectionCard.setVisibility(View.VISIBLE);
+
             for (Question question : questions) {
                 View questionView = null;
 
@@ -177,6 +215,8 @@ public class InspectionFragment extends Fragment implements LocationHelper.Locat
                     container.addView(questionView);
                 }
             }
+            locationHelper.getCoordinates();
+            inspectionCard.setVisibility(View.VISIBLE);
         }else {
             inspectionCard.setVisibility(View.GONE);
         }
@@ -188,8 +228,10 @@ public class InspectionFragment extends Fragment implements LocationHelper.Locat
         TextView questionId = view.findViewById(R.id.question_id);
 
         questionText.setText(question.Question);
+        questionId.setText(question.ID);
 
-        if (question.isMandatory()) {
+
+        if (question.getMandatory()) {
             mandatoryIndicator.setVisibility(View.VISIBLE);
         }
     }
@@ -201,8 +243,10 @@ public class InspectionFragment extends Fragment implements LocationHelper.Locat
         TextView questionId = view.findViewById(R.id.question_id);
 
         questionText.setText(question.Question);
+        questionId.setText(question.ID);
 
-        if (question.isMandatory()) {
+
+        if (question.getMandatory()) {
             mandatoryIndicator.setVisibility(View.VISIBLE);
         }
 
@@ -223,6 +267,7 @@ public class InspectionFragment extends Fragment implements LocationHelper.Locat
         TextView questionId = view.findViewById(R.id.question_id);
 
         String fullText = question.Question;
+        questionId.setText(question.ID);
         String actualQuestion = fullText;
         List<String> choices = new ArrayList<>();
 
@@ -246,7 +291,7 @@ public class InspectionFragment extends Fragment implements LocationHelper.Locat
         questionText.setText(actualQuestion);
 
 
-        if (question.isMandatory()) {
+        if (question.getMandatory()) {
             mandatoryIndicator.setVisibility(View.VISIBLE);
         }
 
@@ -310,7 +355,13 @@ public class InspectionFragment extends Fragment implements LocationHelper.Locat
             }
         }
 
-        // TODO: Submit answers to your backend
+        inspection = dataSync.getInspection(growerId, selectedType, curreYear);
+        inspection.InspectionDate = date;
+        inspection.InspectionLocation = locationEdit.getText().toString();
+        inspection.Remarks = editRemarks.getText().toString();
+        inspection.setQuestionData(answers);
+        dataSync.putData(inspection);
+        popBack();
     }
 
     // Helper class to store question answers
@@ -358,11 +409,8 @@ public class InspectionFragment extends Fragment implements LocationHelper.Locat
         }
     }
 
-    private void popBack(int id) {
+    private void popBack() {
         NavController navController = Navigation.findNavController(requireView());
-        navController.popBackStack(R.id.nav_register, true);
-        if (listener != null) {
-            listener.onNavigate(id);
-        }
+        navController.popBackStack(R.id.nav_inspection, true);
     }
 }
