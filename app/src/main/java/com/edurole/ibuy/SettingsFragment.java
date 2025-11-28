@@ -108,6 +108,7 @@ public class SettingsFragment extends Fragment {
                             dataSync.inputTypeBox.removeAll();
                             dataSync.sortCodeBox.removeAll();
                             dataSync.inspectionBox.removeAll();
+                            dataSync.questionBox.removeAll();
                             updateCounts();
                         })
                         .setNegativeButton("Cancel", null)
