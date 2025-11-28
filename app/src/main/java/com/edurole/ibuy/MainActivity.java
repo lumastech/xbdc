@@ -83,12 +83,12 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         setContentView(binding.getRoot());
         context = getApplicationContext();
         utility = new Utility(context);
-        Utility.cardView = findViewById(R.id.cardView);
         dataSync = new DataSync(context);
         dataSync.syncData();
 
         testEnv = findViewById(R.id.test_env);
         progressBarCard = findViewById(R.id.progress_bar_card);
+        Utility.cardView = progressBarCard;
         progressBarText = findViewById(R.id.progress_bar_text);
 
         checkAndRequestPermissions();
@@ -306,18 +306,18 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         });
     }
 
-    public boolean hasStoragePermission() {
+    public boolean hasNoStoragePermission() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             // Android 11+ - need MANAGE_EXTERNAL_STORAGE
-            return Environment.isExternalStorageManager();
+            return !Environment.isExternalStorageManager();
         } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             // Android 10 - with requestLegacyExternalStorage, traditional permissions should work
-            return ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED &&
-                    ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
+            return !(ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED &&
+                    ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED);
         } else {
             // Android 9 and below - traditional permissions
-            return ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED &&
-                    ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
+            return !(ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED &&
+                    ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED);
         }
     }
 
@@ -387,7 +387,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     }
 
     public void growerDataBackup() {
-        if (hasStoragePermission()) {
+        if (hasNoStoragePermission()) {
             Toast.makeText(this, "Storage permission required for backup", Toast.LENGTH_SHORT).show();
             checkAndRequestPermissions();
             return;
@@ -417,7 +417,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     }
 
     public void bankDataBackup() {
-        if (hasStoragePermission()) {
+        if (hasNoStoragePermission()) {
             Toast.makeText(this, "Storage permission required for backup", Toast.LENGTH_SHORT).show();
             checkAndRequestPermissions();
             return;
@@ -447,7 +447,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     }
 
     public void inputDataBackup() {
-        if (hasStoragePermission()) {
+        if (hasNoStoragePermission()) {
             Toast.makeText(this, "Storage permission required for backup", Toast.LENGTH_SHORT).show();
             checkAndRequestPermissions();
             return;
@@ -477,7 +477,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     }
 
     public void contractDataBackup() {
-        if (hasStoragePermission()) {
+        if (hasNoStoragePermission()) {
             Toast.makeText(this, "Storage permission required for backup", Toast.LENGTH_SHORT).show();
             checkAndRequestPermissions();
             return;
@@ -507,7 +507,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     }
 
     public void cropDataBackup() {
-        if (hasStoragePermission()) {
+        if (hasNoStoragePermission()) {
             Toast.makeText(this, "Storage permission required for backup", Toast.LENGTH_SHORT).show();
             checkAndRequestPermissions();
             return;
@@ -537,7 +537,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     }
 
     public void growerDataRestore() {
-        if (hasStoragePermission()) {
+        if (hasNoStoragePermission()) {
             Toast.makeText(this, "Storage permission required for backup", Toast.LENGTH_SHORT).show();
             checkAndRequestPermissions();
             return;
@@ -573,7 +573,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     }
 
     public void bankDataRestore() {
-        if (hasStoragePermission()) {
+        if (hasNoStoragePermission()) {
             Toast.makeText(this, "Storage permission required for backup", Toast.LENGTH_SHORT).show();
             checkAndRequestPermissions();
             return;
@@ -609,7 +609,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     }
 
     public void inputDataRestore() {
-        if (hasStoragePermission()) {
+        if (hasNoStoragePermission()) {
             Toast.makeText(this, "Storage permission required for backup", Toast.LENGTH_SHORT).show();
             checkAndRequestPermissions();
             return;
@@ -645,7 +645,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     }
 
     public void contractDataRestore() {
-        if (hasStoragePermission()) {
+        if (hasNoStoragePermission()) {
             Toast.makeText(this, "Storage permission required for backup", Toast.LENGTH_SHORT).show();
             checkAndRequestPermissions();
             return;
@@ -681,7 +681,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
     }
 
     public void cropDataRestore() {
-        if (hasStoragePermission()) {
+        if (hasNoStoragePermission()) {
             Toast.makeText(this, "Storage permission required for backup", Toast.LENGTH_SHORT).show();
             checkAndRequestPermissions();
             return;
