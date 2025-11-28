@@ -391,7 +391,7 @@ public class ViewGrowerFragment extends Fragment {
                     if (user != null){
                         Bundle bundle = new Bundle();
                         bundle.putParcelable("grower", user);
-                        NavListener.onNavigate(R.id.nav_inspection);
+                        NavListener.onNavigate(R.id.nav_inspection, bundle);
                     }
                 }
             }
