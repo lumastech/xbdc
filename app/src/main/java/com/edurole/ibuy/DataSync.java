@@ -509,6 +509,31 @@ public class DataSync {
         return list;
     }
 
+    public Inspection getInspection(String growerId, String type, String year){
+        Inspection inspection = null;
+        Query<Inspection> query = null;
+        try {
+            if (growerId != null && !growerId.isEmpty()) {
+                String nrc = growerId.replace("/", "-");
+                query = inspectionBox.query(
+                        Inspection_.nrc.equal(nrc)
+                                .and(Inspection_.InspectionDate.contains(year, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                                .and(Inspection_.InspectionType.equal(type, QueryBuilder.StringOrder.CASE_INSENSITIVE))
+                ).build();
+                inspection = query.findFirst();
+                query.close();
+
+            }
+        } catch (Exception e) {
+            Log.e("DB", "Error querying user", e);
+        }
+
+        if (inspection == null) inspection = new Inspection();
+        inspection.GrowerID = growerId;
+        inspection.InspectionType = type;
+        return inspection;
+    }
+
     public List<Contract> getContracts(String filter){
         List<Contract> list = new ArrayList<>();
         Query<Contract> query = null;
