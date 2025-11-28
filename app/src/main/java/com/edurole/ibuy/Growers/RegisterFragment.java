@@ -170,7 +170,6 @@ public class RegisterFragment extends Fragment implements LocationHelper.Locatio
         countryEdit = view.findViewById(R.id.countryText);
         dobEdit = view.findViewById(R.id.dob);
         clubSpinner = view.findViewById(R.id.club);
-        Button updateLocation = view.findViewById(R.id.update_location);
 
         registerBtn = view.findViewById(R.id.buttonSubmitRegistration);
         BSelectImage = view.findViewById(R.id.BSelectImage);
@@ -184,6 +183,7 @@ public class RegisterFragment extends Fragment implements LocationHelper.Locatio
         modalYes = view.findViewById(R.id.modalYes);
         modalView = view.findViewById(R.id.modalView);
 
+        Button updateLocation = view.findViewById(R.id.update_location);
         updateLocation.setOnClickListener(v -> {
             locationHelper.getCoordinates();
         });
