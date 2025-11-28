@@ -303,6 +303,7 @@ public class HomeFragment extends Fragment {
         dataSync.syncInputType();
         dataSync.syncGrades();
         dataSync.fileUpload();
+        dataSync.syncQuestions();
     }
 
     public void syncGrowers() {
