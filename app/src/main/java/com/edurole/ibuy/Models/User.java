@@ -1,10 +1,13 @@
 package com.edurole.ibuy.Models;
 
+import android.os.Parcel;
+import android.os.Parcelable;
+
 import io.objectbox.annotation.Entity;
 import io.objectbox.annotation.Id;
 
 @Entity
-public class User {
+public class User implements Parcelable {
     @Id
     public long id;
     public String FirstName = null;
@@ -41,6 +44,52 @@ public class User {
     public User() {
         this.sync_status = "Local";
     }
+
+    protected User(Parcel in) {
+        id = in.readLong();
+        FirstName = in.readString();
+        MiddleName = in.readString();
+        Surname = in.readString();
+        role = in.readString();
+        status = in.readString();
+        Name = in.readString();
+        Town = in.readString();
+        Type = in.readString();
+        Phone = in.readString();
+        Location = in.readString();
+        Email = in.readString();
+        Gender = in.readString();
+        Address = in.readString();
+        District = in.readString();
+        Province = in.readString();
+        Country = in.readString();
+        Username = in.readString();
+        uid = in.readString();
+        nrc = in.readString();
+        sync_status = in.readString();
+        idImage = in.readString();
+        profileImage = in.readString();
+        created_by = in.readString();
+        dob = in.readString();
+        club = in.readString();
+        updated = in.readString();
+        profile = in.readString();
+        nrcImage = in.readString();
+        nrcBackImage = in.readString();
+    }
+
+    public static final Creator<User> CREATOR = new Creator<User>() {
+        @Override
+        public User createFromParcel(Parcel in) {
+            return new User(in);
+        }
+
+        @Override
+        public User[] newArray(int size) {
+            return new User[size];
+        }
+    };
+
     public User(Grower grower) {
         this.status = grower.Status;
         this.FirstName = grower.FirstName;
@@ -275,5 +324,44 @@ public class User {
 
     public void setUsername(String username) {
         Username = username;
+    }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeLong(id);
+        dest.writeString(FirstName);
+        dest.writeString(MiddleName);
+        dest.writeString(Surname);
+        dest.writeString(role);
+        dest.writeString(status);
+        dest.writeString(Name);
+        dest.writeString(Town);
+        dest.writeString(Type);
+        dest.writeString(Phone);
+        dest.writeString(Location);
+        dest.writeString(Email);
+        dest.writeString(Gender);
+        dest.writeString(Address);
+        dest.writeString(District);
+        dest.writeString(Province);
+        dest.writeString(Country);
+        dest.writeString(Username);
+        dest.writeString(uid);
+        dest.writeString(nrc);
+        dest.writeString(sync_status);
+        dest.writeString(idImage);
+        dest.writeString(profileImage);
+        dest.writeString(created_by);
+        dest.writeString(dob);
+        dest.writeString(club);
+        dest.writeString(updated);
+        dest.writeString(profile);
+        dest.writeString(nrcImage);
+        dest.writeString(nrcBackImage);
     }
 }
