@@ -69,6 +69,7 @@ public class InspectionFragment extends Fragment implements LocationHelper.Locat
     private String selectedType = "";
     private String date = "", curreYear = "";
     private Button submitButton;
+    private  String inspectionTypeID = "";
 
 
 
@@ -136,7 +137,7 @@ public class InspectionFragment extends Fragment implements LocationHelper.Locat
 
         try{
             @SuppressLint("SimpleDateFormat")
-            SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
             date = sdf.format(new Date());
         } catch (Exception ignored) {}
 
@@ -354,6 +355,9 @@ public class InspectionFragment extends Fragment implements LocationHelper.Locat
                     Question qs = dataSync.getQuestion(questionId);
                     qs.answer = answer;
                     answers.add(qs);
+                    if (qs.inspectionType != null) {
+                        inspectionTypeID = qs.inspectionType;
+                    }
                 }
             }
         }
@@ -362,7 +366,9 @@ public class InspectionFragment extends Fragment implements LocationHelper.Locat
         inspection.InspectionDate = date;
         inspection.InspectionLocation = locationEdit.getText().toString();
         inspection.Remarks = editRemarks.getText().toString();
+        inspection.InspectionType = inspectionTypeID;
         inspection.setQuestionData(answers);
+        inspection.sync_status = "Local";
         dataSync.putData(inspection);
         popBack();
     }
