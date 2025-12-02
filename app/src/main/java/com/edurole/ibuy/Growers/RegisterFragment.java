@@ -3,6 +3,7 @@ package com.edurole.ibuy.Growers;
 import static android.app.Activity.RESULT_OK;
 
 import android.Manifest;
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -12,6 +13,8 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
@@ -39,6 +42,7 @@ import android.widget.RadioGroup;
 import android.widget.Spinner;
 import android.widget.Toast;
 
+import com.bumptech.glide.Glide;
 import com.edurole.ibuy.DataSync;
 import com.edurole.ibuy.LocationHelper;
 import com.edurole.ibuy.Models.User;
@@ -116,6 +120,7 @@ public class RegisterFragment extends Fragment implements LocationHelper.Locatio
     private DataSync dataSync;
     ArrayAdapter<CharSequence> adapter;
     List<String> districtList;
+    private ActivityResultLauncher<Intent> imageChooserLauncher;
 
     private LocationHelper locationHelper;
 
@@ -131,6 +136,29 @@ public class RegisterFragment extends Fragment implements LocationHelper.Locatio
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         ObjectBox.init(getContext());
+        imageChooserLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == Activity.RESULT_OK) {
+                        if (photoURI != null) {
+                            ImageView targetImageView = null;
+                            if (Objects.equals(imageType, "profile")) {
+                                targetImageView = IVPreviewImage;
+                            } else if (Objects.equals(imageType, "nrc")) {
+                                targetImageView = idImageFront;
+                            } else if (Objects.equals(imageType, "nrc-back")) {
+                                targetImageView = idImage;
+                            }
+
+                            if (targetImageView != null) {
+                                Glide.with(this)
+                                        .load(photoURI)
+                                        .thumbnail(0.1f) // Load a 10% thumbnail
+                                        .into(targetImageView);
+                            }
+                        }
+                    }
+                });
     }
 
     @Override
@@ -545,7 +573,7 @@ public class RegisterFragment extends Fragment implements LocationHelper.Locatio
                             "com.edurole.ibuy.fileprovider",
                             photoFile);
                     takePictureIntent.putExtra(MediaStore.EXTRA_OUTPUT, photoURI);
-                    startActivityForResult(takePictureIntent, SELECT_PICTURE);
+                    imageChooserLauncher.launch(takePictureIntent);
                 } catch (IOException ex) {
                     utility.dialog(ex.getLocalizedMessage());
                 }
@@ -577,25 +605,6 @@ public class RegisterFragment extends Fragment implements LocationHelper.Locatio
             idBackPhotoPath = image.getAbsolutePath();
         }
         return image;
-    }
-
-    @Override
-    public void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-
-        if (resultCode == RESULT_OK) {
-            if (requestCode == SELECT_PICTURE) {
-                if (Objects.equals(imageType, "profile")) {
-                    IVPreviewImage.setImageURI(photoURI);
-                }
-                if (Objects.equals(imageType, "nrc")) {
-                    idImageFront.setImageURI(photoURI);
-                }
-                if (Objects.equals(imageType, "nrc-back")) {
-                    idImage.setImageURI(photoURI);
-                }
-            }
-        }
     }
 
     @Override
