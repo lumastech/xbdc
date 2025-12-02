@@ -88,8 +88,9 @@ public class DataSync {
             getData();
             syncInputType();
             syncGrades();
-            fileUpload();
             syncQuestions();
+            syncInspections();
+            fileUpload();
         }else {
 //            utility.dialog("You have no internet connection!");
         }
@@ -118,6 +119,7 @@ public class DataSync {
             if (questionBox.isEmpty()) {
                 syncQuestions();
             }
+            syncInspections();
             fileUpload();
         }
     }
@@ -157,6 +159,22 @@ public class DataSync {
                     for (User usr : growers) {
                         registerUser(usr);
                     }
+                }
+            }
+        } catch (Exception ignored) {}
+    }
+
+    public void syncInspections() {
+        try {
+            ConnectivityManager cm = getSystemService(context, ConnectivityManager.class);
+            assert cm != null;
+            if (cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected()) {
+                Query<Inspection> query = inspectionBox.query(Inspection_.sync_status.equal("Local")).build();
+                Inspection inspection = query.findFirst();
+                query.close();
+
+                if (inspection != null) {
+                    postInspection(inspection);
                 }
             }
         } catch (Exception ignored) {}
@@ -530,7 +548,6 @@ public class DataSync {
 
         if (inspection == null) inspection = new Inspection();
         inspection.GrowerID = growerId;
-        inspection.InspectionType = type;
         return inspection;
     }
 
@@ -843,6 +860,44 @@ public class DataSync {
                 public void onFailure(@NonNull Call<ResponseData<List<Question>>> call, @NonNull Throwable t) {
                     hideProgressBar();
                     Log.w("TAG", "onFailure: " + t.getMessage());
+                }
+            });
+        } catch (Exception ignored) {
+            hideProgressBar();
+        }
+    }
+
+    public void postInspection(Inspection request){
+        try {
+            showProgressBar("Posting Inspection...");
+            Call<ResponseData<Inspection>> ticketResponseCall = Api.apiCall().postInspection(request, utility.token());
+            ticketResponseCall.enqueue(new Callback<ResponseData<Inspection>>() {
+                @Override
+                public void onResponse(@NonNull Call<ResponseData<Inspection>> call, @NonNull Response<ResponseData<Inspection>> response) {
+                    hideProgressBar();
+                    if (response.isSuccessful()){
+                        if (response.body() != null && Objects.equals(response.body().message, "Unauthorized")) {
+                            utility.logout();
+                            return;
+                        }
+                        if (response.body() != null) {
+                            String s = "Synced";
+                            if (response.body().message != null){
+                                s = response.body().message;
+                            }
+                            // on success, update local data status to online
+                            request.sync_status = s;  // Update sync status
+                            inspectionBox.put(request);
+                        }
+                    }
+                    syncInspections();
+                }
+
+                @Override
+                public void onFailure(@NonNull Call<ResponseData<Inspection>> call, @NonNull Throwable t) {
+                    hideProgressBar();
+                    Log.w("TAG", "onFailure: " + t.getMessage());
+                    syncInspections();
                 }
             });
         } catch (Exception ignored) {
@@ -1275,7 +1330,7 @@ public class DataSync {
     }
 
     public Question getQuestion(String type) {
-        Question res = null;
+        Question res = new Question();
         try {
             if (type != null){
                 Query<Question> query = questionBox.query(Question_.ID.equal(type)).build();
@@ -1305,6 +1360,4 @@ public class DataSync {
 
         return res;
     }
-
-
 }
