@@ -11,6 +11,7 @@ import com.edurole.ibuy.Models.FloorBooking;
 import com.edurole.ibuy.Models.Grower;
 import com.edurole.ibuy.Models.Input;
 import com.edurole.ibuy.Models.InputType;
+import com.edurole.ibuy.Models.Inspection;
 import com.edurole.ibuy.Models.Question;
 import com.edurole.ibuy.Models.RegisterRequest;
 import com.edurole.ibuy.Models.RegisterResponse;
@@ -157,4 +158,8 @@ public interface ApiInterface {
     @Headers({"Content-Type: application/json", "accept: application/json"})
     @GET("mobileapi/questions")
     Call<ResponseData<List<Question>>> getQuestions(@Header("Authorization") String token);
+
+    @Headers({"Content-Type: application/json", "accept: application/json"})
+    @POST("mobileapi/inspection")
+    Call<ResponseData<Inspection>> postInspection(@Body Inspection inspection, @Header("Authorization") String token);
 }
