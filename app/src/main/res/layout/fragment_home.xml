@@ -31,7 +31,6 @@
                 android:layout_height="wrap_content"
                 android:background="@color/colorAccent"
                 android:orientation="vertical"
-                android:paddingBottom="16dp"
                 android:paddingHorizontal="16dp">
 
                 <!-- Welcome message and user info -->
@@ -202,7 +201,14 @@
                     android:id="@+id/file_count"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Pending Files" />
+                    android:layout_gravity="center"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="8dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?android:attr/selectableItemBackground"
+
+                    android:text="Pending Files: 0" />
 
             </LinearLayout>
 

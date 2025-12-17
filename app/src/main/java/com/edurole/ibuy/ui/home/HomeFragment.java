@@ -108,6 +108,15 @@ public class HomeFragment extends Fragment {
 
         fileCount.setText("Pending Files: "+dataSync.fileCount());
 
+        fileCount.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if(listener != null){
+                    listener.onNavigate(R.id.nav_files);
+                }
+            }
+        });
+
 
         // get app version
         String packageName = context.getPackageName(); // This gets your app's package name
