@@ -66,6 +66,7 @@ public class HomeFragment extends Fragment {
     ProgressDialog dialog;
     private Button refreshBtn;
     private NavListener listener;
+    private TextView fileCount;
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
         return inflater.inflate(R.layout.fragment_home, container, false);
@@ -102,6 +103,10 @@ public class HomeFragment extends Fragment {
         tvLocalCount = view.findViewById(R.id.tv_local_grower_count);
         appVersion = view.findViewById(R.id.app_version);
         refreshBtn = view.findViewById(R.id.btn_refresh);
+        fileCount = view.findViewById(R.id.file_count);
+
+
+        fileCount.setText("Pending Files: "+dataSync.fileCount());
 
 
         // get app version
