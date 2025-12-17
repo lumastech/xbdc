@@ -1,11 +1,19 @@
 package com.edurole.ibuy.Contract;
 
+import android.Manifest;
 import android.content.Context;
+import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 
+import androidx.activity.result.ActivityResultCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
+import androidx.core.content.FileProvider;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
@@ -18,8 +26,11 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.Spinner;
+import android.widget.Toast;
 
+import com.bumptech.glide.Glide;
 import com.edurole.ibuy.DataSync;
 import com.edurole.ibuy.Models.Contract;
 import com.edurole.ibuy.Models.Crop;
@@ -27,6 +38,8 @@ import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
 
+import java.io.File;
+import java.io.IOException;
 import java.time.Year;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -35,6 +48,9 @@ import java.util.Arrays;
 public class EditContractFragment extends Fragment {
 
     private EditText nrcField, hectarageField, tbzNumberField, tpinField, EditReason;
+    private ImageView contractPhotoImageView;
+    private Button captureContractPhotoButton;
+
     public EditContractFragment() {
         // Required empty public constructor
     }
@@ -48,6 +64,25 @@ public class EditContractFragment extends Fragment {
     String[] cropTypeList;
     ArrayAdapter<String> listAdapter;
     ArrayList<String> seasonsList;
+    private Uri latestTmpUri = null;
+
+    private final ActivityResultLauncher<String> requestPermissionLauncher = registerForActivityResult(
+            new ActivityResultContracts.RequestPermission(),
+            isGranted -> {
+                if (isGranted) {
+                    takePicture();
+                } else {
+                    Toast.makeText(getContext(), "Camera permission is required to take pictures.", Toast.LENGTH_SHORT).show();
+                }
+            });
+
+    private final ActivityResultLauncher<Uri> takePictureLauncher = registerForActivityResult(
+            new ActivityResultContracts.TakePicture(),
+            (success) -> {
+                if (success) {
+                    Glide.with(this).load(latestTmpUri).into(contractPhotoImageView);
+                }
+            });
 
     public static EditContractFragment newInstance() {
         return new EditContractFragment();
@@ -74,12 +109,12 @@ public class EditContractFragment extends Fragment {
         dataSync = new DataSync(context);
         contract = Utility.selectedContract;
 
-        if (contract == null){
+        if (contract == null) {
             contract = new Contract();
         }
 
         // when we navigate directly from contracts list, the user wont be available. therefore we should get the nrc from contract object
-        if (contract.nrc == null){
+        if (contract.nrc == null) {
             contract.nrc = (Utility.selectedGrower != null ? Utility.selectedGrower.nrc : "");
         }
 
@@ -88,10 +123,12 @@ public class EditContractFragment extends Fragment {
         hectarageField = view.findViewById(R.id.hectarageField);
         tbzNumberField = view.findViewById(R.id.tbzNumberField);
         tpinField = view.findViewById(R.id.tpinField);
+        contractPhotoImageView = view.findViewById(R.id.contract_photo_image);
+        captureContractPhotoButton = view.findViewById(R.id.capture_contract_photo_button);
 
         String curreYear = "select year";
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            curreYear  = String.valueOf(Year.now().getValue());
+            curreYear = String.valueOf(Year.now().getValue());
         }
 
         seasonsList = new ArrayList<>(Arrays.asList(curreYear, "2024", "2025", "2026", "2027", "2028", "2029", "2030", "2031"));
@@ -118,11 +155,11 @@ public class EditContractFragment extends Fragment {
         cropTypeEdit.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int pos, long id) {
-                if (pos != 0){
+                if (pos != 0) {
                     String[] cropTypeList = context.getResources().getStringArray(R.array.tobaccoTypes);
                     contract.Crop = cropTypeList[pos];
                     utility.removeError(cropTypeEdit);
-                }else {
+                } else {
                     utility.setError(cropTypeEdit);
                 }
             }
@@ -145,12 +182,30 @@ public class EditContractFragment extends Fragment {
             }
         });
 
+        captureContractPhotoButton.setOnClickListener(v -> {
+            if (ContextCompat.checkSelfPermission(getContext(), Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+                takePicture();
+            } else {
+                requestPermissionLauncher.launch(Manifest.permission.CAMERA);
+            }
+        });
+
         // Pre-fill fields with Contract data
         if (contract != null) {
             nrcField.setText(contract.nrc);
             hectarageField.setText(contract.Hectarage);
             tbzNumberField.setText(contract.tbznumber);
             tpinField.setText(contract.tpin);
+        }
+    }
+
+    private void takePicture() {
+        try {
+            latestTmpUri = utility.createImageFile("contract", nrcField.getText().toString());
+            takePictureLauncher.launch(latestTmpUri);
+        } catch (IOException e) {
+            e.printStackTrace();
+            Toast.makeText(getContext(), "Error creating image file", Toast.LENGTH_SHORT).show();
         }
     }
 
