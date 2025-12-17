@@ -7,13 +7,16 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.net.Uri;
 import android.os.Build;
+import android.os.Environment;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.view.View;
 import android.widget.EditText;
 
 import androidx.cardview.widget.CardView;
+import androidx.core.content.FileProvider;
 
 import com.edurole.ibuy.Models.Bank;
 import com.edurole.ibuy.Models.Contract;
@@ -27,8 +30,12 @@ import com.edurole.ibuy.Models.User;
 
 import org.json.JSONObject;
 
+import java.io.File;
+import java.io.IOException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 
@@ -56,6 +63,21 @@ public class Utility {
     public Utility(Context context) {
         this.context = context;
         BASE_URL = getBaseUrl();
+    }
+
+    public Uri createImageFile(String imageType, String nrc) throws IOException {
+        // Create an image file name
+        String xnr = nrc.trim().replace("/", "-").trim();
+        String imageFileName = xnr + '-' + imageType + ".jpg";
+        File storageDir = context.getFilesDir();
+        File image = new File(storageDir, imageFileName);
+
+        // If file already exists, overwrite when writing later
+        if (!image.exists()) {
+            image.createNewFile();
+        }
+
+        return FileProvider.getUriForFile(context, "com.edurole.ibuy.fileprovider", image);
     }
 
     public void progressBar(boolean show){
