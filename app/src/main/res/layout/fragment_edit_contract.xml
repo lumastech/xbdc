@@ -124,6 +124,29 @@
             android:background="@drawable/bg_outline"
             android:padding="8dp"/>
 
+        <!-- Contract Photo -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Contract Photo (Optional)"
+            android:textSize="16sp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="4dp"/>
+
+        <ImageView
+            android:id="@+id/contract_photo_image"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:src="@drawable/ic_menu_camera"
+            android:background="@drawable/placeholder_image"
+            tools:srcCompat="@tools:sample/backgrounds/scenic"/>
+
+        <Button
+            android:id="@+id/capture_contract_photo_button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Capture Photo" />
+
         <!-- Submit Button -->
         <Button
             android:id="@+id/submitButton"
