@@ -1360,4 +1360,16 @@ public class DataSync {
 
         return res;
     }
+
+    public int fileCount(){
+        File appDir = new File(context.getFilesDir().toURI());
+
+        if (!appDir.exists() || !appDir.isDirectory()) {
+            utility.showToast("Directory not found");
+            return 0;
+        }
+        File[] jpgFiles = appDir.listFiles((d, name) -> name.toLowerCase().endsWith(".jpg"));
+
+        return (jpgFiles != null) ? jpgFiles.length : 0;
+    }
 }
