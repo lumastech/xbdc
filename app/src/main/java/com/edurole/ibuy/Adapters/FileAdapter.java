@@ -4,6 +4,7 @@ import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -27,14 +28,28 @@ public class FileAdapter extends RecyclerView.Adapter<FileAdapter.ViewHolder> {
     @NonNull
     @Override
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(context).inflate(android.R.layout.simple_list_item_1, parent, false);
+        View view = LayoutInflater.from(context).inflate(R.layout.list_item_file, parent, false);
         return new ViewHolder(view);
     }
 
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         File file = files.get(position);
-        holder.textView.setText(file.getName());
+        String fileName = file.getName();
+        String fileSizeUnit = " KB";
+        holder.fileName.setText(file.getName());
+        long fileSizeInBytes = file.length();
+        long fileSizeInKB = fileSizeInBytes / 1024;
+        if(fileSizeInKB > 1024){
+            fileSizeInKB = fileSizeInKB / 1024;
+            fileSizeUnit = " MB";
+        }
+        holder.fileSize.setText(fileSizeInKB + fileSizeUnit);
+
+        if (fileName.contains("nrc")){
+            holder.fileIcon.setImageResource(R.drawable.outline_article_person_24);
+            holder.fileIcon.setColorFilter(context.getResources().getColor(R.color.green));
+        }
     }
 
     @Override
@@ -43,11 +58,15 @@ public class FileAdapter extends RecyclerView.Adapter<FileAdapter.ViewHolder> {
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
-        public TextView textView;
+        public ImageView fileIcon;
+        public TextView fileName;
+        public TextView fileSize;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
-            textView = itemView.findViewById(android.R.id.text1);
+            fileIcon = itemView.findViewById(R.id.file_icon);
+            fileName = itemView.findViewById(R.id.file_name);
+            fileSize = itemView.findViewById(R.id.file_size);
         }
     }
 }

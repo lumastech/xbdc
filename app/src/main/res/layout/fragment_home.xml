@@ -207,7 +207,6 @@
                     android:clickable="true"
                     android:focusable="true"
                     android:foreground="?android:attr/selectableItemBackground"
-
                     android:text="Pending Files: 0" />
 
             </LinearLayout>
