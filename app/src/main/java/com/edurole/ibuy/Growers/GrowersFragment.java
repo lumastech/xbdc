@@ -87,7 +87,7 @@ public class GrowersFragment extends Fragment {
         allCaseBtn = view.findViewById(R.id.all_case_btn);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            curreYear  = String.valueOf(Year.now().getValue());
+            curreYear  = String.valueOf((Year.now().getValue() - 1));
         }
 
         newCaseBtn.setText("Local " + dataSync.countGrowers("Local"));
