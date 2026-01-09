@@ -20,6 +20,7 @@ import com.edurole.ibuy.Models.Crop;
 import com.edurole.ibuy.Models.Input;
 import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.R;
+import com.edurole.ibuy.Utility;
 
 import java.time.Year;
 import java.util.List;
@@ -60,15 +61,16 @@ public class UserAdapter extends RecyclerView.Adapter<UserViewHolder> {
         String initial = users.get(position).getName().replace(" ", "+");
         initial = initial.replace("++", "+");
         holder.name.setText(users.get(position).getName());
-        Glide.with(context).load("https://ui-avatars.com/api/?name=" + initial + "&background=random&length=2&rounded=true&font-size=0.33").into(holder.imageView);
-//        if (user.profile != null){
-//            Glide.with(context).load(user.profile).into(holder.imageView);
-//        }else {
-//        }
+        if (user.profile != null){
+            Glide.with(context).load(user.profile).into(holder.imageView);
+//            Log.e("IMAGE", Utility.BASE_URL+user.profile);
+        }else {
+            Glide.with(context).load("https://ui-avatars.com/api/?name=" + initial + "&background=random&length=2&rounded=true&font-size=0.33").into(holder.imageView);
+        }
 
         String curreYear = "2025";
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            curreYear  = String.valueOf(Year.now().getValue());
+            curreYear  = String.valueOf(Year.now().getValue()-1);
         }
 
         Crop crop = dataSync.getCrop(nrc);
