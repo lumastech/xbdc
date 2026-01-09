@@ -238,7 +238,7 @@ public class ViewGrowerFragment extends Fragment {
 //        add_input = view.findViewById(R.id.add_input);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            curreYear  = String.valueOf(Year.now().getValue());
+            curreYear  = String.valueOf(Year.now().getValue() -1 );
         }
 
         ColorStateList colorStateList = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.green));
