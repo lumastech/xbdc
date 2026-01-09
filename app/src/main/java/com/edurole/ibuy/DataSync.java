@@ -641,7 +641,7 @@ public class DataSync {
 
         String curreYear = "2025";
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            curreYear  = String.valueOf(Year.now().getValue());
+            curreYear  = String.valueOf(Year.now().getValue() - 1);
         }
 
         Input list = null;
