@@ -64,6 +64,8 @@ public class Grower {
         this.sync_status = user.sync_status;
         this.DateOfBirth = user.dob;
         this.club = user.club;
+        this.profile = user.profile;
+
 
         if (user.getFirstName() == null && user.getName() != null) {
             String name = user.getName();
