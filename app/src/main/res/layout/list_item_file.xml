@@ -40,13 +40,13 @@
                     android:layout_height="wrap_content"
                     android:textSize="16sp"
                     android:textStyle="bold"
-                    android:text="filename.jpg" />
+                    android:text="filename" />
 
                 <TextView
                     android:id="@+id/file_size"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="123 KB" />
+                    android:text="0 KB" />
             </LinearLayout>
         </LinearLayout>
     </androidx.cardview.widget.CardView>

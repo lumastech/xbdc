@@ -106,7 +106,7 @@ public class HomeFragment extends Fragment {
         fileCount = view.findViewById(R.id.file_count);
 
 
-        fileCount.setText("Pending Files: "+dataSync.fileCount());
+//        fileCount.setText("Pending Files: "+dataSync.fileCount());
 
         fileCount.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -307,9 +307,6 @@ public class HomeFragment extends Fragment {
         bankSyncCount.setText(String.valueOf(dataSync.countBanks("Synced")));
         tvGrowerCount.setText(String.valueOf(dataSync.countGrowers(null)));
         tvLocalCount.setText(String.valueOf(dataSync.countGrowers("Local")));
-
-
-
     }
 
     private  void refresh(){
