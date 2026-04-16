@@ -12,8 +12,8 @@ android {
         applicationId "com.edurole.ibuy"
         minSdk 24
         targetSdk 35
-        versionCode 322 // 320
-        versionName "3.2.2"  // 3.2.0
+        versionCode 3221 // 320
+        versionName "3.2.2.1"  // 3.2.0
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }

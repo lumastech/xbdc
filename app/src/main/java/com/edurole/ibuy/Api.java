@@ -23,7 +23,7 @@ public class Api {
 
         return new Retrofit.Builder()
                 .addConverterFactory(GsonConverterFactory.create())
-                .baseUrl(Utility.BASE_URL)
+                .baseUrl(Utility.TEST_URL)
                 .client(okHttpClient)
                 .build();
     }

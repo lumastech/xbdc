@@ -84,7 +84,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         context = getApplicationContext();
         utility = new Utility(context);
         dataSync = new DataSync(context);
-        dataSync.syncData();
+//        dataSync.syncData();
 
         testEnv = findViewById(R.id.test_env);
         progressBarCard = findViewById(R.id.progress_bar_card);
@@ -98,6 +98,8 @@ public class MainActivity extends AppCompatActivity implements NavListener {
         } else {
             testEnv.setVisibility(View.GONE);
         }
+
+        testEnv.setVisibility(View.VISIBLE);
 
         setSupportActionBar(binding.appBarMain.toolbar);
         DrawerLayout drawer = binding.drawerLayout;
