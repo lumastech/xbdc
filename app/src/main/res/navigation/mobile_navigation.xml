@@ -206,4 +206,22 @@
         android:name="com.edurole.ibuy.FilesFragment"
         android:label="Files"
         tools:layout="@layout/fragment_files" />
+
+    <fragment
+        android:id="@+id/nav_bale_tags"
+        android:name="com.edurole.ibuy.BaleTags.BaleTagsFragment"
+        android:label="Bale Tag Requests"
+        tools:layout="@layout/fragment_bale_tags" />
+
+    <fragment
+        android:id="@+id/nav_add_bale_tag"
+        android:name="com.edurole.ibuy.BaleTags.AddBaleTagFragment"
+        android:label="Bale Tag Request"
+        tools:layout="@layout/fragment_add_bale_tag" />
+
+    <fragment
+        android:id="@+id/nav_bale_tag_details"
+        android:name="com.edurole.ibuy.BaleTags.BaleTagDetailsFragment"
+        android:label="Bale Tag Details"
+        tools:layout="@layout/fragment_bale_tag_details" />
 </navigation>

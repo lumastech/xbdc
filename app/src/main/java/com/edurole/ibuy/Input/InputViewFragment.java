@@ -87,10 +87,10 @@ public class InputViewFragment extends Fragment {
             inputAdapter = new InputAdapter(inputList, new InputSelectListener() {
                 @Override
                 public void onItemClicked(Input item) {
-                    if (NavListener != null){
-                        Utility.selectedInput = item;
-                        NavListener.onNavigate(R.id.nav_input_edit);
-                    }
+//                    if (NavListener != null){
+//                        Utility.selectedInput = item;
+//                        NavListener.onNavigate(R.id.nav_input_edit);
+//                    }
                 }
             });
             recyclerView.setAdapter(inputAdapter);

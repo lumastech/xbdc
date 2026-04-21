@@ -3,6 +3,8 @@ package com.edurole.ibuy.Input;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
@@ -93,7 +95,25 @@ public class InventoryAdapter extends RecyclerView.Adapter<InventoryAdapter.View
                 item.quantity = currentQuantity;
                 invSelector.updateQty(currentQuantity, position);
             }
+        });
 
+        holder.etQuantity.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+            }
+
+            @Override
+            public void afterTextChanged(Editable editable) {
+                int currentQuantity = Integer.parseInt(holder.etQuantity.getText().toString());
+                item.quantity = currentQuantity;
+                invSelector.updateQty(currentQuantity, position);
+            }
         });
     }
 

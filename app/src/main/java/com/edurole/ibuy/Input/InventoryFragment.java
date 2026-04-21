@@ -1,6 +1,7 @@
 package com.edurole.ibuy.Input;
 
 import android.content.Context;
+import android.icu.util.LocaleData;
 import android.os.Build;
 import android.os.Bundle;
 
@@ -26,9 +27,11 @@ import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
 
+import java.time.LocalDate;
 import java.time.Year;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 
 public class InventoryFragment extends Fragment {
@@ -133,7 +136,8 @@ public class InventoryFragment extends Fragment {
         List<InputType> itemList = dataSync.getInventory();
         String curreYear = "2025";
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            curreYear  = String.valueOf(Year.now().getValue());
+            int month = LocalDate.now().getMonthValue();
+            curreYear  = (month < 7) ? String.valueOf(Year.now().getValue() - 1): String.valueOf(Year.now().getValue());
         }
 
         for (InputType item : itemList) {

@@ -22,6 +22,7 @@ import com.edurole.ibuy.Models.Bank;
 import com.edurole.ibuy.Models.Contract;
 import com.edurole.ibuy.Models.Crop;
 import com.edurole.ibuy.Models.Dispatch;
+import com.edurole.ibuy.Models.BaleTagsRequest;
 import com.edurole.ibuy.Models.FloorBooking;
 import com.edurole.ibuy.Models.Grade;
 import com.edurole.ibuy.Models.Input;
@@ -44,7 +45,7 @@ public class Utility {
     //  ENVIRONMENTS
     public static String TEST_URL = "https://test.bltc.co.zm/api/"; // TEST ENV
     public static String PROD_URL = "https://ibuyerp.bltc.co.zm/api/"; // PROD ENV
-    public static String BASE_URL = TEST_URL;
+    public static String BASE_URL = PROD_URL;
     public static CardView cardView;
 
     private final Context context;
@@ -55,6 +56,7 @@ public class Utility {
     public static Bank selectedBank = null;
     public static Input selectedInput = null;
     public static FloorBooking selectedBooking = null;
+    public static BaleTagsRequest selectedBaleTagRequest = null;
     public static String BALE_SCAN = null;
     public static String BALE_SCAN_TYPE = null;
     public static Dispatch SELECT_DISPATCH = null;

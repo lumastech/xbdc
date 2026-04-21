@@ -7,6 +7,7 @@ import com.edurole.ibuy.Models.Bank;
 import com.edurole.ibuy.Models.Contract;
 import com.edurole.ibuy.Models.Crop;
 import com.edurole.ibuy.Models.Dispatch;
+import com.edurole.ibuy.Models.BaleTagsRequest;
 import com.edurole.ibuy.Models.FloorBooking;
 import com.edurole.ibuy.Models.Grower;
 import com.edurole.ibuy.Models.Input;
@@ -162,4 +163,12 @@ public interface ApiInterface {
     @Headers({"Content-Type: application/json", "accept: application/json"})
     @POST("mobileapi/inspection")
     Call<ResponseData<Inspection>> postInspection(@Body Inspection inspection, @Header("Authorization") String token);
+
+    @Headers({"Content-Type: application/json", "accept: application/json"})
+    @POST("mobileapi/post-bale-tag")
+    Call<ApiResponse> postBaleTagRequest(@Body BaleTagsRequest data, @Header("Authorization") String token);
+
+    @Headers({"Content-Type: application/json", "accept: application/json"})
+    @GET("mobileapi/bale-tags")
+    Call<ApiResponse> getBaleTagRequests(@Header("Authorization") String token);
 }

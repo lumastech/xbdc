@@ -23,6 +23,7 @@ public class ApiResponse {
     ArrayList<Contract> contracts;
     ArrayList<Input> inputs;
     ArrayList<FloorBooking> bookings;
+    ArrayList<BaleTagsRequest> baleTagRequests;
     ArrayList<Dispatch> dispatches;
     ArrayList<BaleDispatch> baleDispatches;
     ArrayList<Bale> bales;
@@ -179,6 +180,10 @@ public class ApiResponse {
 
     public ArrayList<FloorBooking> getBookings() {
         return bookings;
+    }
+
+    public ArrayList<BaleTagsRequest> getBaleTagRequests() {
+        return baleTagRequests;
     }
 
     public Bale getBale() {

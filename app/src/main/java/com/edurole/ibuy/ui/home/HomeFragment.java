@@ -54,6 +54,7 @@ import retrofit2.Response;
 public class HomeFragment extends Fragment {
     View growersBtn, bookingsBtn, baleWarehouseReclassifyBtn;
     View cropsSyncBtn, contractSyncBtn, banksSyncBtn, dispatchBtn, dispatchReceiveBtn;
+//    View addBaleTagBtn, baleTagsBtn;
     TextView growerCount, bookingCount;
     TextView cropSyncCount, contractSyncCount, bankSyncCount, tvGrowerCount, tvLocalCount, appVersion;
     View moistureCheckBtn, ntrmCheckBtn, baleGradingBtn, baleArbitrationBtn;
@@ -96,6 +97,8 @@ public class HomeFragment extends Fragment {
         banksSyncBtn = view.findViewById(R.id.banks_sync);
         dispatchBtn = view.findViewById(R.id.dispatch_btn);
         dispatchReceiveBtn = view.findViewById(R.id.dispatch_receive_btn);
+//        addBaleTagBtn = view.findViewById(R.id.add_bale_tag);
+//        baleTagsBtn = view.findViewById(R.id.bale_tags_btn);
         rowOne = view.findViewById(R.id.row_one);
         rowTwo = view.findViewById(R.id.row_two);
 
@@ -287,6 +290,24 @@ public class HomeFragment extends Fragment {
                 }
             }
         });
+
+//        addBaleTagBtn.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View v) {
+//                if (listener != null) {
+//                    listener.onNavigate(R.id.nav_add_bale_tag);
+//                }
+//            }
+//        });
+//
+//        baleTagsBtn.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View v) {
+//                if (listener != null) {
+//                    listener.onNavigate(R.id.nav_bale_tags);
+//                }
+//            }
+//        });
     }
 
     @Override

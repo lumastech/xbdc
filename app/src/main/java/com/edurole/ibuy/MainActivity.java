@@ -99,7 +99,7 @@ public class MainActivity extends AppCompatActivity implements NavListener {
             testEnv.setVisibility(View.GONE);
         }
 
-        testEnv.setVisibility(View.VISIBLE);
+//        testEnv.setVisibility(View.VISIBLE);
 
         setSupportActionBar(binding.appBarMain.toolbar);
         DrawerLayout drawer = binding.drawerLayout;
