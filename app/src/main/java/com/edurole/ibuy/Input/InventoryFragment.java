@@ -121,8 +121,9 @@ public class InventoryFragment extends Fragment {
         adapter = new InventoryAdapter(context, inventoryList, new InvSelector() {
             @Override
             public void updateQty(int value, int pos) {
+                if (pos < 0 || pos >= inventoryList.size()) return;
                 inventoryList.get(pos).quantity = value;
-                adapter.notifyItemChanged(pos);
+                recyclerView.post(() -> adapter.notifyItemChanged(pos));
             }
         });
         recyclerView.setAdapter(adapter);

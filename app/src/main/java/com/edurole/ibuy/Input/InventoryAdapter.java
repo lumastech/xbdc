@@ -51,6 +51,7 @@ public class InventoryAdapter extends RecyclerView.Adapter<InventoryAdapter.View
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         InputType item = InputTypes.get(position);
 
+        holder.etQuantity.removeTextChangedListener(holder.textWatcher);
         holder.etQuantity.setText(String.valueOf(item.quantity));
 
 //        holder.tvInventoryCode.setText(item.InventoryCode);
@@ -97,24 +98,25 @@ public class InventoryAdapter extends RecyclerView.Adapter<InventoryAdapter.View
             }
         });
 
-        holder.etQuantity.addTextChangedListener(new TextWatcher() {
+        holder.textWatcher = new TextWatcher() {
             @Override
-            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-
-            }
+            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {}
 
             @Override
-            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-
-            }
+            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {}
 
             @Override
             public void afterTextChanged(Editable editable) {
-                int currentQuantity = Integer.parseInt(holder.etQuantity.getText().toString());
-                item.quantity = currentQuantity;
-                invSelector.updateQty(currentQuantity, position);
+                String text = editable.toString();
+                if (text.isEmpty()) return;
+                try {
+                    int currentQuantity = Integer.parseInt(text);
+                    item.quantity = currentQuantity;
+                    invSelector.updateQty(currentQuantity, holder.getAdapterPosition());
+                } catch (NumberFormatException ignored) {}
             }
-        });
+        };
+        holder.etQuantity.addTextChangedListener(holder.textWatcher);
     }
 
     private void setCategoryChipStyle(TextView textView, String category) {
@@ -163,6 +165,7 @@ public class InventoryAdapter extends RecyclerView.Adapter<InventoryAdapter.View
 //        TextView tvInventoryCode, tvAdditionalInfo;
         ImageButton invMinus, invPlus;
         EditText etQuantity;
+        TextWatcher textWatcher;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
