@@ -3,6 +3,8 @@ package com.edurole.ibuy.Input;
 import android.content.Context;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -30,6 +32,8 @@ import java.time.LocalDate;
 import java.time.Year;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 
 public class InventoryFragment extends Fragment {
@@ -43,6 +47,8 @@ public class InventoryFragment extends Fragment {
 
     Button btnSubmit;
     User grower;
+    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
 
     public InventoryFragment() {
         // Required empty public constructor
@@ -81,35 +87,48 @@ public class InventoryFragment extends Fragment {
         btnSubmit.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                dataSync.removeInput(grower.nrc);
-                boolean updated = false;
-                for (InputType item : inventoryList) {
-                    if(item.quantity > 0){
-                        Input input = new Input();
-                        input.nrc = grower.nrc;
-                        input.Quantity = item.quantity;
-                        input.InventoryCode = item.InventoryCode;
-                        input.SellingPrice = item.SellingPrice;
-                        input.Unit = item.Unit;
-                        input.sync_status = "Local";
-                        input.InputName = item.InventoryName;
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                            input.Season = String.valueOf(Year.now().getValue());
+                btnSubmit.setEnabled(false);
+                final List<InputType> snapshot = new ArrayList<>(inventoryList);
+                executor.execute(new Runnable() {
+                    @Override
+                    public void run() {
+                        dataSync.removeInput(grower.nrc);
+                        boolean updated = false;
+                        for (InputType item : snapshot) {
+                            if (item.quantity > 0) {
+                                Input input = new Input();
+                                input.nrc = grower.nrc;
+                                input.Quantity = item.quantity;
+                                input.InventoryCode = item.InventoryCode;
+                                input.SellingPrice = item.SellingPrice;
+                                input.Unit = item.Unit;
+                                input.sync_status = "Local";
+                                input.InputName = item.InventoryName;
+                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                                    input.Season = String.valueOf(Year.now().getValue());
+                                }
+                                updated = true;
+                                dataSync.inputBox.put(input);
+                            }
                         }
-
-                        updated = true;
-                        dataSync.putData(input);
+                        if (updated) {
+                            Log.w("dwdwd", "grower nrc : " + grower.nrc);
+                            User user = Utility.selectedGrower;
+                            if (user != null) {
+                                user.sync_status = "Local";
+                                dataSync.userBox.put(user);
+                            }
+                        }
+                        mainHandler.post(new Runnable() {
+                            @Override
+                            public void run() {
+                                if (isAdded()) {
+                                    popBack(R.id.nav_inventories);
+                                }
+                            }
+                        });
                     }
-                }
-                if (updated){
-                    Log.w("dwdwd", "grower nrc : " + grower.nrc);
-                    User user = Utility.selectedGrower;
-                    if (user != null){
-                        user.sync_status = "Local";
-                        dataSync.putData(user);
-                    }
-                }
-                popBack(R.id.nav_inventories);
+                });
             }
         });
     }
@@ -132,25 +151,47 @@ public class InventoryFragment extends Fragment {
     }
 
     private void loadInventoryData() {
-        List<InputType> itemList = dataSync.getInventory();
-        String curreYear = "2025";
+        final String curreYear;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             int month = LocalDate.now().getMonthValue();
-            curreYear  = (month < 7) ? String.valueOf(Year.now().getValue() - 1): String.valueOf(Year.now().getValue());
+            curreYear = (month < 7) ? String.valueOf(Year.now().getValue() - 1) : String.valueOf(Year.now().getValue());
+        } else {
+            curreYear = "2025";
         }
 
-        for (InputType item : itemList) {
-            Input input = (new DataSync(context)).getInputByName(grower.uid, item.InventoryName);
-            if (input == null) {
-                input = (new DataSync(context)).getInputByName(grower.nrc, item.InventoryName);
+        executor.execute(new Runnable() {
+            @Override
+            public void run() {
+                List<InputType> itemList = dataSync.getInventory();
+                final List<InputType> result = new ArrayList<>();
+                for (InputType item : itemList) {
+                    Input input = dataSync.getInputByName(grower.uid, item.InventoryName);
+                    if (input == null) {
+                        input = dataSync.getInputByName(grower.nrc, item.InventoryName);
+                    }
+                    if (input != null && input.Season != null && input.Season.equals(curreYear)) {
+                        item.quantity = input.Quantity;
+                    }
+                    result.add(item);
+                }
+                mainHandler.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (isAdded()) {
+                            inventoryList.clear();
+                            inventoryList.addAll(result);
+                            adapter.updateList(inventoryList);
+                        }
+                    }
+                });
             }
+        });
+    }
 
-            if (input != null && input.Season != null && input.Season.equals(curreYear)) {
-                item.quantity = input.Quantity;
-            }
-            inventoryList.add(item);
-        }
-        adapter.updateList(inventoryList);
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+        executor.shutdown();
     }
 
     private void popBack(int id) {

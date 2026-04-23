@@ -41,12 +41,12 @@ public interface ApiInterface {
 
     // VERIFY TOKEN
     @Headers({"Content-Type: application/json", "accept: application/json"})
-    @GET("mobileapi/tokenverify")
+    @GET("v5/tokenverify")
     Call<ApiResponse> tokenVerify(@Header("Authorization") String token);
 
     // SEARCH GROWER
     @Headers({"Content-Type: application/json", "accept: application/json"})
-    @POST("mobileapi/search")
+    @POST("v5/search")
     Call<ApiResponse> searchGrower(@Body User user, @Header("Authorization") String token);
 
     // LOGOUT will not be used
@@ -56,119 +56,119 @@ public interface ApiInterface {
 
     // USER REGISTER
     @Headers({"Content-Type: application/json", "accept: application/json"})
-    @POST("mobileapi/register")
+    @POST("v5/register")
     Call<ResponseData<Grower>> register(@Body Grower userData, @Header("Authorization") String token);
 
-    @POST("mobileapi/image")
+    @POST("v5/image")
     @Multipart
     Call<ResponseData> uploadImage(@Part MultipartBody.Part file, @Header("Authorization") String token);
 
     // UPDATE PROFILE
     @Headers({"Content-Type: application/json", "accept: application/json"})
-    @POST("mobileapi/cropcreate")
+    @POST("v5/cropcreate")
     Call<ApiResponse> postCrop(@Body Crop data, @Header("Authorization") String token);
 
     @Headers({"Content-Type: application/json", "accept: application/json"})
-    @POST("mobileapi/contractcreate")
+    @POST("v5/contractcreate")
     Call<ApiResponse> postContract(@Body Contract data, @Header("Authorization") String token);
 
     @Headers({"Content-Type: application/json", "accept: application/json"})
-    @POST("mobileapi/postbank")
+    @POST("v5/postbank")
     Call<ApiResponse> postBank(@Body Bank data, @Header("Authorization") String token);
 
     @Headers({"Content-Type: application/json", "accept: application/json"})
-    @POST("mobileapi/postinput")
+    @POST("v5/postinput")
     Call<ApiResponse> postInput(@Body Input data, @Header("Authorization") String token);
 
     @Headers({"Content-Type: application/json", "accept: application/json"})
-    @POST("mobileapi/postbooking")
+    @POST("v5/postbooking")
     Call<ApiResponse> postBooking(@Body FloorBooking data, @Header("Authorization") String token);
     // bale classification
     @Headers({"Content-Type: application/json", "accept: application/json"})
-    @POST("mobileapi/classification")
+    @POST("v5/classification")
     Call<ApiResponse> baleClassify(@Body Bale data, @Header("Authorization") String token);
 
     // bale Re-classification
     @Headers({"Content-Type: application/json", "accept: application/json"})
-    @POST("mobileapi/reclassification")
+    @POST("v5/reclassification")
     Call<ApiResponse> baleReclassify(@Body Bale data, @Header("Authorization") String token);
 
-    // bale warehousereclassification
+    // bale whclassification
     @Headers({"Content-Type: application/json", "accept: application/json"})
-    @POST("mobileapi/warehousereclassification")
+    @POST("v5/whclassification")
     Call<ApiResponse> baleWarehouseReclassify(@Body Bale data, @Header("Authorization") String token);
 
     // bale Arbitration
     @Headers({"Content-Type: application/json", "accept: application/json"})
-    @POST("mobileapi/arbitration")
+    @POST("v5/arbitration")
     Call<ApiResponse> baleArbitration(@Body Bale data, @Header("Authorization") String token);
 
     // bale ntrm check
     @Headers({"Content-Type: application/json", "accept: application/json"})
-    @POST("mobileapi/ntrm-check")
+    @POST("v5/ntrmcheck")
     Call<ApiResponse> baleNtmr(@Body Bale data, @Header("Authorization") String token);
 
     // bale moisture check
     @Headers({"Content-Type: application/json", "accept: application/json"})
-    @POST("mobileapi/moisture-check")
+    @POST("v5/moisturecheck")
     Call<ApiResponse> baleMoisture(@Body Bale data, @Header("Authorization") String token);
 
     @Headers({"Content-Type: application/json", "accept: application/json"})
-    @POST("mobileapi/postdispatch")
+    @POST("v5/postdispatch")
     Call<ApiResponse> postDispatch(@Body Dispatch data, @Header("Authorization") String token);
 
     @Headers({"Content-Type: application/json", "accept: application/json"})
-    @POST("mobileapi/post-bale-dispatch")
+    @POST("v5/baledispatch")
     Call<ApiResponse> postBaleDispatch(@Body BaleDispatch data, @Header("Authorization") String token);
 
     // GET PROFILE -- use search route instead
     @Headers({"Content-Type: application/json", "accept: application/json"})
-    @GET("mobileapi/profile")
+    @GET("v5/profile")
     Call<ApiResponse> profile(@Header("Authorization") String token);
 
     @Headers({"Content-Type: application/json", "accept: application/json"})
-    @GET("mobileapi/clubs")
+    @GET("v5/clubs")
     Call<ApiResponse> getClubs(@Header("Authorization") String token);
 
 
     @Headers({"Content-Type: application/json", "accept: application/json"})
-    @GET("mobileapi/data")
+    @GET("v5/data")
     Call<ApiResponse> getData(@Header("Authorization") String token);
 
     @Headers({"Content-Type: application/json", "accept: application/json"})
-    @GET("mobileapi/grades")
+    @GET("v5/grades")
     Call<ApiResponse> getGrades(@Query("bale") String bale, @Header("Authorization") String token);
 
     @Headers({"Content-Type: application/json", "accept: application/json"})
-    @GET("mobileapi/bookings")
+    @GET("v5/bookings")
     Call<ApiResponse> getBookings(@Header("Authorization") String token);
 
     @Headers({"Content-Type: application/json", "accept: application/json"})
-    @POST("mobileapi/dispatches")
+    @POST("v5/dispatches")
     Call<ApiResponse> getDispatches(@Body Dispatch dispatch, @Header("Authorization") String token);
 
     @Headers({"Content-Type: application/json", "accept: application/json"})
-    @POST("mobileapi/baledispatches")
+    @POST("v5/baledispatches")
     Call<ApiResponse> getBaleDispatches(@Body Dispatch data, @Header("Authorization") String token);
 
     @Headers({"Content-Type: application/json", "accept: application/json"})
-    @GET("mobileapi/inputtypes")
+    @GET("v5/inputtypes")
     Call<ResponseData<List<InputType>>> getInputTypes(@Header("Authorization") String token);
 
 
     @Headers({"Content-Type: application/json", "accept: application/json"})
-    @GET("mobileapi/questions")
+    @GET("v5/questions")
     Call<ResponseData<List<Question>>> getQuestions(@Header("Authorization") String token);
 
     @Headers({"Content-Type: application/json", "accept: application/json"})
-    @POST("mobileapi/inspection")
+    @POST("v5/inspection")
     Call<ResponseData<Inspection>> postInspection(@Body Inspection inspection, @Header("Authorization") String token);
 
     @Headers({"Content-Type: application/json", "accept: application/json"})
-    @POST("mobileapi/post-bale-tag")
+    @POST("v5/postbaletag")
     Call<ApiResponse> postBaleTagRequest(@Body BaleTagsRequest data, @Header("Authorization") String token);
 
     @Headers({"Content-Type: application/json", "accept: application/json"})
-    @GET("mobileapi/bale-tags")
+    @GET("v5/baletags")
     Call<ApiResponse> getBaleTagRequests(@Header("Authorization") String token);
 }
