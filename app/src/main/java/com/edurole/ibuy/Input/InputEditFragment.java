@@ -9,7 +9,6 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
-import androidx.recyclerview.widget.RecyclerView;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -22,7 +21,6 @@ import android.widget.Spinner;
 import android.widget.Toast;
 
 import com.edurole.ibuy.DataSync;
-import com.edurole.ibuy.Models.Contract;
 import com.edurole.ibuy.Models.Input;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;

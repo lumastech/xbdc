@@ -1,7 +1,6 @@
 package com.edurole.ibuy.Input;
 
 import android.content.Context;
-import android.icu.util.LocaleData;
 import android.os.Build;
 import android.os.Bundle;
 
@@ -31,7 +30,6 @@ import java.time.LocalDate;
 import java.time.Year;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 
 public class InventoryFragment extends Fragment {

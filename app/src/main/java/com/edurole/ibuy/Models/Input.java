@@ -12,7 +12,7 @@ public class Input {
     public String InventoryCode;
     public String SellingPrice;
     public String InputName;
-    public int Quantity = 0;
+    public float Quantity = 0;
     public String Unit;
     public String AssignedBy;
     public String DateAssigned;

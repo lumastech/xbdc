@@ -128,7 +128,7 @@ public class MoistureFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         context = getContext();
         utility = new Utility(context);
-        protimeter = new Protimeter(context);
+//        protimeter = new Protimeter(context);
         dataSync = new DataSync(context);
         bale = new Bale();
         baleMoisture = view.findViewById(R.id.etBaleMoisture);
@@ -202,38 +202,38 @@ public class MoistureFragment extends Fragment {
 
         // Initialize camera executor
         cameraExecutor = Executors.newSingleThreadExecutor();
-//        startCamera();
+        startCamera();
 
-        protimeter.setMoistureListener(new Protimeter.MoistureListener() {
-            @Override
-            public void onMoistureLevelChanged(float moistureLevel) {
-                baleMoisture.setText(String.valueOf(moistureLevel));
-            }
+//        protimeter.setMoistureListener(new Protimeter.MoistureListener() {
+//            @Override
+//            public void onMoistureLevelChanged(float moistureLevel) {
+//                baleMoisture.setText(String.valueOf(moistureLevel));
+//            }
+//
+//            @Override
+//            public void onDeviceConnected() {
+//                Toast.makeText(context, "Protimeter device connected.", Toast.LENGTH_SHORT).show();
+//            }
+//
+//            @Override
+//            public void onDeviceDisconnected() {
+//                utility.dialog("Protimeter device disconnected.");
+//            }
+//
+//            @Override
+//            public void onPermissionDenied() {
+//                initializeBluetooth(context);
+//            }
+//
+//            @Override
+//            public void onError(String message) {
+//                utility.dialog(message);
+//            }
+//
+//
+//        });
 
-            @Override
-            public void onDeviceConnected() {
-                Toast.makeText(context, "Protimeter device connected.", Toast.LENGTH_SHORT).show();
-            }
-
-            @Override
-            public void onDeviceDisconnected() {
-                utility.dialog("Protimeter device disconnected.");
-            }
-
-            @Override
-            public void onPermissionDenied() {
-                initializeBluetooth(context);
-            }
-
-            @Override
-            public void onError(String message) {
-                utility.dialog(message);
-            }
-
-
-        });
-
-        protimeter.connect();
+//        protimeter.connect();
     }
 
 
