@@ -28,12 +28,19 @@ import android.widget.Toast;
 import com.edurole.ibuy.Api;
 import com.edurole.ibuy.DataSync;
 import com.edurole.ibuy.Models.ApiResponse;
+import com.edurole.ibuy.Models.BaleTagsRequest;
 import com.edurole.ibuy.Models.FloorBooking;
+import com.edurole.ibuy.Models.QuotaData;
+import com.edurole.ibuy.Models.ResponseData;
 import com.edurole.ibuy.Models.User;
 import com.edurole.ibuy.NavListener;
 import com.edurole.ibuy.R;
 import com.edurole.ibuy.Utility;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
+
+import android.widget.TextView;
+
+import androidx.cardview.widget.CardView;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -47,6 +54,10 @@ import retrofit2.Response;
 public class AddBookingFragment extends Fragment {
     private EditText etGrowerID, etBales, etSaleDate, etNrc;
     private MaterialAutoCompleteTextView etSalesFloor;
+    private TextView tvGrower, tvQuota, tvQuotaUsed;
+    private CardView quotaCard;
+    private ProgressDialog quotaDialog;
+    private boolean quotaExceeded = false;
     Utility utility;
     Context context;
     DataSync dataSync;
@@ -98,6 +109,10 @@ public class AddBookingFragment extends Fragment {
         etSalesFloor = view.findViewById(R.id.etSalesFloor);
         etNrc = view.findViewById(R.id.etNrc);
         btnSubmit = view.findViewById(R.id.btnSubmit);
+        tvGrower = view.findViewById(R.id.grower);
+        tvQuota = view.findViewById(R.id.quota);
+        tvQuotaUsed = view.findViewById(R.id.quota_used);
+        quotaCard = view.findViewById(R.id.quota_card);
 
         listAdapter = new ArrayAdapter<String>(requireContext(), R.layout.dropdown_item, floorsList);
         listAdapter.setDropDownViewResource(android.R.layout.simple_dropdown_item_1line);
@@ -135,9 +150,26 @@ public class AddBookingFragment extends Fragment {
             }
         });
 
-        if (user != null){
+        etNrc.setOnFocusChangeListener((v, hasFocus) -> {
+            if (!hasFocus) {
+                String nrc = etNrc.getText().toString().trim();
+                if (!nrc.isEmpty()) {
+                    fetchQuota(nrc);
+                }
+            }
+        });
+
+        // Determine the grower ID to fetch quota for on create
+        String quotaTarget = null;
+        if (user != null) {
             etNrc.setText(user.nrc);
-            etNrc.setEnabled(false);
+//            etNrc.setEnabled(false);
+            quotaTarget = user.nrc;
+        } else if (floorBooking.getGrowerID() != null && !floorBooking.getGrowerID().isEmpty()) {
+            quotaTarget = floorBooking.getGrowerID();
+        }
+        if (quotaTarget != null) {
+            fetchQuota(quotaTarget);
         }
     }
 
@@ -157,6 +189,11 @@ public class AddBookingFragment extends Fragment {
         if (etSalesFloor.getText().toString().trim().isEmpty()) {
             valid = false;
             etSalesFloor.setError("Please select Sales Floor");
+        }
+
+        if (quotaExceeded) {
+            valid = false;
+            utility.dialog("Quota exceeded. This grower cannot make further bookings.");
         }
 
         return valid;
@@ -240,6 +277,54 @@ public class AddBookingFragment extends Fragment {
         datePickerDialog.show();
     }
 
+    private void fetchQuota(String growerId) {
+        quotaDialog = ProgressDialog.show(context, "", "Checking quota...", true, false);
+        btnSubmit.setEnabled(false);
+
+        BaleTagsRequest body = new BaleTagsRequest();
+        body.setGrowerID(growerId);
+        Call<ResponseData<QuotaData>> call = Api.apiCall().getQuota(body, utility.token());
+        call.enqueue(new Callback<ResponseData<QuotaData>>() {
+            @Override
+            public void onResponse(@NonNull Call<ResponseData<QuotaData>> call,
+                                   @NonNull Response<ResponseData<QuotaData>> response) {
+                if (!isAdded()) return;
+                dismissQuotaDialog();
+                if (response.isSuccessful() && response.body() != null && response.body().data != null) {
+                    QuotaData data = response.body().data;
+                    tvGrower.setText(growerId);
+                    tvQuota.setText(String.valueOf((int) data.quota));
+                    tvQuotaUsed.setText(String.valueOf((int) data.sold));
+
+                    quotaExceeded = data.sold >= data.quota;
+                    if (quotaExceeded) {
+                        quotaCard.setCardBackgroundColor(
+                                requireContext().getResources().getColor(R.color.red, null));
+                    } else {
+                        quotaCard.setCardBackgroundColor(
+                                requireContext().getResources().getColor(R.color.white, null));
+                        btnSubmit.setEnabled(true);
+                    }
+                } else {
+                    btnSubmit.setEnabled(true);
+                }
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<ResponseData<QuotaData>> call, @NonNull Throwable t) {
+                if (!isAdded()) return;
+                dismissQuotaDialog();
+                btnSubmit.setEnabled(true);
+            }
+        });
+    }
+
+    private void dismissQuotaDialog() {
+        if (quotaDialog != null && quotaDialog.isShowing()) {
+            quotaDialog.dismiss();
+        }
+    }
+
     private void popBack(int id) {
         NavController navController = Navigation.findNavController(requireView());
         navController.popBackStack(id, true);
@@ -252,9 +337,15 @@ public class AddBookingFragment extends Fragment {
             etSalesFloor.setText(floorBooking.getSalesFloor());
             etNrc.setText(floorBooking.getGrowerID());
             if (!etNrc.getText().toString().trim().isEmpty()) {
-                etNrc.setEnabled(false);
+//                etNrc.setEnabled(false);
             }
             btnSubmit.setText("UPDATE");
         }
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+//        Utility.selectedGrower = null;
     }
 }

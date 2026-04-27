@@ -1,6 +1,7 @@
 package com.edurole.ibuy;
 
 import com.edurole.ibuy.Models.ApiResponse;
+import com.edurole.ibuy.Models.QuotaData;
 import com.edurole.ibuy.Models.Bale;
 import com.edurole.ibuy.Models.BaleDispatch;
 import com.edurole.ibuy.Models.Bank;
@@ -171,4 +172,8 @@ public interface ApiInterface {
     @Headers({"Content-Type: application/json", "accept: application/json"})
     @GET("v5/baletags")
     Call<ApiResponse> getBaleTagRequests(@Header("Authorization") String token);
+
+    @Headers({"Content-Type: application/json", "accept: application/json"})
+    @POST("v5/quota")
+    Call<ResponseData<QuotaData>> getQuota(@Body BaleTagsRequest body, @Header("Authorization") String token);
 }

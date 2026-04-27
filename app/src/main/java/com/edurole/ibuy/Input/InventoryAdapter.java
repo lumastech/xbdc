@@ -76,7 +76,7 @@ public class InventoryAdapter extends RecyclerView.Adapter<InventoryAdapter.View
         holder.invMinus.setOnClickListener(new View.OnClickListener(){
             @Override
             public void onClick(View v) {
-                int currentQuantity = Integer.parseInt(holder.etQuantity.getText().toString());
+                float currentQuantity = parseQuantity(holder.etQuantity.getText().toString());
                 if (currentQuantity > 0) {
                     currentQuantity--;
                     holder.etQuantity.setText(String.valueOf(currentQuantity));
@@ -84,13 +84,12 @@ public class InventoryAdapter extends RecyclerView.Adapter<InventoryAdapter.View
                     invSelector.updateQty(currentQuantity, position);
                 }
             }
-
         });
 
         holder.invPlus.setOnClickListener(new View.OnClickListener(){
             @Override
             public void onClick(View v) {
-                int currentQuantity = Integer.parseInt(holder.etQuantity.getText().toString());
+                float currentQuantity = parseQuantity(holder.etQuantity.getText().toString());
                 currentQuantity++;
                 holder.etQuantity.setText(String.valueOf(currentQuantity));
                 item.quantity = currentQuantity;
@@ -109,14 +108,20 @@ public class InventoryAdapter extends RecyclerView.Adapter<InventoryAdapter.View
             public void afterTextChanged(Editable editable) {
                 String text = editable.toString();
                 if (text.isEmpty()) return;
-                try {
-                    int currentQuantity = Integer.parseInt(text);
-                    item.quantity = currentQuantity;
-                    invSelector.updateQty(currentQuantity, holder.getAdapterPosition());
-                } catch (NumberFormatException ignored) {}
+                float currentQuantity = parseQuantity(text);
+                item.quantity = currentQuantity;
+                invSelector.updateQty(currentQuantity, holder.getAdapterPosition());
             }
         };
         holder.etQuantity.addTextChangedListener(holder.textWatcher);
+    }
+
+    private static float parseQuantity(String text) {
+        try {
+            return (float) Double.parseDouble(text);
+        } catch (NumberFormatException e) {
+            return 0f;
+        }
     }
 
     private void setCategoryChipStyle(TextView textView, String category) {
@@ -183,5 +188,5 @@ public class InventoryAdapter extends RecyclerView.Adapter<InventoryAdapter.View
 }
 
 interface InvSelector {
-    void updateQty(int value, int pos);
+    void updateQty(float value, int pos);
 }

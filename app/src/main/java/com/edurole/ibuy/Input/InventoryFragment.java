@@ -137,7 +137,7 @@ public class InventoryFragment extends Fragment {
         recyclerView.setLayoutManager(new LinearLayoutManager(context));
         adapter = new InventoryAdapter(context, inventoryList, new InvSelector() {
             @Override
-            public void updateQty(int value, int pos) {
+            public void updateQty(float value, int pos) {
                 if (pos < 0 || pos >= inventoryList.size()) return;
                 inventoryList.get(pos).quantity = value;
                 recyclerView.post(() -> adapter.notifyItemChanged(pos));

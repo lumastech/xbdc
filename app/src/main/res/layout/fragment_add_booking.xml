@@ -56,6 +56,7 @@
                                 android:text="QUOTA" />
 
                             <TextView
+                                android:id="@+id/quota"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textAlignment="center"
@@ -81,6 +82,7 @@
                                 android:text="QUOTA USED" />
 
                             <TextView
+                                android:id="@+id/quota_used"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textAlignment="center"
