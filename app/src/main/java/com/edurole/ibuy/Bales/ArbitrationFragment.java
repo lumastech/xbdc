@@ -84,7 +84,7 @@ public class ArbitrationFragment extends Fragment {
     private EditText baleID;
     private Button saveBtn;
     CheckBox baleStatus;
-    ArrayAdapter<String> listAdapter;
+    ArrayAdapter<String> listAdapter, listAdapter2;
     private Bale bale;
     private boolean isProcessing = false;
     Spinner baleComment;
@@ -153,9 +153,9 @@ public class ArbitrationFragment extends Fragment {
             imm.hideSoftInputFromWindow(baleClass.getWindowToken(), 0);
         });
 
-        listAdapter = new ArrayAdapter<String>(requireContext(), R.layout.dropdown_item, baleCommentList);
-        listAdapter.setDropDownViewResource(android.R.layout.simple_dropdown_item_1line);
-        baleComment.setAdapter(listAdapter);
+        listAdapter2 = new ArrayAdapter<String>(requireContext(), R.layout.dropdown_item, baleCommentList);
+        listAdapter2.setDropDownViewResource(android.R.layout.simple_dropdown_item_1line);
+        baleComment.setAdapter(listAdapter2);
 
         baleComment.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
@@ -195,6 +195,15 @@ public class ArbitrationFragment extends Fragment {
                     utility.setError(baleClass);
                     return;
                 }
+
+                if (baleStatus.isChecked()){
+                    bale.setBaleStatus("Rejected");
+                }else {
+                    if (baleStatus.isChecked()){
+                        bale.setBaleStatus(null);
+                    }
+                }
+
                 post(bale);
             }
         });
